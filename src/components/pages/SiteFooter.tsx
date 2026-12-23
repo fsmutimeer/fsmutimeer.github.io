@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import type React from "react";
 import { usePathname } from "next/navigation";
 
 const NEXT: Record<string, { href: string; label: string }> = {
@@ -35,7 +36,7 @@ export default function SiteFooter() {
       <a className="magnetic" href="https://fsmutimeer.hashnode.dev" target="_blank" rel="noopener">Hashnode ↗</a>
       <a className="magnetic" href="https://www.instagram.com/_u/fsmutimeer" target="_blank" rel="noopener">Instagram ↗</a>
     </div>
-    <div className="giant" id="giant" aria-hidden="true"></div>
+    <div className="giant" id="giant" aria-hidden="true">{"Feroz Shah".split("").map((c,i)=>(<span key={i} style={{"--i":i} as React.CSSProperties}>{c===" "?"\u00a0":c}</span>))}</div>
   </div>
   <div className="foot-meta">
     <span>© <span id="year">2026</span> Feroz Shah</span>
