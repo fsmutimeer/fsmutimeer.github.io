@@ -4,8 +4,10 @@
   "version": "1.0.0",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "start": "next start"
+    "build": "next build --webpack",
+    "start": "next start",
+    "prebuild": "node scripts/sync-articles.mjs",
+    "sync-articles": "node scripts/sync-articles.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

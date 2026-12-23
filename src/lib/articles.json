@@ -1,0 +1,82 @@
+[
+  {
+    "title": "Adopting a database that no migration tool built",
+    "date": "2026-12-04",
+    "displayDate": "Dec 4, 2026",
+    "url": "https://migrax.org/blog/adopting-an-existing-database/",
+    "tag": "Migrax · How-to · PostgreSQL",
+    "sub": "Your database was built by a SQL script, by hand or by ddl-auto, and has no migration history. migrax import database turns its current schema into the first migration without touching a table or a row."
+  },
+  {
+    "title": "Spring Boot: migrations at startup, health checks and metrics",
+    "date": "2026-11-08",
+    "displayDate": "Nov 8, 2026",
+    "url": "https://migrax.org/blog/spring-boot-migrations-at-startup/",
+    "tag": "Migrax · Actuator · Frameworks",
+    "sub": "Apply database migrations when a Spring Boot application starts, before JPA, and see them in Actuator: a health check, Prometheus metrics, several instances starting together, and what changes when a pipeline runs the migrations instead."
+  },
+  {
+    "title": "Generate and apply database migrations without leaving IntelliJ IDEA",
+    "date": "2026-11-06",
+    "displayDate": "Nov 6, 2026",
+    "url": "https://migrax.org/blog/database-migrations-in-intellij-idea/",
+    "tag": "Migrax · Features · Hibernate",
+    "sub": "Rename a JPA field and let the Migrax plugin for IntelliJ IDEA write the migration, ask whether it was a rename, and apply it, with screenshots from a real run."
+  },
+  {
+    "title": "Generated SQL migrations for Python, TypeScript and Go projects",
+    "date": "2026-10-31",
+    "displayDate": "Oct 31, 2026",
+    "url": "https://migrax.org/blog/generated-migrations-for-python-typescript-and-go/",
+    "tag": "Migrax · Go · How-to",
+    "sub": "Your ORM already knows the schema. Export it as SQL, and Migrax writes versioned migrations with rollback scripts for SQLAlchemy, Drizzle and GORM projects, then checks them in CI."
+  },
+  {
+    "title": "Migrax vs Flyway: generated vs hand-written migrations",
+    "date": "2026-10-31",
+    "displayDate": "Oct 31, 2026",
+    "url": "https://migrax.org/blog/migrax-vs-flyway/",
+    "tag": "Migrax · Comparisons · Flyway",
+    "sub": "Migrax and Flyway side by side on the same change: what each one writes, checks and can undo, which features cost money, where Flyway is the better choice, and how to switch."
+  },
+  {
+    "title": "Catching schema drift before it breaks production",
+    "date": "2026-10-31",
+    "displayDate": "Oct 31, 2026",
+    "url": "https://migrax.org/blog/catching-schema-drift/",
+    "tag": "Migrax · Features · PostgreSQL",
+    "sub": "Someone changed production by hand. How migrax drift finds it, how to keep the changes you want and undo the rest, and how to stop the application from starting on a drifted database."
+  },
+  {
+    "title": "Stop using ddl-auto=update in production",
+    "date": "2026-10-31",
+    "displayDate": "Oct 31, 2026",
+    "url": "https://migrax.org/blog/stop-using-ddl-auto-update-in-production/",
+    "tag": "Migrax · Hibernate · How-to",
+    "sub": "What spring.jpa.hibernate.ddl-auto=update really does to a database with data in it, shown on a real run, and how to switch an existing database to reviewed migrations without starting over."
+  },
+  {
+    "title": "Applying and undoing: migrate, status, rollback",
+    "date": "2026-10-25",
+    "displayDate": "Oct 25, 2026",
+    "url": "https://migrax.org/blog/applying-and-undoing-migrations/",
+    "tag": "Migrax · Features · PostgreSQL",
+    "sub": "See what is pending, apply migrations all at once or one at a time, hand a script to a DBA, and undo with rollback scripts. migrate, status and rollback on a real project."
+  },
+  {
+    "title": "Renaming columns and tables without losing data",
+    "date": "2026-10-25",
+    "displayDate": "Oct 25, 2026",
+    "url": "https://migrax.org/blog/renaming-columns-and-tables-without-losing-data/",
+    "tag": "Migrax · Features · Hibernate",
+    "sub": "Rename an entity field or a whole table and keep every row. How Migrax tells a rename apart from a drop, what it does in CI, and the SQL it writes."
+  },
+  {
+    "title": "Generate SQL migrations from your JPA entities",
+    "date": "2026-10-20",
+    "displayDate": "Oct 20, 2026",
+    "url": "https://migrax.org/blog/generate-sql-migrations-from-jpa-entities/",
+    "tag": "Migrax · Features · Hibernate",
+    "sub": "Change a JPA entity, run one command, and get a reviewed SQL migration with its rollback script. A walk through Migrax on a small Hibernate and PostgreSQL project."
+  }
+]

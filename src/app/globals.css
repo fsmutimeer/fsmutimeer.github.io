@@ -789,3 +789,34 @@ html,body{overflow-x:clip}
 .year-jump button.on{background:var(--accent-fill)!important;color:#121211!important;border-color:var(--accent-fill)!important}
 .lb-btn:hover{background:var(--accent-fill)!important;color:#121211!important}
 nav a:hover,nav a.active{color:var(--accent)!important}
+
+/* Hover text on yellow: ink everywhere.
+   Cause: roll-title duplicate spans were accent-bright (yellow); on hover the
+   first copy rolls away and the yellow copy showed on the yellow fill. */
+.view-inner .row:hover .roll span,.view-inner .row:hover .roll span+span,
+.view-inner .row:focus-visible .roll span,.view-inner .row:focus-visible .roll span+span,
+.view-home a.row:hover h3 .roll i,.view-home a.row:hover h3 .roll i+i,
+.view-home a.row:focus-visible h3 .roll i,.view-home a.row:focus-visible h3 .roll i+i,
+.view-home div.row:hover h3 .roll i,.view-home div.row:hover h3 .roll i+i{color:#121211!important}
+.view-home a.row:hover .tag,.view-home a.row:focus-visible .tag,
+.view-home div.row:hover .tag,.view-home .exp-item.open .row .tag,
+.view-home a.row:hover .no,.view-home a.row:focus-visible .no,
+.view-home a.row:hover .arr,.view-home a.row:focus-visible .arr,
+.view-home div.row:hover .when,.view-home .exp-item.open .row .when{color:rgba(18,18,17,.72)!important}
+.view-home .index-strip a:hover .n,.view-home .index-strip a:hover .t,.view-home .index-strip a:hover .a,
+.view-home .index-strip a:focus-visible .n,.view-home .index-strip a:focus-visible .t,.view-home .index-strip a:focus-visible .a{color:#121211!important}
+.next-page:hover .np-title,.next-page:focus-visible .np-title,
+.next-page:hover .np-arrow,.next-page:focus-visible .np-arrow{color:#121211!important}
+.next-page:hover .mono,.next-page:focus-visible .mono{color:rgba(18,18,17,.72)!important}
+.view-home .marquee .mq-track span,.view-home .marquee .mq-track i,
+.view-home .marquee .mq-track em{color:#121211!important}
+#preview-home .cap,#preview-home .cap b,#preview-inner .pv-name,
+#preview-inner .pv-meta,#preview-inner .pv-foot{color:#121211!important}
+.view-inner .detail-links a:hover,.view-inner .detail-links a:focus-visible{background:#121211!important;color:var(--accent-bright)!important;border-color:#121211!important}
+.view-inner .filterbar button:hover,.view-inner .year-jump button:hover,
+.view-inner .tags span:hover{background:var(--accent-fill)!important;color:#121211!important;border-color:var(--accent-fill)!important}
+.view-inner .filterbar button[aria-pressed="true"]:hover,.view-inner .year-jump button.on:hover{background:#121211!important;color:var(--accent-bright)!important;border-color:#121211!important}
+.btns a.primary:hover,.btns a.primary:focus-visible{background:#121211!important;color:var(--accent-bright)!important;border-color:#121211!important}
+.lb-btn:hover,.lb-btn:focus-visible{background:var(--accent-fill)!important;color:#121211!important;border-color:var(--accent-fill)!important}
+.cta-panel .cta-row a.ghost:hover{background:#121211!important;color:var(--accent-bright)!important}
+.view-inner .row:hover .row-arrow{border-color:rgba(18,18,17,.4)!important}

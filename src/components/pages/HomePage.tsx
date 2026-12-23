@@ -1,3 +1,4 @@
+import { articles } from "@/lib/articles";
 import Link from "next/link";
 import SiteImage from "@/components/site-image";
 
@@ -117,11 +118,11 @@ export default function HomePage() {
   </section>
 
   <section className="idx" id="writing" data-index="03">
-    <div className="rail reveal"><span className="no">03 / 05</span><h2>Writing</h2><p>Notes on migrations, mostly. On Hashnode.</p><div className="rail-bar"><i></i></div></div>
+    <div className="rail reveal"><span className="no">03 / 05</span><h2>Writing</h2><p>Notes on migrations, mostly. On the Migrax blog, Hashnode, Medium, DEV and X.</p><div className="rail-bar"><i></i></div></div>
     <div className="rows">
-      <a className="row small" data-cursor="Read ↗" href="https://fsmutimeer.hashnode.dev/spring-boot-migrations-at-startup-health-checks-and-metrics" target="_blank" rel="noopener"><span className="when">W.01</span><h3>Spring Boot: migrations at startup, health checks and metrics</h3><p>Migrax · Spring Boot</p><span className="tag">Hashnode ↗</span></a>
-      <a className="row small" data-cursor="Read ↗" href="https://fsmutimeer.hashnode.dev/generate-and-apply-database-migrations-without-leaving-intellij-idea" target="_blank" rel="noopener"><span className="when">W.02</span><h3>Generate and apply database migrations without leaving IntelliJ IDEA</h3><p>Migrax · IntelliJ</p><span className="tag">Hashnode ↗</span></a>
-      <a className="row small" data-cursor="Read ↗" href="https://fsmutimeer.hashnode.dev/migrax-vs-flyway-generated-vs-hand-written-migrations" target="_blank" rel="noopener"><span className="when">W.03</span><h3>Migrax vs Flyway: generated vs hand-written migrations</h3><p>Migrax · Flyway</p><span className="tag">Hashnode ↗</span></a>
+      {articles.slice(0, 3).map((a, i) => (
+      <a key={a.url} className="row small" data-cursor="Read ↗" href={a.url} target="_blank" rel="noopener"><span className="when">W.{String(i + 1).padStart(2, "0")}</span><h3>{a.title}</h3><p>{a.tag} · {a.displayDate}</p><span className="tag">Migrax blog ↗</span></a>
+      ))}
     </div>
   </section>
 
