@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Interactions from "@/components/interactions";
-import { fragment } from "@/lib/fragment";
+import HomePage from "@/components/pages/HomePage";
 
 export const metadata: Metadata = {
   title: "Feroz Shah — Software & DevOps Engineer",
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
-      <div dangerouslySetInnerHTML={{ __html: fragment("home.html") }} />
+      <HomePage />
       <Interactions page="home" />
     </>
   );

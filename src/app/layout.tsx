@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { readFileSync } from "node:fs";
-import path from "node:path";
+import SiteHeader from "@/components/pages/SiteHeader";
+import SiteFooter from "@/components/pages/SiteFooter";
+import SiteTail from "@/components/pages/SiteTail";
 import "./globals.css";
-
-const frag = (name: string) =>
-  readFileSync(path.join(process.cwd(), "src/content", name), "utf8");
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://fsmutimeer.github.io"),
@@ -48,15 +46,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
       </head>
       <body id="top">
-        <div
-          dangerouslySetInnerHTML={{
-            __html:
-              '<div id="loader" aria-hidden="true"><div class="l-top"><span>Feroz Shah<sup>®</sup> — Portfolio</span><span>35.70° N, 71.70° E</span></div><div class="l-mid">from <b>Kalash</b> to the cluster</div><div class="l-bot"><span>Backend &amp; Platform<br>Kalash valleys, PK</span><span id="load-count">0<small>%</small></span></div></div><div id="progress" aria-hidden="true"></div><div id="cursor" aria-hidden="true"><span id="cursor-label"></span></div>',
-          }}
-        />
-        <div dangerouslySetInnerHTML={{ __html: frag("header.html") }} />
+        <div id="loader" aria-hidden="true"><div className="l-top"><span>Feroz Shah<sup>®</sup> — Portfolio</span><span>35.70° N, 71.70° E</span></div><div className="l-mid">from <b>Kalash</b> to the cluster</div><div className="l-bot"><span>Backend &amp; Platform<br />Kalash valleys, PK</span><span id="load-count">0<small>%</small></span></div></div>
+        <div id="progress" aria-hidden="true"></div>
+        <div id="cursor" aria-hidden="true"><span id="cursor-label"></span></div>
+        <SiteHeader />
         <main>{children}</main>
-        <div dangerouslySetInnerHTML={{ __html: frag("footer.html") + frag("tail.html") }} />
+        <SiteFooter />
+        <SiteTail />
       </body>
     </html>
   );

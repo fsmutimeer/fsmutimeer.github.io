@@ -6,7 +6,7 @@ export function initSite(PAGE: string) {
 "use strict";
 var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
-var PAGES=['home','projects','about','blog','photos'];
+var PAGES=['home','projects','blog','photos','about'];
 var TITLES={home:'Feroz Shah — Software & DevOps Engineer',projects:'Projects — Feroz Shah',about:'About — Feroz Shah',blog:'Writing — Feroz Shah',photos:'Photos — Feroz Shah'};
 var LABELS={home:'Home',projects:'Projects',about:'About',blog:'Blog',photos:'Photos'};
 var current=PAGE;
@@ -30,9 +30,6 @@ syncTheme();
 /* personal images: compressed data in /personal.json (see PR notes) */
 fetch('/personal.json').then(function(r){return r.json();}).then(function(map){
   window.__personal=map;
-  document.querySelectorAll('[data-asset]').forEach(function(el){
-    var v=map[el.getAttribute('data-asset')]; if(!v)return;
-    if(el.tagName==='IMG')el.src=v; else el.style.backgroundImage='url('+v+')';});
   document.querySelectorAll('.giant span').forEach(function(s){
     if(map['ig-gabin-jaba.jpg'])s.style.backgroundImage='url('+map['ig-gabin-jaba.jpg']+')';});
 }).catch(function(){});
@@ -157,7 +154,7 @@ var icons={
  migrax:'<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="0.75" y="0.75" width="62.5" height="62.5" rx="14" fill="#1c1c1c" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1.5"/><rect x="9" y="41" width="22" height="13" rx="3.5" fill="#ffffff" fill-opacity="0.35"/><rect x="21" y="26" width="22" height="13" rx="3.5" fill="#ffffff" fill-opacity="0.7"/><rect x="33" y="11" width="22" height="13" rx="3.5" fill="#fbbf24"/></svg><span class="cap"><b>●</b> migrax.org — open source</span>',
  doctor:'<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#1c1917"/><path fill="#faf7f2" d="M15 6h2v5h5v2h-5v13h-2V13h-5V11h5z"/><circle cx="16" cy="16" r="11" fill="none" stroke="#b45309" stroke-width="2"/></svg><span class="cap"><b>●</b> quarkusdoctor.github.io</span>',
  ishpata:'<img class="ph" data-asset="ig-gabin-jaba.jpg" src="" alt=""><span class="cap" style="background:rgba(0,0,0,.55);color:#fff;padding:4px 8px">ishpatanews.tv — live ●</span>'};
-(function(){var preview=document.getElementById('preview-home'),workRows=document.getElementById('work-rows');
+(function(){var preview=document.getElementById('preview-home'),workRows=document.getElementById('work-rows'); if(!preview)return;
   var px=mx,py=my,rot=0,shown=false;
   document.querySelectorAll('#work-rows .row').forEach(function(row){
     row.addEventListener('mouseenter',function(e){
@@ -170,7 +167,7 @@ var icons={
     var tr=shown?Math.max(-9,Math.min(9,dx*.16)):0;rot+=(tr-rot)*.09;
     preview.style.transform='translate('+(px-170)+'px,'+(py-126)+'px) rotate('+rot.toFixed(2)+'deg) scale('+(shown?1:.86)+')';
     requestAnimationFrame(loop);})();})();
-(function(){var preview=document.getElementById('preview-inner');
+(function(){var preview=document.getElementById('preview-inner'); if(!preview)return;
   var pvIcon=preview.querySelector('.pv-icon'),pvName=preview.querySelector('.pv-name'),pvMeta=preview.querySelector('.pv-meta');
   var px=0,py=0,tilt=0,on=false;
   document.querySelectorAll('#projIndex .row').forEach(function(row){
@@ -210,51 +207,7 @@ if(fine&&!reduced)document.querySelectorAll('.magnetic').forEach(function(el){
     el.style.transform='translate('+((e.clientX-r.left-r.width/2)*.16)+'px,'+((e.clientY-r.top-r.height/2)*.3)+'px)';});
   el.addEventListener('mouseleave',function(){el.style.transform='';});});
 
-/* photos index: data fetched from /photos.json (synced from Instagram) */
-var PHOTOS=[];
-function renderPhotos(){
-var host=document.getElementById('photoYears');
-var years=[];PHOTOS.forEach(function(p){if(years.indexOf(p.year)<0)years.push(p.year);});
-var fig=0;
-years.forEach(function(year){
-  var items=PHOTOS.filter(function(p){return p.year===year;});
-  var block=document.createElement('div');block.className='year-block';
-  var rail=document.createElement('div');rail.className='year-rail';
-  rail.innerHTML='<div class="yr">'+year+'<i>.</i></div><span class="mono">'+items.length+(items.length===1?' photo':' photos')+'</span><div class="bar"><i style="width:'+Math.round(items.length/42*100)+'%"></i></div>';
-  var grid=document.createElement('div');grid.className='photo-grid';
-  items.forEach(function(p,pi){
-    fig++;var idx=PHOTOS.indexOf(p);
-    var f=document.createElement('figure');f.className='photo'+(pi===0?' featured':'');
-    var label='P.'+(fig<10?'0':'')+fig;
-    f.innerHTML='<button class="photo-btn" type="button" data-cursor="Zoom" data-fig="'+label+'" aria-label="View larger photo: '+p.title.replace(/"/g,'&quot;')+'"><img src="'+p.img+'" alt="'+p.alt.replace(/"/g,'&quot;')+'" width="'+p.w+'" height="'+p.h+'" loading="lazy" decoding="async"><span class="cap-overlay">'+p.title+'</span></button>'+
-      '<figcaption><span class="pt">'+p.title+'</span><span class="pm">'+p.meta+(p.link?' · <a href="'+p.link+'" target="_blank" rel="noopener" aria-label="Open on Instagram">IG ↗</a>':'')+'</span></figcaption>';
-    f.querySelector('.photo-btn').addEventListener('click',function(){openLb(PHOTOS,idx);});
-    grid.appendChild(f);});
-  block.id='year-'+year;block.dataset.year=year;
-  block.appendChild(rail);block.appendChild(grid);host.appendChild(block);});
-var jump=document.getElementById('yearJump');
-years.forEach(function(year){
-  var b=document.createElement('button');b.type='button';b.textContent=year;b.dataset.year=year;
-  b.addEventListener('click',function(){var el=document.getElementById('year-'+year);
-    if(el)el.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});});
-  jump.appendChild(b);});
-if('IntersectionObserver' in window){
-  var yio=new IntersectionObserver(function(es){es.forEach(function(e){
-    if(e.isIntersecting){
-      document.querySelectorAll('.year-block').forEach(function(x){x.classList.toggle('active',x===e.target);});
-      jump.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.year===e.target.dataset.year);});}});
-  },{rootMargin:'-30% 0px -55% 0px'});
-  document.querySelectorAll('.year-block').forEach(function(el){yio.observe(el);});}
-/* cursor labels for dynamically built photo buttons */
-if(fine&&!reduced){var cur=document.getElementById('cursor'),lab=document.getElementById('cursor-label');
-  document.querySelectorAll('.photo-btn[data-cursor]').forEach(function(el){
-    el.addEventListener('mouseenter',function(){lab.textContent='Zoom';cur.classList.add('big');});
-    el.addEventListener('mouseleave',function(){cur.classList.remove('big');});});}
-
-}
-if(document.getElementById('photoYears')){
-  fetch('/photos/index.json').then(function(r){return r.json();}).then(function(years){return Promise.all(years.map(function(y){return fetch('/photos/'+y+'.json').then(function(r){return r.json();});}));}).then(function(parts){PHOTOS=[].concat.apply([],parts);renderPhotos();}).catch(function(){});
-}
+var PHOTOS=[]; /* photos grid: PhotosGallery component */
 /* unified lightbox (home mosaic + photos index) */
 var lb=document.getElementById('lightbox'),lbImg=document.getElementById('lbImg'),
     lbTitle=document.getElementById('lbTitle'),lbMeta=document.getElementById('lbMeta'),
