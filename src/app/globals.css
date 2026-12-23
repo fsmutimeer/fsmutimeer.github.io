@@ -770,3 +770,22 @@ html,body{overflow-x:clip}
 .view-inner .cta-panel a{background:#121211!important;color:var(--accent-bright)!important}
 .view-inner .cta-panel a.ghost{background:transparent!important;color:#121211!important;border:1px solid rgba(18,18,17,.45)!important}
 .view-inner .cta-panel h2 .serif{color:#121211!important}
+
+/* Hover fills: yellow in both themes. Root cause of white blog hovers:
+   the sliding ::before fill used var(--ink) (near-white in dark mode) and
+   painted over the element background the earlier override set. */
+.view-inner .row-head::before,.view-inner .write-head::before,
+.view-home .index-strip a::before,.next-page::before{background:var(--accent-fill)!important}
+.view-inner .row:hover .row-title,.view-inner .row:hover .write-title,
+.view-inner .row:hover .row-sub,.view-inner .row:hover .mono,
+.view-inner .row:hover .row-num,.view-inner .row:hover .row-arrow{color:#121211!important}
+.view-home .index-strip a:hover,.view-home .index-strip a:focus-visible{color:#121211!important}
+.next-page:hover,.next-page:focus-visible{color:#121211!important}
+.view-home .marquee{background:var(--accent-fill)!important;color:#121211!important}
+.btns a.primary{background:var(--accent-fill)!important;color:#121211!important;border-color:var(--accent-fill)!important}
+.view-inner .filterbar button[aria-pressed="true"]{background:var(--accent-fill)!important;color:#121211!important;border-color:var(--accent-fill)!important}
+.view-inner .detail-links a{background:var(--accent-fill)!important;color:#121211!important}
+#preview-home,#preview-inner{background:var(--accent-fill)!important;color:#121211!important}
+.year-jump button.on{background:var(--accent-fill)!important;color:#121211!important;border-color:var(--accent-fill)!important}
+.lb-btn:hover{background:var(--accent-fill)!important;color:#121211!important}
+nav a:hover,nav a.active{color:var(--accent)!important}

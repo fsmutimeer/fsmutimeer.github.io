@@ -1,0 +1,132 @@
+"use client";
+import Image from "next/image";
+import { useCallback, useEffect, useState } from "react";
+
+type Photo = { year: number; img: string; title: string; alt: string; meta: string; link: string; w: number; h: number };
+
+/* Photos load progressively, newest year first. Previously all nine
+   per-year JSON files (~6 MB of data URIs) were awaited with Promise.all
+   and any single failure was swallowed by a silent catch, leaving an
+   empty page. Now each year renders as soon as it arrives and failures
+   surface with a retry. */
+export default function PhotosGallery() {
+  const [byYear, setByYear] = useState<Record<number, Photo[]>>({});
+  const [years, setYears] = useState<number[]>([]);
+  const [error, setError] = useState(false);
+  const [activeYear, setActiveYear] = useState<number | null>(null);
+  const [lb, setLb] = useState<number | null>(null);
+  const all = years.flatMap((y) => byYear[y] ?? []);
+
+  const load = useCallback(() => {
+    setError(false);
+    fetch("/photos/index.json")
+      .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+      .then((ys: number[]) => {
+        setYears(ys);
+        ys.forEach((y) => {
+          fetch(`/photos/${y}.json`)
+            .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+            .then((items: Photo[]) => setByYear((prev) => ({ ...prev, [y]: items })))
+            .catch(() => setError(true));
+        });
+      })
+      .catch(() => setError(true));
+  }, []);
+  useEffect(load, [load]);
+
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (es) => es.forEach((e) => { if (e.isIntersecting) setActiveYear(Number((e.target as HTMLElement).dataset.year)); }),
+      { rootMargin: "-30% 0px -55% 0px" },
+    );
+    document.querySelectorAll(".year-block").forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [byYear]);
+
+  useEffect(() => {
+    if (lb === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setLb(null);
+      if (e.key === "ArrowRight") setLb((i) => (i === null ? i : (i + 1) % all.length));
+      if (e.key === "ArrowLeft") setLb((i) => (i === null ? i : (i - 1 + all.length) % all.length));
+    };
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => { document.removeEventListener("keydown", onKey); document.body.style.overflow = ""; };
+  }, [lb, all.length]);
+
+  let fig = 0;
+  const current = lb !== null ? all[lb] : null;
+  return (
+    <>
+      <nav className="year-jump" aria-label="Jump to year">
+        {years.map((y) => (
+          <button key={y} type="button" className={activeYear === y ? "on" : ""} data-year={y}
+            onClick={() => document.getElementById(`year-${y}`)?.scrollIntoView({ behavior: "smooth", block: "start" })}>
+            {y}
+          </button>
+        ))}
+      </nav>
+      {error && all.length === 0 && (
+        <p className="mono" role="alert">Photos could not load.{" "}
+          <button type="button" onClick={load} style={{ textDecoration: "underline" }}>Retry</button>
+        </p>
+      )}
+      {all.length === 0 && !error && <p className="mono">Loading photos…</p>}
+      <div id="photoYears">
+        {years.map((year) => {
+          const items = byYear[year];
+          if (!items) return null;
+          const startFig = fig; fig += items.length;
+          return (
+            <div key={year} className={`year-block${activeYear === year ? " active" : ""}`} id={`year-${year}`} data-year={year}>
+              <div className="year-rail">
+                <div className="yr">{year}<i>.</i></div>
+                <span className="mono">{items.length}{items.length === 1 ? " photo" : " photos"}</span>
+                <div className="bar"><i style={{ width: `${Math.round((items.length / 42) * 100)}%` }} /></div>
+              </div>
+              <div className="photo-grid">
+                {items.map((p, pi) => {
+                  const idx = all.indexOf(p);
+                  const label = `P.${String(startFig + pi + 1).padStart(2, "0")}`;
+                  return (
+                    <figure key={idx} className={`photo${pi === 0 ? " featured" : ""}`}>
+                      <button className="photo-btn" type="button" data-cursor="Zoom" data-fig={label}
+                        aria-label={`View larger photo: ${p.title}`} onClick={() => setLb(idx)}>
+                        <Image src={p.img} alt={p.alt} width={p.w} height={p.h} loading="lazy"
+                          sizes="(max-width: 640px) 50vw, (max-width: 980px) 50vw, 33vw" />
+                        <span className="cap-overlay">{p.title}</span>
+                      </button>
+                      <figcaption>
+                        <span className="pt">{p.title}</span>
+                        <span className="pm">{p.meta}{p.link && <> · <a href={p.link} target="_blank" rel="noopener" aria-label="Open on Instagram">IG ↗</a></>}</span>
+                      </figcaption>
+                    </figure>
+                  );
+                })}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+      {current && lb !== null && (
+        <div id="lightbox" className="on" role="dialog" aria-modal="true" aria-label="Photo viewer">
+          <div id="lbProgress" style={{ width: `${((lb + 1) / all.length) * 100}%` }} />
+          <div className="lb-top">
+            <span className="mono">P.{String(lb + 1).padStart(2, "0")} / {all.length} · {current.year}</span>
+            <button className="lb-btn" type="button" aria-label="Close photo viewer" onClick={() => setLb(null)}>✕</button>
+          </div>
+          <div className="lb-stage">
+            <button className="lb-btn" type="button" aria-label="Previous photo" onClick={() => setLb((lb - 1 + all.length) % all.length)}>←</button>
+            <Image id="lbImg" src={current.img} alt={current.alt} width={current.w} height={current.h} priority />
+            <button className="lb-btn" type="button" aria-label="Next photo" onClick={() => setLb((lb + 1) % all.length)}>→</button>
+          </div>
+          <div className="lb-cap">
+            <span><span className="t">{current.title}</span> <span className="mono">· {current.meta}</span></span>
+            {current.link && <a href={current.link} target="_blank" rel="noopener">Open on Instagram ↗</a>}
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
