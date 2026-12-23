@@ -5,7 +5,9 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "prebuild": "node scripts/sync-articles.mjs",
+    "sync-articles": "node scripts/sync-articles.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
