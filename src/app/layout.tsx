@@ -24,6 +24,7 @@ export const metadata: Metadata = {
   icons: { icon: "/favicon.svg" },
 };
 
+const chunkRecovery = `(function(){function stale(m){return /ChunkLoadError|Loading chunk|dynamically imported/i.test(m||"")}function go(m){if(!stale(m))return;try{var l=+sessionStorage.getItem("fs-chunk-reload")||0;if(Date.now()-l>30000){sessionStorage.setItem("fs-chunk-reload",String(Date.now()));location.reload()}}catch(e){}}window.addEventListener("error",function(e){go(e.message)},true);window.addEventListener("unhandledrejection",function(e){go(e.reason&&e.reason.message)})})();`;
 const themeInit = `try{var t=localStorage.getItem("fs-theme");if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t;}}catch(e){}`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           href="https://fonts.googleapis.com/css2?family=Fragment+Mono:ital@0;1&display=swap"
           rel="stylesheet"
         />
+        <script dangerouslySetInnerHTML={{ __html: chunkRecovery }} />
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
       </head>
       <body id="top">
