@@ -24,6 +24,9 @@ themeBtn.addEventListener('click',function(){
   var d=!isDark();document.documentElement.dataset.theme=d?'dark':'light';
   try{localStorage.setItem('fs-theme',d?'dark':'light');}catch(e){}
   syncTheme();
+});
+syncTheme();
+
 /* personal images: compressed data in /personal.json (see PR notes) */
 fetch('/personal.json').then(function(r){return r.json();}).then(function(map){
   window.__personal=map;
@@ -33,8 +36,6 @@ fetch('/personal.json').then(function(r){return r.json();}).then(function(map){
   document.querySelectorAll('.giant span').forEach(function(s){
     if(map['ig-gabin-jaba.jpg'])s.style.backgroundImage='url('+map['ig-gabin-jaba.jpg']+')';});
 }).catch(function(){});
-});
-syncTheme();
 
 /* loader — home landing only */
 (function(){var loader=document.getElementById('loader'),count=document.getElementById('load-count');
@@ -119,7 +120,6 @@ function show(name,anchor){
 function go(name){location.href=name==='home'?'/':'/'+name+'/';}
 document.querySelectorAll('[data-route]').forEach(function(el){
   el.addEventListener('click',function(){go(el.dataset.route);});});
-});
 var stackGrid=document.getElementById('stack-grid');
 if(stackGrid)stackGrid.querySelectorAll(':scope > div').forEach(function(col){
   col.addEventListener('mouseenter',function(){stackGrid.classList.add('dimming');});
@@ -370,4 +370,5 @@ document.getElementById('copy-mail').addEventListener('click',function(){
 
 show(PAGE);onScroll();
 
+})();
 }
