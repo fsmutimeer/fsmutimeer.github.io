@@ -1,13 +1,27 @@
+"use client";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+const NEXT: Record<string, { href: string; label: string }> = {
+  "/": { href: "/projects/", label: "Projects" },
+  "/projects/": { href: "/blog/", label: "Blog" },
+  "/blog/": { href: "/photos/", label: "Photos" },
+  "/photos/": { href: "/about/", label: "About" },
+  "/about/": { href: "/", label: "Home" },
+};
+
 export default function SiteFooter() {
+  const pathname = usePathname() || "/";
+  const next = NEXT[pathname] ?? NEXT["/"];
   return (
     <>
 <footer id="contact">
   <div className="next-page-wrap">
-    <button className="next-page" id="nextPage" type="button" data-cursor="Next" data-route="projects">
+    <Link className="next-page" id="nextPage" data-cursor="Next" href={next.href}>
       <span className="mono">Next page</span>
-      <span className="np-title" id="nextTitle">Projects</span>
+      <span className="np-title" id="nextTitle">{next.label}</span>
       <span className="np-arrow" aria-hidden="true">→</span>
-    </button>
+    </Link>
   </div>
   <div className="foot-in">
     <p className="foot-hello">from the valleys, <b>say hello</b> —</p>

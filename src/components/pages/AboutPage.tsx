@@ -1,4 +1,5 @@
 import SiteImage from "@/components/site-image";
+import Link from "next/link";
 
 export default function AboutPage() {
   return (
@@ -22,7 +23,7 @@ export default function AboutPage() {
       <dl>
         <div className="fact"><dt>Role</dt><dd>Software &amp; DevOps Engineer</dd></div>
         <div className="fact"><dt>Focus</dt><dd>Quarkus · Kafka · OpenShift · GitOps</dd></div>
-        <div className="fact"><dt>Photography</dt><dd>Since 2014 — <button type="button" data-route="photos" style={{background: "none", border: "0", padding: "0", font: "inherit", color: "var(--accent)", cursor: "pointer", textDecoration: "underline", textUnderlineOffset: "3px"} as React.CSSProperties}>see Photos</button></dd></div>
+        <div className="fact"><dt>Photography</dt><dd>Since 2014 — <Link href="/photos/" style={{color: "var(--accent)", textDecoration: "underline", textUnderlineOffset: "3px"}}>see Photos</Link></dd></div>
         <div className="fact"><dt>Languages</dt><dd>Kalas'a Mon'dr · English</dd></div>
         <div className="fact"><dt>Shipping since</dt><dd>2021</dd></div>
       </dl>
