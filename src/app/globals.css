@@ -820,3 +820,170 @@ nav a:hover,nav a.active{color:var(--accent)!important}
 .lb-btn:hover,.lb-btn:focus-visible{background:var(--accent-fill)!important;color:#121211!important;border-color:var(--accent-fill)!important}
 .cta-panel .cta-row a.ghost:hover{background:#121211!important;color:var(--accent-bright)!important}
 .view-inner .row:hover .row-arrow{border-color:rgba(18,18,17,.4)!important}
+
+/* ===== Mobile responsiveness pass (2026-12-23) =====
+   Root causes fixed here: clamp() floors sized for desktop (poster/name/
+   row titles), fixed grid columns (row-head 64+72+auto, detail, timeline),
+   sub-44px tap targets, sticky year-jump offset under the header, and
+   lightbox side padding squeezing the image. All rules are inside
+   max-width media queries, so the desktop flagship design is unchanged. */
+@media(max-width:980px){
+  #cursor,#preview-home,#preview-inner{display:none!important}
+  .view-home .hero-grid{gap:22px}
+  .view-home .band-frame{height:clamp(260px,52vw,440px)}
+  .view-inner .about-grid{gap:28px}
+  .view-inner .side{max-width:none}
+  .view-inner .side figure img{aspect-ratio:16/10}
+  .view-inner .timeline{grid-template-columns:1fr 1fr}
+  .view-inner .tl:nth-child(2n){border-right:0}
+  .view-inner .tl:nth-child(odd){padding-left:0}
+}
+@media(max-width:768px){
+  .view-home .stats>div{padding:20px 16px 22px 0}
+  .view-home .stats>div+div{padding-left:16px}
+  .view-home .stats>div:nth-child(3){padding-left:0}
+  .view-inner .row-head{grid-template-columns:38px 44px minmax(0,1fr) auto;gap:12px;padding:22px 8px}
+  .view-inner .write-head{grid-template-columns:38px minmax(0,1fr) auto;gap:12px;padding:22px 8px}
+  .view-inner .row-title,.view-inner .write-title{font-size:clamp(24px,5.6vw,34px);overflow-wrap:anywhere}
+  .view-inner .poster{font-size:clamp(50px,12.5vw,84px)}
+  .next-page{gap:14px;padding-inline:8px}
+  .next-page .np-title{font-size:clamp(32px,8.5vw,52px)}
+}
+@media(max-width:640px){
+  :root{--pad:18px}
+  body{font-size:15.5px}
+  /* header / nav */
+  .head-in{gap:6px;min-height:56px}
+  header.scrolled .head-in{min-height:50px}
+  nav{margin-left:auto}
+  nav a{min-height:44px;padding:10px 7px}
+  .theme{width:42px;height:42px}
+  /* home hero */
+  .view-home .hero{padding-top:20px}
+  .view-home .meta-row{font-size:10.5px;gap:12px 16px}
+  .view-home .meta-row span{overflow-wrap:anywhere;min-width:0}
+  .view-home .name{font-size:clamp(54px,17.5vw,76px)}
+  .view-home .name .chip{width:1.2em}
+  .view-home .name .chip:hover{width:1.2em}
+  .view-home .role{font-size:24px;max-width:none}
+  .view-home .role-note{font-size:17px}
+  .btns{gap:8px}
+  .btns a,.btns button{min-height:48px;padding:11px 14px;flex:1 1 auto;justify-content:center}
+  .view-home .index-strip a{min-height:48px;padding:12px 10px 12px 0;gap:8px}
+  .view-home .index-strip a+a{padding-left:10px}
+  .view-home .index-strip .t{font-size:15px}
+  /* band */
+  .view-home .band-frame{height:clamp(220px,64vw,300px)}
+  .view-home .band .band-title{font-size:20px;left:14px;top:12px;max-width:13ch}
+  .view-home .band .band-cap{font-size:10px;padding:36px 14px 12px;gap:6px 12px}
+  .view-home .band-inset{width:104px;right:12px;bottom:58px}
+  .view-home .band-fig{font-size:10px;gap:6px 12px}
+  /* journey + stats + marquee */
+  .view-home .j-labels{gap:8px}
+  .view-home .j-labels .p{font-size:13.5px}
+  .view-home .j-labels .d{font-size:9.5px}
+  .view-home .j-ticks{font-size:9px}
+  .view-home .stats .n{font-size:34px}
+  .view-home .stats .l{font-size:13px}
+  .view-home .marquee{margin-top:34px}
+  .view-home .mq-track span{font-size:18px;padding:12px 0}
+  /* home sections / rows */
+  .view-home section.idx{padding:42px 0 4px;gap:14px}
+  .view-home section.idx::before{font-size:27vw}
+  .view-home .rail h2{font-size:24px}
+  .view-home .row{grid-template-columns:34px minmax(0,1fr) 28px;gap:6px 12px;padding:20px 8px}
+  .view-home .row h3{font-size:clamp(22px,6.2vw,29px);overflow-wrap:anywhere}
+  .view-home .row p{font-size:14px}
+  .view-home .row.small{grid-template-columns:minmax(0,1fr) 28px;padding:18px 8px}
+  .view-home .row.small h3{font-size:19px}
+  .view-home .exp-detail ul{padding:4px 8px 20px;font-size:14px}
+  .view-home .stack>div{padding:18px 0 20px}
+  .view-home .stack li{font-size:17px;padding:4px 0}
+  .view-home .photos{grid-auto-rows:148px;gap:10px}
+  .view-home .ph-btn .cap{opacity:1;transform:none;font-size:10px;padding:22px 10px 10px}
+  /* footer */
+  .foot-in{padding-top:40px}
+  .foot-hello{font-size:22px}
+  .mail{font-size:clamp(21px,6.3vw,30px)}
+  .foot-links a{min-height:44px;display:inline-flex;align-items:center}
+  .giant{font-size:10.6vw}
+  .foot-meta{font-size:10px;gap:6px 18px}
+  /* inner pages */
+  .view-inner .hero{padding-top:28px}
+  .view-inner .hero-ghost{font-size:34vw}
+  .view-inner .poster{font-size:clamp(46px,13vw,62px)}
+  .view-inner .poster:hover .poster-chip{width:1.05em}
+  .view-inner .hero-row{gap:18px;padding:20px 0 28px}
+  .view-inner .hero-intro{font-size:19px;max-width:none}
+  .view-inner .hero-side a{min-height:44px;padding:10px 0}
+  .view-inner .stat{padding:14px 12px 14px 0}
+  .view-inner .stat+.stat{padding-left:12px}
+  .view-inner .stat:nth-child(3){padding-left:0}
+  .view-inner .stat b{font-size:28px}
+  .view-inner .ticker span{font-size:17px}
+  .view-inner .filterbar{gap:8px;margin-top:24px}
+  .view-inner .filterbar button{min-height:44px;padding:10px 14px}
+  .view-inner .filterbar .count{margin-left:0;width:100%}
+  .view-inner .row-head{grid-template-columns:32px 40px minmax(0,1fr) auto;gap:10px;padding:20px 6px}
+  .view-inner .write-head{grid-template-columns:32px minmax(0,1fr) auto;gap:10px;padding:20px 6px}
+  .view-inner .row-icon{width:40px;height:40px}
+  .view-inner .row-title,.view-inner .write-title{font-size:clamp(21px,6vw,27px)}
+  .view-inner .row-sub{font-size:14px}
+  .view-inner .row-arrow{width:40px;height:40px;font-size:19px}
+  .view-inner .detail-in{padding:4px 6px 26px}
+  .view-inner .detail-links a{min-height:48px;flex:1 1 auto;justify-content:center;padding:13px 14px}
+  .view-inner .copy-btn{min-height:44px}
+  /* about */
+  .view-inner .side .fact{grid-template-columns:96px minmax(0,1fr);gap:10px}
+  .view-inner .side .side-links a{min-height:48px}
+  .view-inner .route{padding:14px}
+  .view-inner .route .rlabels{font-size:10px}
+  .view-inner .tl b{font-size:19px}
+  .view-inner .tl span{font-size:13px}
+  .view-inner .chapter{padding:28px 0}
+  .view-inner .chapter .ghost{font-size:27vw}
+  .view-inner .chapter h2{font-size:30px;max-width:none}
+  .view-inner .pull{font-size:22px;padding-left:16px;margin:24px 0}
+  /* photos */
+  .view-inner .year-jump{top:55px;padding:10px 0;gap:6px}
+  .view-inner .year-jump button{min-height:44px;padding:10px 12px}
+  .view-inner .year-block{margin-top:34px;gap:14px;scroll-margin-top:170px}
+  .view-inner .year-rail .yr{font-size:38px}
+  .view-inner .photo-grid{gap:10px}
+  .view-inner .photo .pt{font-size:12.5px}
+  .view-inner .photo .pm{font-size:10px}
+  .view-inner .photo .pm a{min-height:44px;display:inline-flex;align-items:center;padding:10px 2px 10px 8px}
+  /* blog CTA + next page */
+  .view-inner .cta-panel{padding:26px 18px}
+  .view-inner .cta-panel h2{font-size:30px;max-width:none}
+  .view-inner .cta-panel .cta-row a{min-height:48px;flex:1 1 auto;justify-content:center;padding:13px 14px}
+  .next-page{gap:10px;padding:24px 8px}
+  .next-page .np-title{font-size:clamp(29px,8.6vw,40px)}
+  .next-page .np-arrow{font-size:25px}
+  .next-page .mono{font-size:10px}
+  /* loader + lightbox */
+  #loader{padding:20px var(--pad)}
+  #loader .l-mid{font-size:24px}
+  #load-count{font-size:64px}
+  .lb-top{padding:12px 14px}
+  .lb-btn{width:44px;height:44px}
+  #lbImg{padding:0 6px}
+  #lbPrev{left:4px}
+  #lbNext{right:4px}
+  .lb-cap{padding:12px 14px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .lb-cap .t{font-size:18px}
+  .lb-cap a{min-height:44px;display:inline-flex;align-items:center}
+}
+@media(max-width:400px){
+  .view-home .name{font-size:17vw}
+  .view-home .stats>div{padding-right:12px}
+  .view-home .stats>div+div{padding-left:12px}
+  .view-home .stats>div:nth-child(3){padding-left:0}
+  .view-inner .row-head{grid-template-columns:28px 36px minmax(0,1fr) auto;gap:8px}
+  .view-inner .row-icon{width:36px;height:36px}
+  .view-inner .write-head{grid-template-columns:28px minmax(0,1fr) auto;gap:8px}
+  .view-inner .row-arrow{width:36px;height:36px}
+  .view-inner .side .fact{grid-template-columns:88px minmax(0,1fr)}
+  .view-home .band-inset{width:92px}
+  nav a{padding:10px 5px}
+}
