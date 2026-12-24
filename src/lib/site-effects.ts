@@ -223,17 +223,26 @@ if(fine&&!reduced)document.querySelectorAll('.magnetic').forEach(function(el){
   el.addEventListener('mouseleave',function(){el.style.transform='';});});
 
 var PHOTOS=[]; /* photos grid: PhotosGallery component */
-/* unified lightbox (home mosaic + photos index) */
-var lb=document.getElementById('lightbox'),lbImg=document.getElementById('lbImg'),
-    lbTitle=document.getElementById('lbTitle'),lbMeta=document.getElementById('lbMeta'),
-    lbLink=document.getElementById('lbLink'),lbIdx=0,lbList=PHOTOS,lbFocus=null;
-function showLb(){var p=lbList[lbIdx];
-  var src=p.img||(p.asset?'/images/'+p.asset:'')||(window.__personal&&p.asset?window.__personal[p.asset]:'');
-  /* Never leave the viewer black: only fade when actually swapping to an
-     unloaded image, and always clear the fade on load/error/timeout.
-     Previously a lazy, display:none lbImg could sit in .swap (opacity 0)
-     for seconds on first open (mosaic P.01). */
-  lbImg.alt=p.alt;
+/* unified lightbox (home mosaic + photos index)
+   Delegated, bind-once handlers + fresh DOM lookups + window state:
+   initSite re-runs on every soft navigation and page DOM is replaced,
+   so per-init element bindings and captured photo lists went stale and
+   mosaic clicks did nothing. Everything below resolves at event time. */
+var lbState=window.__fsLb||(window.__fsLb={list:PHOTOS,idx:0,focus:null});
+function lbEl(id){return document.getElementById(id);}
+function resolveSrc(p){
+  /* Tile img src at click time is the data-URI fallback once SiteImage
+     has swapped it in; /images/<asset> 404s for personal photos (only
+     hero.png is committed), so it must be the last resort, not first. */
+  if(p.img&&p.img.indexOf('data:')===0)return p.img;
+  if(window.__personal&&p.asset&&window.__personal[p.asset])return window.__personal[p.asset];
+  return p.img||(p.asset?'/images/'+p.asset:'');}
+function showLb(){var p=lbState.list[lbState.idx];if(!p)return;
+  var lbImg=lbEl('lbImg');if(!lbImg)return;
+  var src=resolveSrc(p);
+  lbImg.alt=p.alt||'';
+  /* next/image srcset would override a plain .src assignment */
+  lbImg.removeAttribute('srcset');lbImg.removeAttribute('sizes');
   if(src&&lbImg.getAttribute('src')!==src){
     lbImg.classList.add('swap');
     var clear=function(){lbImg.classList.remove('swap');};
@@ -241,40 +250,68 @@ function showLb(){var p=lbList[lbIdx];
     lbImg.src=src;
     if(lbImg.complete&&lbImg.naturalWidth)clear();
   }else lbImg.classList.remove('swap');
-  lbTitle.textContent=p.title;lbMeta.textContent=p.meta?'· '+p.meta:'';
-  document.getElementById('lbCount').textContent='P.'+(lbIdx+1<10?'0':'')+(lbIdx+1)+' / '+lbList.length+(p.year?' · '+p.year:'');
-  document.getElementById('lbProgress').style.width=((lbIdx+1)/lbList.length*100)+'%';
-  [1,-1].forEach(function(d){var n=lbList[(lbIdx+d+lbList.length)%lbList.length];var im=new Image();im.src=n.img;});
-  if(p.link){lbLink.href=p.link;lbLink.textContent='Open on Instagram ↗';lbLink.target='_blank';lbLink.style.display='';}
-  else{lbLink.href='/photos/';lbLink.textContent='All photos →';lbLink.removeAttribute('target');lbLink.style.display='';}}
-function openLb(list,i){lbList=list;lbIdx=i;lbFocus=document.activeElement;showLb();
-  lb.classList.add('on');document.body.style.overflow='hidden';
-  document.getElementById('lbClose').focus();}
-function closeLb(){lb.classList.remove('on');document.body.style.overflow='';
-  if(lbFocus&&lbFocus.focus)lbFocus.focus();}
-var _b_lbClose=document.getElementById('lbClose');if(_b_lbClose&&!_b_lbClose.dataset.bound){_b_lbClose.dataset.bound='1';_b_lbClose.addEventListener('click',closeLb);}
-var _b_lbPrev=document.getElementById('lbPrev');if(_b_lbPrev&&!_b_lbPrev.dataset.bound){_b_lbPrev.dataset.bound='1';_b_lbPrev.addEventListener('click',function(){lbIdx=(lbIdx-1+lbList.length)%lbList.length;showLb();});}
-var _b_lbNext=document.getElementById('lbNext');if(_b_lbNext&&!_b_lbNext.dataset.bound){_b_lbNext.dataset.bound='1';_b_lbNext.addEventListener('click',function(){lbIdx=(lbIdx+1)%lbList.length;showLb();});}
-if(lbLink&&!lbLink.dataset.bound){lbLink.dataset.bound='1';lbLink.addEventListener('click',function(){if(!lbList[lbIdx].link)closeLb();});}
-lb.addEventListener('click',function(e){if(e.target===lb)closeLb();});
-var touchX=null;
-lb.addEventListener('touchstart',function(e){touchX=e.changedTouches[0].clientX;},{passive:true});
-lb.addEventListener('touchend',function(e){if(touchX===null)return;
-  var dx=e.changedTouches[0].clientX-touchX;touchX=null;
-  if(Math.abs(dx)>48){lbIdx=(lbIdx+(dx<0?1:-1)+lbList.length)%lbList.length;showLb();}},{passive:true});
-document.addEventListener('keydown',function(e){
-  if(!lb.classList.contains('on'))return;
-  if(e.key==='Escape')closeLb();
-  if(e.key==='ArrowLeft')document.getElementById('lbPrev').click();
-  if(e.key==='ArrowRight')document.getElementById('lbNext').click();});
-var homePhotos=Array.prototype.slice.call(document.querySelectorAll('.ph-btn')).map(function(b){
-  var im=b.querySelector('img');
-  return {img:im.getAttribute('src'),alt:im.alt,title:b.dataset.cap,meta:'',link:'',asset:im.getAttribute('data-asset')};});
-document.querySelectorAll('.ph-btn').forEach(function(b,i){
-  b.addEventListener('click',function(){openLb(homePhotos,i);});
+  var t=lbEl('lbTitle'),m=lbEl('lbMeta'),c=lbEl('lbCount'),
+      pr=lbEl('lbProgress'),lk=lbEl('lbLink');
+  if(t)t.textContent=p.title||'';
+  if(m)m.textContent=p.meta?'· '+p.meta:'';
+  if(c)c.textContent='P.'+(lbState.idx+1<10?'0':'')+(lbState.idx+1)+' / '+lbState.list.length+(p.year?' · '+p.year:'');
+  if(pr)pr.style.width=((lbState.idx+1)/lbState.list.length*100)+'%';
+  [1,-1].forEach(function(d){var n=lbState.list[(lbState.idx+d+lbState.list.length)%lbState.list.length];
+    if(n){var im=new Image();im.src=resolveSrc(n);}});
+  if(lk){if(p.link){lk.href=p.link;lk.textContent='Open on Instagram ↗';lk.target='_blank';}
+    else{lk.href='/photos/';lk.textContent='All photos →';lk.removeAttribute('target');}
+    lk.style.display='';}}
+function openLb(list,i){lbState.list=list;lbState.idx=i;lbState.focus=document.activeElement;
+  var lb=lbEl('lightbox');
+  /* Open first: a showLb error must never veto the preview appearing. */
+  try{if(lb)lb.classList.add('on');document.body.style.overflow='hidden';}
+  finally{try{showLb();}catch(e){if(window.console)console.warn('lightbox',e);}}
+  var cl=lbEl('lbClose');if(cl)cl.focus();}
+function closeLb(){var lb=lbEl('lightbox');if(lb)lb.classList.remove('on');
+  document.body.style.overflow='';
+  if(lbState.focus&&lbState.focus.focus)lbState.focus.focus();}
+function stepLb(d){if(!lbState.list.length)return;
+  lbState.idx=(lbState.idx+d+lbState.list.length)%lbState.list.length;showLb();}
+function mosaicPhotos(){
+  return Array.prototype.slice.call(document.querySelectorAll('.ph-btn')).map(function(b){
+    var im=b.querySelector('img');
+    return {img:im?im.getAttribute('src'):'',alt:im?im.alt:'',
+      title:b.dataset.cap||'',meta:'',link:'',
+      asset:im?im.getAttribute('data-asset'):null};});}
+if(!window.__fsLbBound){window.__fsLbBound=1;
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    var btn=t&&t.closest?t.closest('.ph-btn'):null;
+    if(btn){var list=mosaicPhotos();
+      var i=Array.prototype.indexOf.call(document.querySelectorAll('.ph-btn'),btn);
+      openLb(list,Math.max(0,i));return;}
+    if(t&&t.closest&&t.closest('#lbClose')){closeLb();return;}
+    if(t&&t.closest&&t.closest('#lbPrev')){stepLb(-1);return;}
+    if(t&&t.closest&&t.closest('#lbNext')){stepLb(1);return;}
+    if(t&&t.id==='lightbox'){closeLb();return;}
+    if(t&&t.closest&&t.closest('#lbLink')){
+      var cur=lbState.list[lbState.idx];if(!cur||!cur.link)closeLb();}
+  });
   /* preload viewer image on hover/focus so first open is instant */
-  var pre=function(){var im=new Image();im.src=homePhotos[i].img;};
-  b.addEventListener('mouseenter',pre);b.addEventListener('focus',pre);});
+  var pre=function(e){var b=e.target&&e.target.closest?e.target.closest('.ph-btn'):null;
+    if(!b)return;var im=b.querySelector('img');if(!im)return;
+    var src=resolveSrc({img:im.getAttribute('src'),asset:im.getAttribute('data-asset')});
+    if(src){var p=new Image();p.src=src;}};
+  document.addEventListener('mouseenter',pre,true);
+  document.addEventListener('focusin',pre);
+  var touchX=null;
+  document.addEventListener('touchstart',function(e){
+    if(e.target&&e.target.closest&&e.target.closest('#lightbox'))
+      touchX=e.changedTouches[0].clientX;},{passive:true});
+  document.addEventListener('touchend',function(e){if(touchX===null)return;
+    var dx=e.changedTouches[0].clientX-touchX;touchX=null;
+    if(Math.abs(dx)>48)stepLb(dx<0?1:-1);},{passive:true});
+  document.addEventListener('keydown',function(e){
+    var lb=lbEl('lightbox');if(!lb||!lb.classList.contains('on'))return;
+    if(e.key==='Escape')closeLb();
+    if(e.key==='ArrowLeft')stepLb(-1);
+    if(e.key==='ArrowRight')stepLb(1);});
+}
 
 /* copy email */
 var _b_copy_mail=document.getElementById('copy-mail');if(_b_copy_mail&&!_b_copy_mail.dataset.bound){_b_copy_mail.dataset.bound='1';_b_copy_mail.addEventListener('click',function(){
