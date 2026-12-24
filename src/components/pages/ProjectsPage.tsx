@@ -29,7 +29,7 @@ export default function ProjectsPage() {
         <span className="row-icon"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="0.75" y="0.75" width="62.5" height="62.5" rx="14" fill="#1c1c1c" stroke="#ffffff" strokeOpacity="0.14" strokeWidth="1.5" /><rect x="9" y="41" width="22" height="13" rx="3.5" fill="#ffffff" fillOpacity="0.35" /><rect x="21" y="26" width="22" height="13" rx="3.5" fill="#ffffff" fillOpacity="0.7" /><rect x="33" y="11" width="22" height="13" rx="3.5" fill="#fbbf24" /></svg></span>
         <span><span className="row-title">Migrax</span><span className="row-sub">Automatic SQL migrations for Java and beyond — generated from JPA/Hibernate entities or a SQL schema file, applied safely with numbered files, rollback scripts, locking, checksums and history.</span></span>
         <span className="row-meta"><span className="mono">Open source</span><span className="mono">Aug 2026 — Present</span></span>
-        <span className="row-arrow" aria-hidden="true">+</span>
+        <span className="row-arrow row-toggle" aria-hidden="true"></span>
       </button>
       <div className="row-detail"><div className="detail-in"><span className="spacer"></span><span className="spacer"></span><div className="detail-body">
         <h3>What it does</h3>
@@ -48,7 +48,7 @@ export default function ProjectsPage() {
         <span className="row-icon"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="0.75" y="0.75" width="62.5" height="62.5" rx="14" fill="#1c1c1c" stroke="#ffffff" strokeOpacity="0.14" strokeWidth="1.5" /><rect x="9" y="41" width="22" height="13" rx="3.5" fill="#ffffff" fillOpacity="0.35" /><rect x="21" y="26" width="22" height="13" rx="3.5" fill="#ffffff" fillOpacity="0.7" /><rect x="33" y="11" width="22" height="13" rx="3.5" fill="#fbbf24" /></svg></span>
         <span><span className="row-title">Migrax for IntelliJ IDEA</span><span className="row-sub">Database migrations without leaving the IDE — generate, review, apply and roll back SQL from JPA/Hibernate entities, running the Migrax CLI in the background so the editor, terminal and CI always agree.</span></span>
         <span className="row-meta"><span className="mono">Open source</span><span className="mono">Oct 2026 — Present</span></span>
-        <span className="row-arrow" aria-hidden="true">+</span>
+        <span className="row-arrow row-toggle" aria-hidden="true"></span>
       </button>
       <div className="row-detail"><div className="detail-in"><span className="spacer"></span><span className="spacer"></span><div className="detail-body">
         <h3>In the editor</h3>
@@ -67,7 +67,7 @@ export default function ProjectsPage() {
         <span className="row-icon"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" fill="#1c1917" /><path fill="#faf7f2" d="M15 6h2v5h5v2h-5v13h-2V13h-5V11h5z" /><circle cx="16" cy="16" r="11" fill="none" stroke="#b45309" strokeWidth="2" /></svg></span>
         <span><span className="row-title">quarkus-doctor</span><span className="row-sub">Catches Quarkus config bugs before you deploy — comparing application.properties / YAML against Kubernetes, Helm and Kustomize manifests in CI, before the image ships.</span></span>
         <span className="row-meta"><span className="mono">Open source</span><span className="mono">Jun 2026 — Present</span></span>
-        <span className="row-arrow" aria-hidden="true">+</span>
+        <span className="row-arrow row-toggle" aria-hidden="true"></span>
       </button>
       <div className="row-detail"><div className="detail-in"><span className="spacer"></span><span className="spacer"></span><div className="detail-body">
         <h3>The problem</h3>
@@ -86,7 +86,7 @@ export default function ProjectsPage() {
         <span className="row-icon"><SiteImage asset="project-ishpata.png" alt="" width={253} height={253} /></span>
         <span><span className="row-title">Ishpata News</span><span className="row-sub">A trilingual news site for Chitral and the Kalash valleys — English, Urdu (right-to-left) and Kalasha editions from one newsroom, designed, built and run end to end.</span></span>
         <span className="row-meta"><span className="mono">Live</span><span className="mono">Jan 2021 — Present</span></span>
-        <span className="row-arrow" aria-hidden="true">+</span>
+        <span className="row-arrow row-toggle" aria-hidden="true"></span>
       </button>
       <div className="row-detail"><div className="detail-in"><span className="spacer"></span><span className="spacer"></span><div className="detail-body">
         <h3>Newsroom &amp; readers</h3>

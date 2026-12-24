@@ -599,8 +599,13 @@ header.scrolled .head-in{min-height:52px}
 @media(hover:hover){.view-inner .row:hover .row-head,.view-inner .row:hover .write-head{background:transparent}
 .view-inner .row:hover .row-head::before,.view-inner .row:hover .write-head::before{transform:none}}
 .view-inner .row[hidden]{display:none}
-.view-inner .row-arrow{width:46px;height:46px;border:1px solid var(--line2);border-radius:50%;display:grid;place-items:center;font-size:22px;flex:none}
+.view-inner .row-arrow{width:46px;height:46px;border:1px solid var(--line2);border-radius:50%;display:grid;place-items:center;font-size:22px;line-height:1;flex:none;align-self:center;justify-self:end}
 .view-inner .row:hover .row-arrow{border-color:var(--accent)}
+.view-inner .row-toggle{position:relative}
+.view-inner .row-toggle::before,.view-inner .row-toggle::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:2px;background:currentColor;transform:translate(-50%,-50%)}
+.view-inner .row-toggle::after{transform:translate(-50%,-50%) rotate(90deg)}
+.view-inner .row:hover .row-toggle,.view-inner .row.open .row-toggle{transform:rotate(45deg)}
+.view-inner .row:hover .write-head .row-arrow{transform:none}
 .view-inner .row.open .row-head{background:var(--surface)}
 .view-inner .row.open .row-title{color:var(--accent)}
 .view-inner .row-detail{display:none}
