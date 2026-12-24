@@ -141,9 +141,9 @@ export default function HomePage() {
     <div className="photos reveal" id="photo-grid">
       <button className="ph-btn" type="button" data-cursor="Zoom +" data-cap="Gabin Jaba, Swat — 35.8° N"><SiteImage asset="ig-gabin-jaba.jpg" alt="Green mountain meadow at Gabin Jaba, Swat" /><span className="cap"><span>Gabin Jaba, Swat</span><span>35.8° N</span></span></button>
       <button className="ph-btn" type="button" data-cursor="Zoom +" data-cap="Kalash valleys — the children of home"><SiteImage asset="kalash-children.jpg" alt="Children in the Kalash valleys" /><span className="cap"><span>Kalash valleys</span><span>Home</span></span></button>
-      <button className="ph-btn" type="button" data-cursor="Zoom +" data-cap="Camera in hand — since 2014"><SiteImage asset="camera-in-hand.jpg" alt="Holding a camera in the mountains" /><span className="cap"><span>Camera in hand</span><span>Since 2014</span></span></button>
-      <button className="ph-btn" type="button" data-cursor="Zoom +" data-cap="Childhood — Kalash valleys"><SiteImage asset="childhood.jpg" alt="Childhood in the Kalash valleys" /><span className="cap"><span>Childhood</span><span>Kalash valleys</span></span></button>
       <button className="ph-btn" type="button" data-cursor="Zoom +" data-cap="Back home — Chitral"><SiteImage asset="back-home.jpg" alt="Mountain valley back home in Chitral" /><span className="cap"><span>Back home</span><span>Chitral</span></span></button>
+      <button className="ph-btn" type="button" data-cursor="Zoom +" data-cap="Childhood — Kalash valleys"><SiteImage asset="childhood.jpg" alt="Childhood in the Kalash valleys" /><span className="cap"><span>Childhood</span><span>Kalash valleys</span></span></button>
+      <button className="ph-btn" type="button" data-cursor="Zoom +" data-cap="Camera in hand — since 2014"><SiteImage asset="camera-in-hand.jpg" alt="Holding a camera in the mountains" /><span className="cap"><span>Camera in hand</span><span>Since 2014</span></span></button>
     </div>
   </section>
 </div>
