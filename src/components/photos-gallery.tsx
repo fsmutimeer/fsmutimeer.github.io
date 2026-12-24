@@ -102,7 +102,7 @@ export default function PhotosGallery() {
                   const idx = all.indexOf(p);
                   const label = `P.${String(startFig + pi + 1).padStart(2, "0")}`;
                   return (
-                    <figure key={idx} className={`photo${pi === 0 ? " featured" : ""}`}>
+                    <figure key={idx} className="photo">
                       <button className="photo-btn" type="button" data-cursor={p.video ? "Play" : "Zoom"} data-fig={label}
                         aria-label={`View larger photo: ${p.title}`} onClick={() => setLb(idx)}>
                         <Image src={p.img} alt={p.alt} width={p.w} height={p.h} loading="lazy"

@@ -228,9 +228,19 @@ var lb=document.getElementById('lightbox'),lbImg=document.getElementById('lbImg'
     lbTitle=document.getElementById('lbTitle'),lbMeta=document.getElementById('lbMeta'),
     lbLink=document.getElementById('lbLink'),lbIdx=0,lbList=PHOTOS,lbFocus=null;
 function showLb(){var p=lbList[lbIdx];
-  lbImg.classList.add('swap');lbImg.src=p.img||(window.__personal&&p.asset?window.__personal[p.asset]:'');lbImg.alt=p.alt;
-  if(lbImg.complete)lbImg.classList.remove('swap');
-  else lbImg.onload=function(){lbImg.classList.remove('swap');};
+  var src=p.img||(p.asset?'/images/'+p.asset:'')||(window.__personal&&p.asset?window.__personal[p.asset]:'');
+  /* Never leave the viewer black: only fade when actually swapping to an
+     unloaded image, and always clear the fade on load/error/timeout.
+     Previously a lazy, display:none lbImg could sit in .swap (opacity 0)
+     for seconds on first open (mosaic P.01). */
+  lbImg.alt=p.alt;
+  if(src&&lbImg.getAttribute('src')!==src){
+    lbImg.classList.add('swap');
+    var clear=function(){lbImg.classList.remove('swap');};
+    lbImg.onload=clear;lbImg.onerror=clear;setTimeout(clear,800);
+    lbImg.src=src;
+    if(lbImg.complete&&lbImg.naturalWidth)clear();
+  }else lbImg.classList.remove('swap');
   lbTitle.textContent=p.title;lbMeta.textContent=p.meta?'· '+p.meta:'';
   document.getElementById('lbCount').textContent='P.'+(lbIdx+1<10?'0':'')+(lbIdx+1)+' / '+lbList.length+(p.year?' · '+p.year:'');
   document.getElementById('lbProgress').style.width=((lbIdx+1)/lbList.length*100)+'%';
@@ -261,7 +271,10 @@ var homePhotos=Array.prototype.slice.call(document.querySelectorAll('.ph-btn')).
   var im=b.querySelector('img');
   return {img:im.getAttribute('src'),alt:im.alt,title:b.dataset.cap,meta:'',link:'',asset:im.getAttribute('data-asset')};});
 document.querySelectorAll('.ph-btn').forEach(function(b,i){
-  b.addEventListener('click',function(){openLb(homePhotos,i);});});
+  b.addEventListener('click',function(){openLb(homePhotos,i);});
+  /* preload viewer image on hover/focus so first open is instant */
+  var pre=function(){var im=new Image();im.src=homePhotos[i].img;};
+  b.addEventListener('mouseenter',pre);b.addEventListener('focus',pre);});
 
 /* copy email */
 var _b_copy_mail=document.getElementById('copy-mail');if(_b_copy_mail&&!_b_copy_mail.dataset.bound){_b_copy_mail.dataset.bound='1';_b_copy_mail.addEventListener('click',function(){

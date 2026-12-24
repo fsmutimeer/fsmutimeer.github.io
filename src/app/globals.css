@@ -1101,3 +1101,15 @@ footer{margin-top:clamp(40px,6vh,64px)}
   .view-home .photos{grid-auto-rows:176px}
   .view-inner .chapter figure img,.view-inner .side figure img{aspect-ratio:auto;max-height:none}
 }
+
+/* ===== retest fixes (2026-12-24): no featured crop, mosaic orientation ===== */
+/* Every Photos tile natural aspect incl. first-of-year: no span, no forced
+   ratio, no stretch to the tallest item in the row (P.02 legs-only crop). */
+.view-inner .photo-grid{align-items:start}
+.view-inner .photo,.view-inner .photo.featured{grid-column:auto;align-self:start}
+.view-inner .photo-btn,.view-inner .photo.featured .photo-btn{display:block;width:100%;height:auto;aspect-ratio:auto}
+.view-inner .photo-btn img,.view-inner .photo.featured .photo-btn img{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;object-position:center}
+/* Mosaic: portrait back-home now in single tile c (keep head in frame),
+   landscape camera-in-hand in wide tile e. */
+.view-home .ph-btn:nth-child(3) img{object-position:center 18%}
+.view-home .ph-btn:nth-child(5) img{object-position:center 38%}
