@@ -31,6 +31,11 @@ export default function AboutPage() {
         <a href="mailto:ishpata@hotmail.com">ishpata@hotmail.com <span aria-hidden="true">↗</span></a>
         <a href="https://www.linkedin.com/in/fsmutimeer/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
         <a href="https://github.com/fsmutimeer" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="https://medium.com/@fsmutimeer" target="_blank" rel="noopener">Medium <span aria-hidden="true">↗</span></a>
+        <a href="https://dev.to/fsmutimeer" target="_blank" rel="noopener">DEV <span aria-hidden="true">↗</span></a>
+        <a href="https://x.com/fsmutimeer" target="_blank" rel="noopener">X <span aria-hidden="true">↗</span></a>
+        <a href="https://www.facebook.com/fsmutimeer" target="_blank" rel="noopener">Facebook <span aria-hidden="true">↗</span></a>
+        <a href="https://www.instagram.com/fsmutimeer/" target="_blank" rel="noopener">Instagram <span aria-hidden="true">↗</span></a>
         <a href="/feroz_shah_cv.pdf" download="Feroz_Shah_CV.pdf">Download CV <span aria-hidden="true">↓</span></a>
       </div>
     </aside>

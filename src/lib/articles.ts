@@ -18,7 +18,7 @@ export const articles = data as Article[];
 export const platforms = [
   { name: "Migrax blog", url: "https://migrax.org/blog/" },
   { name: "Hashnode", url: "https://fsmutimeer.hashnode.dev" },
-  { name: "Medium", url: "https://medium.com/@ferozkalash" },
+  { name: "Medium", url: "https://medium.com/@fsmutimeer" },
   { name: "DEV", url: "https://dev.to/fsmutimeer" },
   { name: "X", url: "https://x.com/fsmutimeer" },
 ];

@@ -34,7 +34,11 @@ export default function SiteFooter() {
       <a className="magnetic" href="https://github.com/fsmutimeer" target="_blank" rel="noopener">GitHub ↗</a>
       <a className="magnetic" href="https://www.linkedin.com/in/fsmutimeer/" target="_blank" rel="noopener">LinkedIn ↗</a>
       <a className="magnetic" href="https://fsmutimeer.hashnode.dev" target="_blank" rel="noopener">Hashnode ↗</a>
-      <a className="magnetic" href="https://www.instagram.com/_u/fsmutimeer" target="_blank" rel="noopener">Instagram ↗</a>
+      <a className="magnetic" href="https://medium.com/@fsmutimeer" target="_blank" rel="noopener">Medium ↗</a>
+      <a className="magnetic" href="https://dev.to/fsmutimeer" target="_blank" rel="noopener">DEV ↗</a>
+      <a className="magnetic" href="https://x.com/fsmutimeer" target="_blank" rel="noopener">X ↗</a>
+      <a className="magnetic" href="https://www.facebook.com/fsmutimeer" target="_blank" rel="noopener">Facebook ↗</a>
+      <a className="magnetic" href="https://www.instagram.com/fsmutimeer/" target="_blank" rel="noopener">Instagram ↗</a>
     </div>
     <div className="giant" id="giant" aria-hidden="true">{"Feroz Shah".split("").map((c,i)=>(<span key={i} style={{"--i":i} as React.CSSProperties}>{c===" "?"\u00a0":c}</span>))}</div>
   </div>
