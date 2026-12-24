@@ -30,7 +30,7 @@ export default function SiteFooter() {
     <div className="btns foot-links">
       <button className="magnetic" id="copy-mail" type="button">Copy email</button>
       <a className="magnetic" href="tel:+923337022773">+92 333 7022773</a>
-      <a className="magnetic" href="/feroz_shah_cv.pdf" download>Download CV ↓</a>
+      <a className="magnetic" href="/feroz_shah_cv.pdf" download="Feroz_Shah_CV.pdf">Download CV ↓</a>
       <a className="magnetic" href="https://github.com/fsmutimeer" target="_blank" rel="noopener">GitHub ↗</a>
       <a className="magnetic" href="https://www.linkedin.com/in/fsmutimeer/" target="_blank" rel="noopener">LinkedIn ↗</a>
       <a className="magnetic" href="https://fsmutimeer.hashnode.dev" target="_blank" rel="noopener">Hashnode ↗</a>

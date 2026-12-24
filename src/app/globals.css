@@ -1039,3 +1039,65 @@ nav a:hover,nav a.active{color:var(--accent)!important}
 }
 @media(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){#cursor{display:none!important}}
 #cursor.big,#cursor.mini,#cursor.press{border-color:#121211;box-shadow:0 0 0 1.5px #121211;color:#121211}
+
+/* ===== QA fix-all (2026-12-24) ===== */
+:root{--faint:#6b6b66}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--faint:#9a9a94}}
+:root[data-theme="dark"]{--faint:#9a9a94}
+html{scroll-behavior:auto}
+/* photos: natural aspect, nothing cropped */
+.view-inner .photo-grid{align-items:start}
+.view-inner .photo-btn,.view-inner .photo.featured .photo-btn{aspect-ratio:auto;height:auto}
+.view-inner .photo-btn img,.view-inner .photo.featured .photo-btn img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain}
+.view-inner .photo figcaption{gap:2px 10px}
+.view-inner .photo .pt,.view-inner .photo .pm{min-width:0;overflow-wrap:anywhere}
+.play-badge{position:absolute;left:10px;top:10px;z-index:2;background:var(--accent-fill);color:#121211;font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;padding:6px 10px;pointer-events:none}
+/* year rail: solid, no overlap over photos */
+.view-inner .year-jump{background:var(--bg);backdrop-filter:none;z-index:40}
+.view-inner .year-jump button.on{border:1px solid #121211}
+/* about: natural figures + tighter spacing */
+.view-inner .chapter figure img,.view-inner .side figure img{width:100%;height:auto;aspect-ratio:auto;max-height:none;object-fit:contain}
+.view-inner .chapter{padding:clamp(22px,3.5vh,36px) 0}
+.view-inner .chapter h2{margin:8px 0 14px}
+.view-inner .pull{margin:20px 0}
+.view-inner .about-grid{margin-top:36px}
+.view-inner .timeline{margin-bottom:36px}
+.view-inner .hero-row{padding-bottom:32px}
+/* lightbox arrows both sides + video + fuller frame */
+.lb-stage .lb-prev{left:16px;right:auto}
+.lb-stage .lb-next{right:16px;left:auto}
+.lb-stage img{padding:0 16px}
+.lb-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:0 76px;background:#000}
+@media(max-width:640px){.lb-stage img{padding:0 8px}.lb-stage video{padding:0 52px}.lb-stage .lb-prev{left:6px}.lb-stage .lb-next{right:6px}}
+/* footer: no overlap/clip, less dead gap */
+footer{margin-top:clamp(40px,6vh,64px)}
+.foot-in{padding-top:clamp(32px,5vh,52px)}
+.giant{transform:none;margin-top:clamp(24px,4vh,40px);line-height:.92;padding-bottom:.06em}
+.foot-meta{position:relative;z-index:2;background:var(--bg)}
+/* pale + on yellow / hover affordances */
+.view-home .row:hover .exp-toggle,.view-home .exp-item.open .exp-toggle{color:#121211}
+.view-inner .row:hover .row-arrow{color:#121211}
+/* poster ovals/chips must not swallow letters */
+.view-inner .poster{overflow:visible}
+.view-inner .poster-chip{vertical-align:baseline}
+/* desktop sticky rail solid bg */
+.view-home .rail{background:var(--bg);padding-bottom:12px;z-index:2}
+/* MOBILE section headers: block layout, static solid rail, clear gap.
+   Fixes Selected work/Experience/Writing/Stack overlap screenshots. */
+@media(max-width:980px){
+  .view-home section.idx{display:block;padding:34px 0 6px}
+  .view-home .rail{position:static;background:var(--bg);margin:0 0 18px;padding:0 0 14px;border-bottom:1px solid var(--line)}
+  .view-home .rail .no{margin-bottom:6px}
+  .view-home .rail h2{line-height:1.12}
+  .view-home .rail p{margin-top:8px;max-width:60ch}
+  .view-home .rail .rail-bar{margin-top:12px;max-width:120px}
+  .view-home section.idx .rows,.view-home section.idx .stack,.view-home section.idx .photos{margin-top:0;clear:both}
+  .view-inner .chapter{padding:24px 0}
+  .view-inner .about-grid{margin-top:28px}
+}
+@media(max-width:640px){
+  .view-home section.idx{padding:28px 0 4px}
+  .view-home .rail{margin-bottom:14px}
+  .view-home .photos{grid-auto-rows:176px}
+  .view-inner .chapter figure img,.view-inner .side figure img{aspect-ratio:auto;max-height:none}
+}

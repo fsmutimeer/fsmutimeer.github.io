@@ -88,12 +88,13 @@ for (const m of media) {
   const d = new Date(m.timestamp);
   const meta = `${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}` +
     (m.media_type === "CAROUSEL_ALBUM" ? " · Carousel" : m.media_type === "VIDEO" ? " · Video" : "");
-  if (prev && prev.meta === meta) { photos.push(prev); continue; }
+  if (prev && prev.meta === meta && (m.media_type !== "VIDEO" || prev.video)) { photos.push(prev); continue; }
   const imgUrl = m.media_type === "VIDEO" ? m.thumbnail_url : m.media_url;
   if (!imgUrl) continue;
   photos.push({
     year: d.getUTCFullYear(),
-    img: await toDataUri(imgUrl),
+    ...(m.media_type === "VIDEO" && m.media_url ? { type: "video", video: prev?.video || m.media_url } : {}),
+    img: prev?.img || await toDataUri(imgUrl),
     alt: titleFromCaption(m.caption, "Instagram photo by Feroz Shah"),
     w: prev?.w || 1080, h: prev?.h || 1080,
     title: prev?.title || titleFromCaption(m.caption, "Untitled"),
