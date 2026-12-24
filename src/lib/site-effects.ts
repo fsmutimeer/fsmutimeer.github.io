@@ -147,8 +147,12 @@ document.querySelectorAll('#page-about .side figure,#page-about .chapter figure'
   f.addEventListener('click',function(){f.classList.toggle('colour');});});
 
 /* floating previews (home work + projects index) */
-var mx=innerWidth/2,my=innerHeight/2;
-if(!window.__fsMouse){window.__fsMouse=1;document.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;},{passive:true});}
+/* Shared pointer position on window: initSite re-runs on soft nav, and a
+   bind-once listener closing over per-init mx/my froze the cursor disc at
+   its pre-navigation spot while CSS kept the native cursor hidden. */
+var pos=window.__fsPos||(window.__fsPos={x:innerWidth/2,y:innerHeight/2,seen:false});
+var mx=pos.x,my=pos.y;
+if(!window.__fsMouse){window.__fsMouse=1;document.addEventListener('pointermove',function(e){if(e.pointerType&&e.pointerType!=='mouse')return;pos.x=e.clientX;pos.y=e.clientY;pos.seen=true;},{passive:true});}
 var icons={
  migrax:'<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="0.75" y="0.75" width="62.5" height="62.5" rx="14" fill="#1c1c1c" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1.5"/><rect x="9" y="41" width="22" height="13" rx="3.5" fill="#ffffff" fill-opacity="0.35"/><rect x="21" y="26" width="22" height="13" rx="3.5" fill="#ffffff" fill-opacity="0.7"/><rect x="33" y="11" width="22" height="13" rx="3.5" fill="#fbbf24"/></svg><span class="cap"><b>●</b> migrax.org — open source</span>',
  doctor:'<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#1c1917"/><path fill="#faf7f2" d="M15 6h2v5h5v2h-5v13h-2V13h-5V11h5z"/><circle cx="16" cy="16" r="11" fill="none" stroke="#b45309" stroke-width="2"/></svg><span class="cap"><b>●</b> quarkusdoctor.github.io</span>',
@@ -158,11 +162,11 @@ var icons={
   document.querySelectorAll('#work-rows .row').forEach(function(row){
     row.addEventListener('mouseenter',function(e){
       var _h=icons[row.dataset.preview]||'';if(preview.dataset.h!==row.dataset.preview){preview.dataset.h=row.dataset.preview;preview.innerHTML=_h;}
-      preview.classList.add('show');shown=true;px=mx=e.clientX;py=my=e.clientY;
+      preview.classList.add('show');shown=true;px=pos.x=e.clientX;py=pos.y=e.clientY;pos.seen=true;
       workRows.classList.add('dimming');});
     row.addEventListener('mouseleave',function(){
       preview.classList.remove('show');shown=false;workRows.classList.remove('dimming');});});
-  (function loop(){var dx=mx-px,dy=my-py;px+=dx*.11;py+=dy*.11;
+  (function loop(){var dx=pos.x-px,dy=pos.y-py;px+=dx*.11;py+=dy*.11;
     var tr=shown?Math.max(-9,Math.min(9,dx*.16)):0;rot+=(tr-rot)*.09;
     preview.style.transform='translate('+(px-170)+'px,'+(py-126)+'px) rotate('+rot.toFixed(2)+'deg) scale('+(shown?1:.86)+')';
     requestAnimationFrame(loop);})();})();
@@ -175,30 +179,39 @@ var icons={
       pvName.textContent=row.dataset.pvName;pvMeta.textContent=row.dataset.pvMeta;
       on=true;preview.classList.add('show');});
     row.addEventListener('mouseleave',function(){on=false;preview.classList.remove('show');});});
-  (function loop(){px+=(mx-px)*0.11;py+=(my-py)*0.11;
-    var target=Math.max(-7,Math.min(7,(mx-px)*0.06));tilt+=(target-tilt)*0.08;
+  (function loop(){px+=(pos.x-px)*0.11;py+=(pos.y-py)*0.11;
+    var target=Math.max(-7,Math.min(7,(pos.x-px)*0.06));tilt+=(target-tilt)*0.08;
     preview.style.left=px+'px';preview.style.top=py+'px';
     preview.style.transform='translate(-50%,-58%) rotate('+(-3+tilt)+'deg) scale('+(on?1:0.92)+')';
     requestAnimationFrame(loop);})();})();
 
-/* labelled cursor */
-if(fine&&!reduced){
+/* labelled cursor: 1:1 tracking, native cursor hidden only while disc live */
+(function(){
   var cursor=document.getElementById('cursor'),label=document.getElementById('cursor-label');
-  var cx=mx,cy=my;
-  (function cloop(){cx+=(mx-cx)*.22;cy+=(my-cy)*.22;
-    var half=cursor.offsetWidth/2;
-    cursor.style.transform='translate('+(cx-half)+'px,'+(cy-half)+'px)';
-    requestAnimationFrame(cloop);})();
+  if(!cursor)return;
+  if(!fine||reduced){cursor.style.display='none';document.documentElement.classList.remove('has-cursor');return;}
+  cursor.style.display='';
+  function place(){cursor.style.transform='translate3d('+pos.x+'px,'+pos.y+'px,0) translate(-50%,-50%)';}
+  function show(){place();cursor.classList.add('on');document.documentElement.classList.add('has-cursor');}
+  function hide(){cursor.classList.remove('on','big','mini','press');document.documentElement.classList.remove('has-cursor');}
+  if(pos.seen)show();
+  document.addEventListener('pointermove',function(e){
+    if(e.pointerType&&e.pointerType!=='mouse'){hide();return;}
+    pos.x=e.clientX;pos.y=e.clientY;pos.seen=true;show();
+  },{passive:true});
+  document.addEventListener('pointerdown',function(e){if(!e.pointerType||e.pointerType==='mouse')cursor.classList.add('press');});
+  document.addEventListener('pointerup',function(){cursor.classList.remove('press');});
+  document.documentElement.addEventListener('mouseleave',hide);
+  window.addEventListener('blur',hide);
+  document.addEventListener('visibilitychange',function(){if(document.hidden)hide();});
   document.querySelectorAll('[data-cursor]').forEach(function(el){
-    el.addEventListener('mouseenter',function(){label.textContent=el.dataset.cursor;cursor.classList.add('big');});
+    el.addEventListener('mouseenter',function(){if(label)label.textContent=el.dataset.cursor;cursor.classList.add('big');});
     el.addEventListener('mouseleave',function(){cursor.classList.remove('big');});});
   document.querySelectorAll('a,button').forEach(function(el){
     if(el.hasAttribute('data-cursor'))return;
     el.addEventListener('mouseenter',function(){cursor.classList.add('mini');});
     el.addEventListener('mouseleave',function(){cursor.classList.remove('mini');});});
-  document.addEventListener('mousedown',function(){cursor.classList.add('press');});
-  document.addEventListener('mouseup',function(){cursor.classList.remove('press');});
-}else{document.getElementById('cursor').style.display='none';}
+})();
 
 /* magnetic buttons */
 if(fine&&!reduced)document.querySelectorAll('.magnetic').forEach(function(el){
