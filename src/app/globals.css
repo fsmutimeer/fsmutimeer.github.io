@@ -146,7 +146,9 @@ nav a:hover::after,nav a.active::after{transform:scaleX(1)}
 .view-home div.row:hover .when,.view-home .exp-item.open .row .when{color:var(--accent)}
 .view-home .exp-item .row{border-bottom:0}
 .view-home .exp-item{border-bottom:1px solid var(--line)}
-.view-home .exp-toggle{font-size:20px;color:var(--faint);text-align:right;transition:transform .45s var(--ease),color .3s}
+.view-home .exp-toggle{position:relative;width:30px;height:30px;justify-self:end;align-self:center;color:var(--faint);transition:transform .45s var(--ease),color .3s}
+.view-home .exp-toggle::before,.view-home .exp-toggle::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:2px;background:currentColor;transform:translate(-50%,-50%)}
+.view-home .exp-toggle::after{transform:translate(-50%,-50%) rotate(90deg)}
 .view-home .exp-item.open .exp-toggle{transform:rotate(45deg);color:var(--accent)}
 .view-home .exp-detail{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease)}
 .view-home .exp-item.open .exp-detail{grid-template-rows:1fr}
@@ -211,6 +213,7 @@ footer{margin-top:clamp(64px,10vh,110px);border-top:2px solid var(--ink);overflo
 .view-home .row.small .when{grid-column:1}
 .view-home .row.small h3{grid-column:1}
 .view-home .row.small p{grid-column:1}
+.view-home .row.small .exp-toggle{grid-column:2;grid-row:1/span 3}
 .view-home .exp-detail ul{padding-left:14px}
 .view-home .hero-grid{grid-template-columns:1fr}
 .view-home .stack{grid-template-columns:1fr 1fr}
