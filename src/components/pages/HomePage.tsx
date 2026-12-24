@@ -31,7 +31,7 @@ export default function HomePage() {
           <a className="magnetic" href="https://github.com/fsmutimeer" target="_blank" rel="noopener">GitHub ↗</a>
           <a className="magnetic" href="https://www.linkedin.com/in/fsmutimeer/" target="_blank" rel="noopener">LinkedIn ↗</a>
           <a className="magnetic" href="https://fsmutimeer.hashnode.dev" target="_blank" rel="noopener">Hashnode ↗</a>
-          <a className="magnetic" href="/feroz_shah_cv.pdf" download>Download CV ↓</a>
+          <a className="magnetic" href="/feroz_shah_cv.pdf" download="Feroz_Shah_CV.pdf">Download CV ↓</a>
         </div>
         <div className="scroll-cue"><span className="arr">↓</span> Scroll</div>
       </div>
@@ -48,9 +48,9 @@ export default function HomePage() {
 
     <figure className="band" id="band" style={{marginLeft: "0", marginRight: "0"} as React.CSSProperties}>
       <div className="band-frame">
-        <SiteImage asset="ig-gabin-jaba.jpg" alt="Green mountain meadow at Gabin Jaba, Swat" id="band-img" priority />
+        <SiteImage asset="ig-gabin-jaba.jpg" alt="Green mountain meadow at Gabin Jaba, Swat" id="band-img" />
         <span className="band-title">the valleys that<br />made the engineer</span>
-        <Link className="band-inset" href="#off-duty" data-cursor="Photos ↓" aria-label="Jump to photography"><SiteImage asset="kalash-children.jpg" alt="Children in the Kalash valleys" priority /><span><span><b>Fig. 02</b> — Kalash</span><span>Home</span></span></Link>
+        <Link className="band-inset" href="#off-duty" data-cursor="Photos ↓" aria-label="Jump to photography"><SiteImage asset="kalash-children.jpg" alt="Children in the Kalash valleys" /><span><span><b>Fig. 02</b> — Kalash</span><span>Home</span></span></Link>
         <span className="band-cap"><span><b>Fig. 01</b> — Gabin Jaba, Swat</span><span>35.8° N · shot on the road home</span></span>
       </div>
       <figcaption className="band-fig"><span><b>Origin</b> — Kalash valleys, ~2,500 m</span><span>Photography since 2014</span><span>Scroll — colour returns</span></figcaption>
@@ -139,11 +139,11 @@ export default function HomePage() {
   <section className="idx" id="off-duty" data-index="05">
     <div className="rail reveal"><span className="no">05 / 05</span><h2>Off duty</h2><p>A camera in my hands since 2014. Click to open.</p><div className="rail-bar"><i></i></div></div>
     <div className="photos reveal" id="photo-grid">
-      <button className="ph-btn" type="button" data-cursor="Zoom +" data-cap="Gabin Jaba, Swat — 35.8° N"><SiteImage asset="ig-gabin-jaba.jpg" alt="Green mountain meadow at Gabin Jaba, Swat" priority /><span className="cap"><span>Gabin Jaba, Swat</span><span>35.8° N</span></span></button>
-      <button className="ph-btn" type="button" data-cursor="Zoom +" data-cap="Kalash valleys — the children of home"><SiteImage asset="kalash-children.jpg" alt="Children in the Kalash valleys" priority /><span className="cap"><span>Kalash valleys</span><span>Home</span></span></button>
-      <button className="ph-btn" type="button" data-cursor="Zoom +" data-cap="Camera in hand — since 2014"><SiteImage asset="camera-in-hand.jpg" alt="Holding a camera in the mountains" priority /><span className="cap"><span>Camera in hand</span><span>Since 2014</span></span></button>
-      <button className="ph-btn" type="button" data-cursor="Zoom +" data-cap="Back home — Chitral"><SiteImage asset="back-home.jpg" alt="Mountain valley back home in Chitral" priority /><span className="cap"><span>Back home</span><span>Chitral</span></span></button>
-      <button className="ph-btn" type="button" data-cursor="Zoom +" data-cap="Childhood — Kalash valleys"><SiteImage asset="childhood.jpg" alt="Childhood in the Kalash valleys" priority /><span className="cap"><span>Childhood</span><span>Kalash valleys</span></span></button>
+      <button className="ph-btn" type="button" data-cursor="Zoom +" data-cap="Gabin Jaba, Swat — 35.8° N"><SiteImage asset="ig-gabin-jaba.jpg" alt="Green mountain meadow at Gabin Jaba, Swat" /><span className="cap"><span>Gabin Jaba, Swat</span><span>35.8° N</span></span></button>
+      <button className="ph-btn" type="button" data-cursor="Zoom +" data-cap="Kalash valleys — the children of home"><SiteImage asset="kalash-children.jpg" alt="Children in the Kalash valleys" /><span className="cap"><span>Kalash valleys</span><span>Home</span></span></button>
+      <button className="ph-btn" type="button" data-cursor="Zoom +" data-cap="Camera in hand — since 2014"><SiteImage asset="camera-in-hand.jpg" alt="Holding a camera in the mountains" /><span className="cap"><span>Camera in hand</span><span>Since 2014</span></span></button>
+      <button className="ph-btn" type="button" data-cursor="Zoom +" data-cap="Childhood — Kalash valleys"><SiteImage asset="childhood.jpg" alt="Childhood in the Kalash valleys" /><span className="cap"><span>Childhood</span><span>Kalash valleys</span></span></button>
+      <button className="ph-btn" type="button" data-cursor="Zoom +" data-cap="Back home — Chitral"><SiteImage asset="back-home.jpg" alt="Mountain valley back home in Chitral" /><span className="cap"><span>Back home</span><span>Chitral</span></span></button>
     </div>
   </section>
 </div>

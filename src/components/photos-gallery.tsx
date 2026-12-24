@@ -2,7 +2,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 
-type Photo = { year: number; img: string; title: string; alt: string; meta: string; link: string; w: number; h: number };
+type Photo = { year: number; img: string; type?: string; video?: string; title: string; alt: string; meta: string; link: string; w: number; h: number };
 
 /* Photos load progressively, newest year first. Previously all nine
    per-year JSON files (~6 MB of data URIs) were awaited with Promise.all
@@ -15,6 +15,7 @@ export default function PhotosGallery() {
   const [error, setError] = useState(false);
   const [activeYear, setActiveYear] = useState<number | null>(null);
   const [lb, setLb] = useState<number | null>(null);
+  const [videoSrc, setVideoSrc] = useState<string | null>(null);
   const all = years.flatMap((y) => byYear[y] ?? []);
 
   const load = useCallback(() => {
@@ -55,6 +56,17 @@ export default function PhotosGallery() {
     return () => { document.removeEventListener("keydown", onKey); document.body.style.overflow = ""; };
   }, [lb, all.length]);
 
+  useEffect(() => {
+    setVideoSrc(null);
+    const cur = lb !== null ? all[lb] : null;
+    if (!cur?.video) return;
+    if (!cur.video.endsWith(".json")) { setVideoSrc(cur.video); return; }
+    let live = true;
+    fetch(cur.video).then((r) => r.json()).then((d) => { if (live) setVideoSrc(d.src); }).catch(() => {});
+    return () => { live = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lb]);
+
   let fig = 0;
   const current = lb !== null ? all[lb] : null;
   return (
@@ -91,11 +103,11 @@ export default function PhotosGallery() {
                   const label = `P.${String(startFig + pi + 1).padStart(2, "0")}`;
                   return (
                     <figure key={idx} className={`photo${pi === 0 ? " featured" : ""}`}>
-                      <button className="photo-btn" type="button" data-cursor="Zoom" data-fig={label}
+                      <button className="photo-btn" type="button" data-cursor={p.video ? "Play" : "Zoom"} data-fig={label}
                         aria-label={`View larger photo: ${p.title}`} onClick={() => setLb(idx)}>
                         <Image src={p.img} alt={p.alt} width={p.w} height={p.h} loading="lazy"
                           sizes="(max-width: 640px) 50vw, (max-width: 980px) 50vw, 33vw" />
-                        <span className="cap-overlay">{p.title}</span>
+                        {p.video && <span className="play-badge" aria-hidden="true">▶ Video</span>}<span className="cap-overlay">{p.title}</span>
                       </button>
                       <figcaption>
                         <span className="pt">{p.title}</span>
@@ -117,9 +129,9 @@ export default function PhotosGallery() {
             <button className="lb-btn" type="button" aria-label="Close photo viewer" onClick={() => setLb(null)}>✕</button>
           </div>
           <div className="lb-stage">
-            <button className="lb-btn" type="button" aria-label="Previous photo" onClick={() => setLb((lb - 1 + all.length) % all.length)}>←</button>
-            <Image id="lbImg" src={current.img} alt={current.alt} width={current.w} height={current.h} priority />
-            <button className="lb-btn" type="button" aria-label="Next photo" onClick={() => setLb((lb + 1) % all.length)}>→</button>
+            <button className="lb-btn lb-prev" type="button" aria-label="Previous photo" onClick={() => setLb((lb - 1 + all.length) % all.length)}>←</button>
+            {current.video ? <video key={current.video} id="lbVideo" src={videoSrc ?? undefined} poster={current.img.startsWith("data:") ? undefined : current.img} controls autoPlay playsInline preload="metadata" aria-label={current.alt} /> : <Image id="lbImg" src={current.img} alt={current.alt} width={current.w} height={current.h} priority />}
+            <button className="lb-btn lb-next" type="button" aria-label="Next photo" onClick={() => setLb((lb + 1) % all.length)}>→</button>
           </div>
           <div className="lb-cap">
             <span><span className="t">{current.title}</span> <span className="mono">· {current.meta}</span></span>

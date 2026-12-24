@@ -9,9 +9,9 @@ export default function SiteTail() {
 <div id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer"><div id="lbProgress"></div>
   <div className="lb-top"><span className="mono" id="lbCount"></span><button className="lb-btn" id="lbClose" type="button" aria-label="Close photo viewer">✕</button></div>
   <div className="lb-stage">
-    <button className="lb-btn" id="lbPrev" type="button" aria-label="Previous photo">←</button>
-    <SiteImage asset="ig-gabin-jaba.jpg" alt="" id="lbImg" priority />
-    <button className="lb-btn" id="lbNext" type="button" aria-label="Next photo">→</button>
+    <button className="lb-btn lb-prev" id="lbPrev" type="button" aria-label="Previous photo">←</button>
+    <SiteImage asset="ig-gabin-jaba.jpg" alt="" id="lbImg" />
+    <button className="lb-btn lb-next" id="lbNext" type="button" aria-label="Next photo">→</button>
   </div>
   <div className="lb-cap"><span><span className="t" id="lbTitle"></span> <span className="mono" id="lbMeta"></span></span><a id="lbLink" href="https://www.instagram.com/_u/fsmutimeer" target="_blank" rel="noopener">Open on Instagram ↗</a></div>
 </div>

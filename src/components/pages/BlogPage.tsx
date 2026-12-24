@@ -5,8 +5,8 @@ export default function BlogPage() {
     <>
 <section className="page view view-inner on" id="page-blog" aria-label="Blog">
   <div className="hero">
-    <div className="hero-meta"><span className="mono">Feroz Shah — <b>03 / Writing</b></span><span className="mono">Notes from production</span><span className="mono">Migrax blog · Hashnode · Medium · DEV · X</span></div>
-    <span className="hero-ghost" aria-hidden="true">03</span><h1 className="poster" aria-label="Writing">Wri<span className="poster-chip type" aria-hidden="true">notes</span><span className="serif">ting</span><span className="dot">.</span></h1>
+    <div className="hero-meta"><span className="mono">Feroz Shah — <b>02 / Writing</b></span><span className="mono">Notes from production</span><span className="mono">Migrax blog · Hashnode · Medium · DEV · X</span></div>
+    <span className="hero-ghost" aria-hidden="true">02</span><h1 className="poster" aria-label="Writing">Wri<span className="poster-chip type" aria-hidden="true">notes</span><span className="serif">ting</span><span className="dot">.</span></h1>
     <div className="hero-row">
       <p className="hero-intro">Database migrations, Quarkus, and the tools I build around them — <span className="serif">written down</span> so the next person doesn't debug it twice.</p>
       <div className="hero-side">
