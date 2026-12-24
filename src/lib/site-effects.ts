@@ -143,6 +143,25 @@ document.querySelectorAll('[data-filter]').forEach(function(btn){
 if(matchMedia('(hover: none)').matches){var rh=document.getElementById('rowHint');
   if(rh)rh.textContent='Tap a row to open the detail';}
 
+/* home experience: expand rows (delegated, bind-once — survives soft nav;
+   whole row incl. the + toggles, keyboard Enter/Space too) */
+if(!window.__fsExp){window.__fsExp=1;
+  var toggleExp=function(row){
+    var item=row.closest('.exp-item');if(!item)return;
+    var open=item.classList.toggle('open');
+    row.setAttribute('aria-expanded',open?'true':'false');
+    row.dataset.cursor=open?'Close −':'Open +';
+    var lbl=document.getElementById('cursor-label');
+    var cur=document.getElementById('cursor');
+    if(lbl&&cur&&cur.classList.contains('big'))lbl.textContent=row.dataset.cursor;};
+  document.addEventListener('click',function(e){
+    var row=e.target.closest&&e.target.closest('#exp-rows .exp-item .row');
+    if(row)toggleExp(row);});
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Enter'&&e.key!==' ')return;
+    var row=e.target.closest&&e.target.closest('#exp-rows .exp-item .row');
+    if(row){e.preventDefault();toggleExp(row);}});}
+
 /* about: tap figures for colour */
 document.querySelectorAll('#page-about .side figure,#page-about .chapter figure').forEach(function(f){
   f.addEventListener('click',function(){f.classList.toggle('colour');});});

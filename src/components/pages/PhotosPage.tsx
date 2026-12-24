@@ -11,7 +11,7 @@ export default function PhotosPage() {
     <div className="hero-row">
       <p className="hero-intro">All 93 frames from my Instagram, newest first — from the Kalash valleys to the city. Tap a photo to see it <span className="serif">larger</span> — the <b>▶ Videos</b> filter below plays the video clips right here.</p>
       <div className="hero-side">
-        <a href="https://www.instagram.com/_u/fsmutimeer" target="_blank" rel="noopener">@fsmutimeer on Instagram ↗</a>
+        <a href="https://www.instagram.com/fsmutimeer/" target="_blank" rel="noopener">@fsmutimeer on Instagram ↗</a>
         <span className="mono">Year rails stick while you scroll</span>
       </div>
     </div>

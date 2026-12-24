@@ -13,7 +13,7 @@ export default function SiteTail() {
     <SiteImage asset="ig-gabin-jaba.jpg" alt="" id="lbImg" priority />
     <button className="lb-btn lb-next" id="lbNext" type="button" aria-label="Next photo">→</button>
   </div>
-  <div className="lb-cap"><span><span className="t" id="lbTitle"></span> <span className="mono" id="lbMeta"></span></span><a id="lbLink" href="https://www.instagram.com/_u/fsmutimeer" target="_blank" rel="noopener">Open on Instagram ↗</a></div>
+  <div className="lb-cap"><span><span className="t" id="lbTitle"></span> <span className="mono" id="lbMeta"></span></span><a id="lbLink" href="https://www.instagram.com/fsmutimeer/" target="_blank" rel="noopener">Open on Instagram ↗</a></div>
 </div>
     </>
   );
