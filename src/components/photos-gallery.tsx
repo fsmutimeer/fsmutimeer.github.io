@@ -16,7 +16,12 @@ export default function PhotosGallery() {
   const [activeYear, setActiveYear] = useState<number | null>(null);
   const [lb, setLb] = useState<number | null>(null);
   const [videoSrc, setVideoSrc] = useState<string | null>(null);
+  const [filter, setFilter] = useState<"all" | "videos">("all");
   const all = years.flatMap((y) => byYear[y] ?? []);
+  const videoCount = all.filter((p) => p.video).length;
+  /* Videos are only 3 of 93, buried in 2021/2022 — the Videos filter
+     surfaces them without scrolling through years of photos. */
+  const visible = filter === "videos" ? all.filter((p) => p.video) : all;
 
   const load = useCallback(() => {
     setError(false);
@@ -48,17 +53,17 @@ export default function PhotosGallery() {
     if (lb === null) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setLb(null);
-      if (e.key === "ArrowRight") setLb((i) => (i === null ? i : (i + 1) % all.length));
-      if (e.key === "ArrowLeft") setLb((i) => (i === null ? i : (i - 1 + all.length) % all.length));
+      if (e.key === "ArrowRight") setLb((i) => (i === null ? i : (i + 1) % visible.length));
+      if (e.key === "ArrowLeft") setLb((i) => (i === null ? i : (i - 1 + visible.length) % visible.length));
     };
     document.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
     return () => { document.removeEventListener("keydown", onKey); document.body.style.overflow = ""; };
-  }, [lb, all.length]);
+  }, [lb, visible.length]);
 
   useEffect(() => {
     setVideoSrc(null);
-    const cur = lb !== null ? all[lb] : null;
+    const cur = lb !== null ? visible[lb] : null;
     if (!cur?.video) return;
     if (!cur.video.endsWith(".json")) { setVideoSrc(cur.video); return; }
     let live = true;
@@ -68,11 +73,15 @@ export default function PhotosGallery() {
   }, [lb]);
 
   let fig = 0;
-  const current = lb !== null ? all[lb] : null;
+  const current = lb !== null ? visible[lb] : null;
   return (
     <>
-      <nav className="year-jump" aria-label="Jump to year">
-        {years.map((y) => (
+      <nav className="year-jump" aria-label="Filter photos and jump to year">
+        <button type="button" className={filter === "all" ? "on" : ""} aria-pressed={filter === "all"}
+          onClick={() => { setFilter("all"); setLb(null); }}>All{all.length ? ` (${all.length})` : ""}</button>
+        <button type="button" className={filter === "videos" ? "on" : ""} aria-pressed={filter === "videos"}
+          onClick={() => { setFilter("videos"); setLb(null); }}>▶ Videos{videoCount ? ` (${videoCount})` : ""}</button>
+        {filter === "all" && years.map((y) => (
           <button key={y} type="button" className={activeYear === y ? "on" : ""} data-year={y}
             onClick={() => document.getElementById(`year-${y}`)?.scrollIntoView({ behavior: "smooth", block: "start" })}>
             {y}
@@ -87,8 +96,8 @@ export default function PhotosGallery() {
       {all.length === 0 && !error && <p className="mono">Loading photos…</p>}
       <div id="photoYears">
         {years.map((year) => {
-          const items = byYear[year];
-          if (!items) return null;
+          const items = filter === "videos" ? byYear[year]?.filter((p) => p.video) : byYear[year];
+          if (!items || items.length === 0) return null;
           const startFig = fig; fig += items.length;
           return (
             <div key={year} className={`year-block${activeYear === year ? " active" : ""}`} id={`year-${year}`} data-year={year}>
@@ -99,12 +108,12 @@ export default function PhotosGallery() {
               </div>
               <div className="photo-grid">
                 {items.map((p, pi) => {
-                  const idx = all.indexOf(p);
+                  const idx = visible.indexOf(p);
                   const label = `P.${String(startFig + pi + 1).padStart(2, "0")}`;
                   return (
                     <figure key={idx} className="photo">
                       <button className="photo-btn" type="button" data-cursor={p.video ? "Play" : "Zoom"} data-fig={label}
-                        aria-label={`View larger photo: ${p.title}`} onClick={() => setLb(idx)}>
+                        aria-label={p.video ? `Play video: ${p.title}` : `View larger photo: ${p.title}`} onClick={() => setLb(idx)}>
                         <Image src={p.img} alt={p.alt} width={p.w} height={p.h} loading="lazy"
                           sizes="(max-width: 640px) 50vw, (max-width: 980px) 50vw, 33vw" />
                         {p.video && <span className="play-badge" aria-hidden="true">▶ Video</span>}<span className="cap-overlay">{p.title}</span>
@@ -123,15 +132,15 @@ export default function PhotosGallery() {
       </div>
       {current && lb !== null && (
         <div id="lightbox" className="on" role="dialog" aria-modal="true" aria-label="Photo viewer">
-          <div id="lbProgress" style={{ width: `${((lb + 1) / all.length) * 100}%` }} />
+          <div id="lbProgress" style={{ width: `${((lb + 1) / visible.length) * 100}%` }} />
           <div className="lb-top">
-            <span className="mono">P.{String(lb + 1).padStart(2, "0")} / {all.length} · {current.year}</span>
+            <span className="mono">P.{String(lb + 1).padStart(2, "0")} / {visible.length} · {current.year}</span>
             <button className="lb-btn" type="button" aria-label="Close photo viewer" onClick={() => setLb(null)}>✕</button>
           </div>
           <div className="lb-stage">
-            <button className="lb-btn lb-prev" type="button" aria-label="Previous photo" onClick={() => setLb((lb - 1 + all.length) % all.length)}>←</button>
+            <button className="lb-btn lb-prev" type="button" aria-label="Previous photo" onClick={() => setLb((lb - 1 + visible.length) % visible.length)}>←</button>
             {current.video ? <video key={current.video} id="lbVideo" src={videoSrc ?? undefined} poster={current.img.startsWith("data:") ? undefined : current.img} controls autoPlay playsInline preload="metadata" aria-label={current.alt} /> : <Image id="lbImg" src={current.img} alt={current.alt} width={current.w} height={current.h} priority />}
-            <button className="lb-btn lb-next" type="button" aria-label="Next photo" onClick={() => setLb((lb + 1) % all.length)}>→</button>
+            <button className="lb-btn lb-next" type="button" aria-label="Next photo" onClick={() => setLb((lb + 1) % visible.length)}>→</button>
           </div>
           <div className="lb-cap">
             <span><span className="t">{current.title}</span> <span className="mono">· {current.meta}</span></span>

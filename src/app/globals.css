@@ -1113,3 +1113,11 @@ footer{margin-top:clamp(40px,6vh,64px)}
    landscape camera-in-hand in wide tile e. */
 .view-home .ph-btn:nth-child(3) img{object-position:center 18%}
 .view-home .ph-btn:nth-child(5) img{object-position:center 38%}
+
+/* ===== Cursor above lightbox + discoverable videos =====
+   #cursor was z-index:160, #lightbox 200: disc rendered under the
+   preview while html.has-cursor hid the native cursor, so no cursor
+   was visible to click next/close. Disc now sits above lightbox. */
+#cursor{z-index:300}
+/* video badge: bigger, bordered, unmissable on any photo */
+.play-badge{font-size:12px;font-weight:700;padding:8px 12px;border:1.5px solid #121211;box-shadow:3px 3px 0 #121211}
