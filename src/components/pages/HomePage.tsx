@@ -104,19 +104,19 @@ export default function HomePage() {
     <div className="rail reveal"><span className="no">02 / 05</span><h2>Experience</h2><p>From first dev job to owning the platform. Click a row for detail.</p><div className="rail-bar"><i></i></div></div>
     <div className="rows" id="exp-rows">
       <div className="exp-item">
-        <div className="row small" tabIndex={0} role="button" aria-expanded="false" data-cursor="Open +"><span className="when">2025 — Present</span><h3>Software &amp; DevOps Engineer, IT22 B.V.</h3><p>On-premises OpenShift &amp; OKD, Tekton, Argo CD GitOps — alongside Quarkus and Kafka.</p><span className="exp-toggle">+</span></div>
+        <div className="row small" tabIndex={0} role="button" aria-expanded="false" data-cursor="Open +"><span className="when">2025 — Present</span><h3>Software &amp; DevOps Engineer, IT22 B.V.</h3><p>On-premises OpenShift &amp; OKD, Tekton, Argo CD GitOps — alongside Quarkus and Kafka.</p><span className="exp-toggle" aria-hidden="true"></span></div>
         <div className="exp-detail"><div><ul><li>Runs on-premises OpenShift &amp; OKD clusters</li><li>Tekton pipelines and Argo CD GitOps delivery</li><li>Quarkus services with Kafka event flows</li></ul></div></div>
       </div>
       <div className="exp-item">
-        <div className="row small" tabIndex={0} role="button" aria-expanded="false" data-cursor="Open +"><span className="when">2023 — 2025</span><h3>Software Engineer, IT22 B.V.</h3><p>Led the backend team building ERP microservices: Quarkus, MongoDB, Camel, Kafka, Keycloak.</p><span className="exp-toggle">+</span></div>
+        <div className="row small" tabIndex={0} role="button" aria-expanded="false" data-cursor="Open +"><span className="when">2023 — 2025</span><h3>Software Engineer, IT22 B.V.</h3><p>Led the backend team building ERP microservices: Quarkus, MongoDB, Camel, Kafka, Keycloak.</p><span className="exp-toggle" aria-hidden="true"></span></div>
         <div className="exp-detail"><div><ul><li>Led the backend team on ERP microservices</li><li>Apache Camel integrations, MongoDB data layer</li><li>Keycloak identity across services</li></ul></div></div>
       </div>
       <div className="exp-item">
-        <div className="row small" tabIndex={0} role="button" aria-expanded="false" data-cursor="Open +"><span className="when">2021 — 2023</span><h3>Software Engineer, ESOLS Technologies</h3><p>Node.js and GraphQL backends for 6+ products — booking, marketplace, classifieds on AWS.</p><span className="exp-toggle">+</span></div>
+        <div className="row small" tabIndex={0} role="button" aria-expanded="false" data-cursor="Open +"><span className="when">2021 — 2023</span><h3>Software Engineer, ESOLS Technologies</h3><p>Node.js and GraphQL backends for 6+ products — booking, marketplace, classifieds on AWS.</p><span className="exp-toggle" aria-hidden="true"></span></div>
         <div className="exp-detail"><div><ul><li>Node.js and GraphQL backends, 6+ products</li><li>Booking, marketplace and classifieds platforms</li><li>Deployed and run on AWS</li></ul></div></div>
       </div>
       <div className="exp-item">
-        <div className="row small" tabIndex={0} role="button" aria-expanded="false" data-cursor="Open +"><span className="when">2017 — 2019</span><h3>M.Sc. IT, Quaid-i-Azam University</h3><p>President of the IIT Society; taught myself programming during COVID.</p><span className="exp-toggle">+</span></div>
+        <div className="row small" tabIndex={0} role="button" aria-expanded="false" data-cursor="Open +"><span className="when">2017 — 2019</span><h3>M.Sc. IT, Quaid-i-Azam University</h3><p>President of the IIT Society; taught myself programming during COVID.</p><span className="exp-toggle" aria-hidden="true"></span></div>
         <div className="exp-detail"><div><ul><li>President of the IIT Society</li><li>Self-taught programming during COVID — then straight into production work</li></ul></div></div>
       </div>
     </div>
