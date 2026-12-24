@@ -1025,3 +1025,17 @@ nav a:hover,nav a.active{color:var(--accent)!important}
   .view-home .photos{grid-auto-rows:176px}
   .view-home .band-frame img{object-position:center 35%}
 }
+
+/* ===== Custom cursor fix =====
+   Native cursor is hidden only while the disc is live (html.has-cursor,
+   set on first mouse move, cleared on leave/blur/hidden tab). Disc tracks
+   1:1 via translate(-50%,-50%) — no lerp, no offsetWidth reads, so width
+   transitions (big/mini) stay centred on the pointer. */
+#cursor{opacity:0;transition:width .35s var(--ease),height .35s var(--ease),background-color .3s,border-color .3s,opacity .15s}
+#cursor.on{opacity:1}
+@media(hover:hover) and (pointer:fine){
+  body,[data-cursor],.view-home button,.view-home .row,.view-home .ph-btn{cursor:auto}
+  html.has-cursor,html.has-cursor *{cursor:none!important}
+}
+@media(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){#cursor{display:none!important}}
+#cursor.big,#cursor.mini,#cursor.press{border-color:#121211;box-shadow:0 0 0 1.5px #121211;color:#121211}
