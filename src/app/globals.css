@@ -1131,3 +1131,27 @@ footer{margin-top:clamp(40px,6vh,64px)}
 #cursor{z-index:300}
 /* video badge: bigger, bordered, unmissable on any photo */
 .play-badge{font-size:12px;font-weight:700;padding:8px 12px;border:1.5px solid #121211;box-shadow:3px 3px 0 #121211}
+
+/* ===== Mobile home sections: dead space + header overlap (2026-12-27) =====
+   Root cause: `.view-home section.idx>*{position:relative}` (0,2,1) beats
+   `.view-home .rail{position:sticky/static}` (0,2,0), so the rail was
+   position:relative but kept `top:96px` from the sticky rule — shifted
+   96px down over the first row, leaving ~96px dead space above the
+   header (ghost numeral area in screenshots). Higher-specificity rules
+   below restore real sticky on desktop and true static flow on mobile. */
+.view-home section.idx>.rail{position:sticky;top:96px}
+@media(max-width:980px){
+  .view-home section.idx{display:block;padding:26px 0 6px}
+  .view-home section.idx>.rail{position:static;top:auto;transform:none;background:var(--bg);margin:0 0 16px;padding:0 0 14px;border-bottom:1px solid var(--line)}
+  .view-home section.idx::before{font-size:20vw;top:6px;opacity:.4}
+  .view-home .rail .no{margin-bottom:6px}
+  .view-home .rail h2{font-size:25px;line-height:1.12}
+  .view-home .rail p{margin-top:8px;max-width:60ch}
+  .view-home .rail .rail-bar{margin-top:12px;max-width:120px}
+  .view-home section.idx>.rows,.view-home section.idx>.stack,.view-home section.idx>.photos{margin-top:0;clear:both}
+}
+@media(max-width:640px){
+  .view-home section.idx{padding:22px 0 4px}
+  .view-home section.idx>.rail{margin-bottom:14px}
+  .view-home section.idx::before{font-size:19vw}
+}
