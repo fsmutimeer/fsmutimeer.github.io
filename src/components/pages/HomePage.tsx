@@ -75,10 +75,10 @@ export default function HomePage() {
 
     <figure className="band" id="band" style={{marginLeft: "0", marginRight: "0"} as React.CSSProperties}>
       <div className="band-frame">
-        <SiteImage asset="ig-gabin-jaba.jpg" alt="Green mountain meadow at Gabin Jaba, Swat" id="band-img" />
+        <SiteImage asset="kalash-forest-viewpoint.jpg" alt="Standing before Terichmir, seen from the Kalash Forest viewpoint" id="band-img" />
         <span className="band-title">the valleys that<br />made the engineer</span>
         <Link className="band-inset" href="#off-duty" data-cursor="Photos ↓" aria-label="Jump to photography"><SiteImage asset="kalash-children.jpg" alt="Children in the Kalash valleys" /><span><span><b>Fig. 02</b> — Kalash</span><span>Home</span></span></Link>
-        <span className="band-cap"><span><b>Fig. 01</b> — Gabin Jaba, Swat</span><span>35.8° N · shot on the road home</span></span>
+        <span className="band-cap"><span><b>Fig. 01</b> — Kalash Forest viewpoint</span><span>Terichmir · Chitral · Kalasha valleys</span></span>
       </div>
       <figcaption className="band-fig"><span><b>Origin</b> — Kalash valleys, ~2,500 m</span><span>Photography since 2014</span><span>Scroll — colour returns</span></figcaption>
     </figure>
