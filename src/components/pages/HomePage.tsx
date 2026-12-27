@@ -28,14 +28,6 @@ export default function HomePage() {
         <p className="intro">I build <span id="rotator">Java microservices</span> — and run the platform they ship to. One engineer across the whole path: code, events, clusters, pipelines.</p>
         <div className="btns">
           <a className="primary magnetic" href="mailto:ishpata@hotmail.com">Get in touch ↗</a>
-          <a className="magnetic" href="https://github.com/fsmutimeer" target="_blank" rel="noopener">GitHub ↗</a>
-          <a className="magnetic" href="https://www.linkedin.com/in/fsmutimeer/" target="_blank" rel="noopener">LinkedIn ↗</a>
-          <a className="magnetic" href="https://fsmutimeer.hashnode.dev" target="_blank" rel="noopener">Hashnode ↗</a>
-          <a className="magnetic" href="https://medium.com/@fsmutimeer" target="_blank" rel="noopener">Medium ↗</a>
-          <a className="magnetic" href="https://dev.to/fsmutimeer" target="_blank" rel="noopener">DEV ↗</a>
-          <a className="magnetic" href="https://x.com/fsmutimeer" target="_blank" rel="noopener">X ↗</a>
-          <a className="magnetic" href="https://www.facebook.com/fsmutimeer" target="_blank" rel="noopener">Facebook ↗</a>
-          <a className="magnetic" href="https://www.instagram.com/fsmutimeer/" target="_blank" rel="noopener">Instagram ↗</a>
           <a className="magnetic" href="/feroz_shah_cv.pdf" download="Feroz_Shah_CV.pdf">Download CV ↓</a>
         </div>
         <div className="scroll-cue"><span className="arr">↓</span> Scroll</div>
