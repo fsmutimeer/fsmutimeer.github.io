@@ -6,12 +6,8 @@ export default function AboutPage() {
     <>
 <section className="page view view-inner on" id="page-about" aria-label="About">
   <div className="hero">
-    <div className="hero-meta"><span className="mono">Feroz Shah — <b>04 / About</b></span><span className="mono">Kalash → Chitral → the cluster</span><span className="mono">Est. valleys, ~2,500m</span></div>
+    <div className="hero-meta"><span className="mono">Feroz Shah — <b>04 / About</b></span></div>
     <span className="hero-ghost" aria-hidden="true">04</span><h1 className="poster" aria-label="About me">About <span style={{whiteSpace: "nowrap"} as React.CSSProperties}><span className="poster-chip" aria-hidden="true"><SiteImage asset="portrait.jpg" alt="" priority /></span><span className="serif">me</span></span><span className="dot">.</span></h1>
-    <div className="hero-row">
-      <p className="hero-intro">A longer note on where I come from, how I found my way into software, and the <span className="serif">mountains</span> I still think of as home.</p>
-      <div className="hero-side"><span className="mono">Six chapters · 2014 — present</span></div>
-    </div>
   </div>
 
   <div className="ticker" aria-hidden="true"><div className="ticker-track"><div style={{display: "flex"} as React.CSSProperties}><span>Kalash ~2,500m<i>✳</i></span><span><em>home</em><i>✳</i></span><span>Chitral<i>✳</i></span><span>Quaid-i-Azam<i>✳</i></span><span><em>since 2014, a camera</em><i>✳</i></span><span>the cluster ∞<i>✳</i></span><span><em>finding my way back</em><i>✳</i></span></div><div style={{display: "flex"} as React.CSSProperties}><span>Kalash ~2,500m<i>✳</i></span><span><em>home</em><i>✳</i></span><span>Chitral<i>✳</i></span><span>Quaid-i-Azam<i>✳</i></span><span><em>since 2014, a camera</em><i>✳</i></span><span>the cluster ∞<i>✳</i></span><span><em>finding my way back</em><i>✳</i></span></div></div></div><div className="about-grid">
