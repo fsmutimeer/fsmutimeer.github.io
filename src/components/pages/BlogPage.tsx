@@ -56,11 +56,11 @@ export default function BlogPage() {
     </Link>
   ) : (
     <div className="mag-featured mag-placeholder" aria-label="First place story coming soon">
-      <span className="mag-media"><SiteImage asset="ig-gabin-jaba.jpg" alt="Green mountain meadow at Gabin Jaba, Swat" priority /></span>
+      <span className="mag-media"><SiteImage asset="kalash-forest-viewpoint.jpg" alt="Snow peaks and forested ridges seen from the Kalash-Forest viewpoint" priority /></span>
       <span className="mag-text">
-        <span className="mono mag-kicker">Places · Photo notes</span>
+        <span className="mono mag-kicker">Places · Kalash-Forest viewpoint</span>
         <span className="mag-title">The valleys, <span className="serif">in writing</span></span>
-        <span className="mag-excerpt">Place stories and photo notes from Kalash, Chitral and the road home are coming to this space. The first one is being written — tech notes below meanwhile.</span>
+        <span className="mag-excerpt">Taken in the Kalash-Forest area — a viewpoint for Chitral, the Kalasha valleys and Terichmir. The first place story is being written — tech notes below meanwhile.</span>
         <span className="mono mag-meta">First story — coming soon</span>
       </span>
     </div>
