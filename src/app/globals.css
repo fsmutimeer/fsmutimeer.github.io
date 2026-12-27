@@ -1178,3 +1178,14 @@ footer{margin-top:clamp(40px,6vh,64px)}
 .social-row a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;color:var(--body);transition:color .2s,background-color .2s}
 .social-row svg{width:21px;height:21px;fill:currentColor}
 .social-row a:hover,.social-row a:focus-visible{color:#121211;background:var(--accent-fill)}
+
+/* footer contact option B: big yellow tap-to-copy email, quiet links */
+.mail-block{display:block;width:100%;text-align:left;border:0;cursor:pointer;background:var(--accent-fill);color:#121211;padding:clamp(20px,3.4vw,36px);margin-top:18px;font-family:var(--sans);transition:background-color .25s,color .25s}
+.mail-block:hover,.mail-block:focus-visible{background:#121211;color:var(--accent-bright)}
+.mail-block-top{display:flex;justify-content:space-between;gap:16px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:clamp(10px,1.6vw,18px)}
+.mail-block-addr{display:block;font-family:var(--display);font-size:clamp(24px,5.4vw,76px);font-weight:700;letter-spacing:-.03em;line-height:1.02;word-break:break-all}
+.foot-quiet{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:10px;font-size:15px}
+.foot-quiet a{display:inline-flex;align-items:center;min-height:44px;color:var(--dim);text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--line2);transition:color .2s}
+.foot-quiet a:hover,.foot-quiet a:focus-visible{color:var(--accent)}
+.foot-quiet span{color:var(--faint)}
+@media(max-width:640px){.mail-block{padding:20px 18px}.mail-block-addr{font-size:clamp(21px,6.4vw,28px)}}

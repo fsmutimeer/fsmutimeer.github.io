@@ -335,11 +335,12 @@ if(!window.__fsLbBound){window.__fsLbBound=1;
 /* copy email */
 var _b_copy_mail=document.getElementById('copy-mail');if(_b_copy_mail&&!_b_copy_mail.dataset.bound){_b_copy_mail.dataset.bound='1';_b_copy_mail.addEventListener('click',function(){
   var btn=this,mail='ishpata@hotmail.com';
-  function done(){btn.textContent='Copied ✓';setTimeout(function(){btn.textContent='Copy email';},1700);}
+  var state=btn.querySelector('.copy-state');
+  function done(){if(state){state.textContent='Copied ✓';setTimeout(function(){state.textContent='Copy ↗';},1700);}}
   if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(mail).then(done).catch(function(){btn.textContent=mail;});
+    navigator.clipboard.writeText(mail).then(done).catch(function(){if(state)state.textContent=mail;});
   }else{var ta=document.createElement('textarea');ta.value=mail;document.body.appendChild(ta);
-    ta.select();try{document.execCommand('copy');done();}catch(e){btn.textContent=mail;}
+    ta.select();try{document.execCommand('copy');done();}catch(e){if(state)state.textContent=mail;}
     ta.remove();}});}
 
 /* giant footer letters */
