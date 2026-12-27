@@ -26,6 +26,11 @@ export const metadata: Metadata = {
 
 const chunkRecovery = `(function(){function stale(m){return /ChunkLoadError|Loading chunk|dynamically imported/i.test(m||"")}function go(m){if(!stale(m))return;try{var l=+sessionStorage.getItem("fs-chunk-reload")||0;if(Date.now()-l>30000){sessionStorage.setItem("fs-chunk-reload",String(Date.now()));location.reload()}}catch(e){}}window.addEventListener("error",function(e){go(e.message)},true);window.addEventListener("unhandledrejection",function(e){go(e.reason&&e.reason.message)})})();`;
 const themeInit = `try{var t=localStorage.getItem("fs-theme");document.documentElement.dataset.theme=(t==="light"?"light":"dark");}catch(e){document.documentElement.dataset.theme="dark";}`;
+/* GitHub Pages serves this app for paths like // or /blog//, but the Next
+   router can't match a doubled slash and lands on the error boundary.
+   Collapse repeated slashes before hydration; search/hash are preserved.
+   Runs on the 404 page too (same root layout), so //blog/ recovers. */
+const normalizePath = `(function(){try{var p=location.pathname;if(p.indexOf("//")>-1){location.replace(p.replace(/\\/{2,}/g,"/")+location.search+location.hash);}}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
@@ -44,6 +49,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           href="https://fonts.googleapis.com/css2?family=Fragment+Mono:ital@0;1&display=swap"
           rel="stylesheet"
         />
+        <script dangerouslySetInnerHTML={{ __html: normalizePath }} />
         <script dangerouslySetInnerHTML={{ __html: chunkRecovery }} />
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
       </head>
