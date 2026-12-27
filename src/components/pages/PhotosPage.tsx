@@ -15,12 +15,6 @@ export default function PhotosPage() {
         <span className="mono">Year rails stick while you scroll</span>
       </div>
     </div>
-    <div className="stats">
-      <div className="stat"><b>93</b><span className="mono">Frames</span></div>
-      <div className="stat"><b>09</b><span className="mono">Years — 2018 to 2026</span></div>
-      <div className="stat"><b>42</b><span className="mono">Frames in 2021 alone</span></div>
-      <div className="stat"><b>2014<i>→</i></b><span className="mono">Behind a camera since</span></div>
-    </div>
   </div>
   <PhotosGallery />
 </section>
