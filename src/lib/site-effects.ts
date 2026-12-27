@@ -7,7 +7,7 @@ export function initSite(PAGE: string) {
 var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
 var PAGES=['home','projects','blog','photos','about'];
-var TITLES={home:'Feroz Shah — Software & DevOps Engineer',projects:'Projects — Feroz Shah',about:'About — Feroz Shah',blog:'Writing — Feroz Shah',photos:'Photos — Feroz Shah'};
+var TITLES={home:'Feroz Shah — Software & DevOps Engineer',projects:'Projects — Feroz Shah',about:'About — Feroz Shah',blog:'Blog — Feroz Shah',photos:'Photos — Feroz Shah'};
 var LABELS={home:'Home',projects:'Projects',about:'About',blog:'Blog',photos:'Photos'};
 var current=PAGE;
 

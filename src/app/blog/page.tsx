@@ -3,7 +3,7 @@ import Interactions from "@/components/interactions";
 import BlogPage from "@/components/pages/BlogPage";
 
 export const metadata: Metadata = {
-  title: "Writing — Feroz Shah",
+  title: "Blog — Feroz Shah",
   description: "Notes on Quarkus, migrations and platform engineering.",
   alternates: { canonical: "/blog/" },
 };
