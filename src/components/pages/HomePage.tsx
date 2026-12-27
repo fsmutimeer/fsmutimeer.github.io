@@ -10,10 +10,10 @@ export default function HomePage() {
 <div className="wrap">
   <div className="hero">
     <div className="meta-row">
-      <span><b>Vibe Coding</b><br />Building with AI</span>
+      <span><b>Vibe Coding</b><br />Sometimes — exploring</span>
       <span><b>Backend &amp; Platform</b><br />Java · Kafka · Kubernetes</span>
       <span><b>Software &amp; DevOps</b><br />Quarkus · OpenShift · GitOps</span>
-      <span className="r"><b>Agentic AI</b><br />AI agents — exploring</span>
+      <span className="r"><b>Agentic AI</b><br />Building AI agents</span>
     </div>
     <h1 className="name" aria-label="Feroz Shah">
       <span className="line"><span className="inner" aria-hidden="true"><span className="ch" style={{"--i": "0"} as React.CSSProperties}>F</span><span className="ch" style={{"--i": "1"} as React.CSSProperties}>e</span><span className="ch" style={{"--i": "2"} as React.CSSProperties}>r</span><span className="ch" style={{"--i": "3"} as React.CSSProperties}>o</span><span className="ch" style={{"--i": "4"} as React.CSSProperties}>z</span><span className="ch stop" style={{"--i": "5"} as React.CSSProperties}>.</span></span></span>
@@ -21,7 +21,7 @@ export default function HomePage() {
     </h1>
     <div className="hero-grid">
       <div>
-        <p className="role">Software &amp; DevOps Engineer — from <span className="serif">Kalash</span> to the cluster</p>
+        <p className="role">Software &amp; DevOps Engineer — building <span className="serif">AI agents</span></p>
         <span className="role-note">born in the valleys, shipping to production since 2021 ↗</span>
       </div>
       <div>
