@@ -16,14 +16,14 @@ export default function ProjectsPage() {
     </div>
     <div className="stats">
       <div className="stat"><b>04</b><span className="mono">Projects</span></div>
-      <div className="stat"><b>12</b><span className="mono">Databases Migrax supports</span></div>
+      <div className="stat"><b>12<i>+</i></b><span className="mono">Databases Migrax supports</span></div>
       <div className="stat"><b>03<i>+</i>1</b><span className="mono">Open source + live platform</span></div>
       <div className="stat"><b>2021<i>→</i></b><span className="mono">Ishpata News, running since</span></div>
     </div>
   </div>
 
-  <div className="ticker" aria-hidden="true"><div className="ticker-track"><div style={{display: "flex"} as React.CSSProperties}><span>Migrax<i>✳</i></span><span><em>migrations, generated</em><i>✳</i></span><span>IntelliJ IDEA<i>✳</i></span><span>quarkus-doctor<i>✳</i></span><span><em>fail the build</em><i>✳</i></span><span>Ishpata News<i>✳</i></span><span>12 databases<i>✳</i></span><span>Apache 2.0<i>✳</i></span></div><div style={{display: "flex"} as React.CSSProperties}><span>Migrax<i>✳</i></span><span><em>migrations, generated</em><i>✳</i></span><span>IntelliJ IDEA<i>✳</i></span><span>quarkus-doctor<i>✳</i></span><span><em>fail the build</em><i>✳</i></span><span>Ishpata News<i>✳</i></span><span>12 databases<i>✳</i></span><span>Apache 2.0<i>✳</i></span></div></div></div><div className="filterbar" role="group" aria-label="Filter projects"><span className="mono">Filter</span><button type="button" data-filter="all" aria-pressed="true">All · 4</button><button type="button" data-filter="oss" aria-pressed="false">Open source · 3</button><button type="button" data-filter="live" aria-pressed="false">Live · 1</button><span className="mono count" id="filterCount">Showing 4 / 4</span></div><div className="index" id="projIndex">
-    <article className="row" data-kind="oss" data-pv-name="Migrax" data-pv-meta="Open source · 12 databases">
+  <div className="ticker" aria-hidden="true"><div className="ticker-track"><div style={{display: "flex"} as React.CSSProperties}><span>Migrax<i>✳</i></span><span><em>migrations, generated</em><i>✳</i></span><span>IntelliJ IDEA<i>✳</i></span><span>quarkus-doctor<i>✳</i></span><span><em>fail the build</em><i>✳</i></span><span>Ishpata News<i>✳</i></span><span>12+ databases<i>✳</i></span><span>Apache 2.0<i>✳</i></span></div><div style={{display: "flex"} as React.CSSProperties}><span>Migrax<i>✳</i></span><span><em>migrations, generated</em><i>✳</i></span><span>IntelliJ IDEA<i>✳</i></span><span>quarkus-doctor<i>✳</i></span><span><em>fail the build</em><i>✳</i></span><span>Ishpata News<i>✳</i></span><span>12+ databases<i>✳</i></span><span>Apache 2.0<i>✳</i></span></div></div></div><div className="filterbar" role="group" aria-label="Filter projects"><span className="mono">Filter</span><button type="button" data-filter="all" aria-pressed="true">All · 4</button><button type="button" data-filter="oss" aria-pressed="false">Open source · 3</button><button type="button" data-filter="live" aria-pressed="false">Live · 1</button><span className="mono count" id="filterCount">Showing 4 / 4</span></div><div className="index" id="projIndex">
+    <article className="row" data-kind="oss" data-pv-name="Migrax" data-pv-meta="Open source · 12+ databases">
       <button className="row-head" type="button" aria-expanded="false" data-cursor="Open">
         <span className="row-num">P.01</span>
         <span className="row-icon"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="0.75" y="0.75" width="62.5" height="62.5" rx="14" fill="#1c1c1c" stroke="#ffffff" strokeOpacity="0.14" strokeWidth="1.5" /><rect x="9" y="41" width="22" height="13" rx="3.5" fill="#ffffff" fillOpacity="0.35" /><rect x="21" y="26" width="22" height="13" rx="3.5" fill="#ffffff" fillOpacity="0.7" /><rect x="33" y="11" width="22" height="13" rx="3.5" fill="#fbbf24" /></svg></span>
@@ -34,10 +34,10 @@ export default function ProjectsPage() {
       <div className="row-detail"><div className="detail-in"><span className="spacer"></span><span className="spacer"></span><div className="detail-body">
         <h3>What it does</h3>
         <p>Reads JPA/Hibernate entities — or a plain SQL schema for Go, Node.js, Python and other languages — and writes numbered SQL migrations with matching rollback scripts. Runs as a standalone CLI, Maven and Gradle plugins, or at startup in Spring Boot, Quarkus, Micronaut, Helidon and Jakarta EE.</p>
-        <p>Coverage spans PostgreSQL, MySQL, MariaDB, SQL Server, Oracle, H2, SQLite, CockroachDB, YugabyteDB, TiDB, HSQLDB and Derby, reading Hibernate 4.0–7.4, EclipseLink, OpenJPA, Spring Data JDBC and Micronaut Data models.</p>
+        <p>Coverage spans 12+ databases — PostgreSQL, CockroachDB, YugabyteDB 2024.2+, MySQL 8, MariaDB, TiDB 7.5+, SQL Server, Oracle 12c+, H2, HSQLDB 2.7+, Derby 10.16+ and SQLite 3.35+, plus hosted Supabase, Neon and Vitess — reading Hibernate 4.0–7.4, EclipseLink, OpenJPA, Spring Data JDBC and Micronaut Data models.</p>
         <h3>Built for safety</h3>
         <p>Zero-downtime generation, data-keeping rollbacks, verification against a throwaway database, drift checks and SQL linting — so a migration is reviewed like code, not trusted like magic. Also ships an MCP server for AI assistants, a container image, a Java API and a JUnit 5 extension. Published on Maven Central (org.migrax), Homebrew and Scoop under Apache License 2.0.</p>
-        <div className="tags"><span>Java</span><span>JPA / Hibernate</span><span>Maven</span><span>Gradle</span><span>12 databases</span></div>
+        <div className="tags"><span>Java</span><span>JPA / Hibernate</span><span>Maven</span><span>Gradle</span><span>12+ databases</span></div>
         <div className="detail-links"><a href="https://migrax.org" target="_blank" rel="noopener">migrax.org ↗</a><a className="ghost" href="https://github.com/fsmutimeer/migrax" target="_blank" rel="noopener">GitHub ↗</a></div>
       </div></div></div>
     </article>
