@@ -101,10 +101,10 @@ export default function HomePage() {
     </div>
 
     <div className="stats reveal">
-      <div><p className="n"><span data-count="5" id="years">0</span><small>+</small><small>yrs</small></p><p className="l">Shipping to production since 2021 — backend &amp; platform</p></div>
-      <div><p className="n"><span data-count="12">0</span><small>+</small></p><p className="l">Databases supported by Migrax — PostgreSQL, MySQL 8, Oracle 12c+, SQLite 3.35+ and more</p></div>
-      <div><p className="n"><span data-count="6">0</span><small>+</small></p><p className="l">Products shipped at ESOLS — booking, marketplace, classifieds</p></div>
-      <div><p className="n"><span data-count="3">0</span></p><p className="l">Languages on Ishpata News — English, Urdu, Kalasha</p></div>
+      <div><p className="n"><span data-count="5" id="years">5</span><small>+</small><small>yrs</small></p><p className="l">Shipping to production since 2021 — backend &amp; platform</p></div>
+      <div><p className="n"><span data-count="12">12</span><small>+</small></p><p className="l">Databases supported by Migrax — PostgreSQL, MySQL 8, Oracle 12c+, SQLite 3.35+ and more</p></div>
+      <div><p className="n"><span data-count="6">6</span><small>+</small></p><p className="l">Products shipped at ESOLS — booking, marketplace, classifieds</p></div>
+      <div><p className="n"><span data-count="3">3</span></p><p className="l">Languages on Ishpata News — English, Urdu, Kalasha</p></div>
     </div>
   </div>
 </div>

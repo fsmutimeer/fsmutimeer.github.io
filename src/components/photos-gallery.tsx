@@ -131,15 +131,15 @@ export default function PhotosGallery() {
         })}
       </div>
       {current && lb !== null && (
-        <div id="lightbox" className="on" role="dialog" aria-modal="true" aria-label="Photo viewer">
-          <div id="lbProgress" style={{ width: `${((lb + 1) / visible.length) * 100}%` }} />
+        <div className="lightbox on" onClick={(e)=>{if(e.target===e.currentTarget)setLb(null)}} role="dialog" aria-modal="true" aria-label="Photo viewer">
+          <div className="lb-progress" style={{ width: `${((lb + 1) / visible.length) * 100}%` }} />
           <div className="lb-top">
             <span className="mono">P.{String(lb + 1).padStart(2, "0")} / {visible.length} · {current.year}</span>
             <button className="lb-btn" type="button" aria-label="Close photo viewer" onClick={() => setLb(null)}>✕</button>
           </div>
           <div className="lb-stage">
             <button className="lb-btn lb-prev" type="button" aria-label="Previous photo" onClick={() => setLb((lb - 1 + visible.length) % visible.length)}>←</button>
-            {current.video ? <video key={current.video} id="lbVideo" src={videoSrc ?? undefined} poster={current.img.startsWith("data:") ? undefined : current.img} controls autoPlay playsInline preload="metadata" aria-label={current.alt} /> : <Image id="lbImg" src={current.img} alt={current.alt} width={current.w} height={current.h} priority />}
+            {current.video ? <video key={current.video} id="lbVideo" src={videoSrc ?? undefined} poster={current.img.startsWith("data:") ? undefined : current.img} controls autoPlay playsInline preload="metadata" aria-label={current.alt} /> : <Image className="lb-img" src={current.img} alt={current.alt} width={current.w} height={current.h} priority />}
             <button className="lb-btn lb-next" type="button" aria-label="Next photo" onClick={() => setLb((lb + 1) % visible.length)}>→</button>
           </div>
           <div className="lb-cap">

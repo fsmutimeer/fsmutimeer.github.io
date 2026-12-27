@@ -1,6 +1,10 @@
 // @ts-nocheck
 /* Flagship interactions, ported from the approved design. PAGE is the current route name. */
 export function initSite(PAGE: string) {
+/* initSite re-runs on every soft navigation; cancel rAF loops from the
+   previous page or they accumulate forever (CPU/battery leak). */
+(window.__fsRaf||[]).forEach(function(id){cancelAnimationFrame(id);});
+window.__fsRaf=[];
 
 (function(){
 "use strict";
@@ -15,7 +19,7 @@ var current=PAGE;
 var themeBtn=document.getElementById('theme'),themeColor=document.getElementById('themeColor');
 function isDark(){var t=document.documentElement.dataset.theme;
   if(t)return t==='dark';
-  return matchMedia('(prefers-color-scheme: dark)').matches;}
+  return true; /* dark is the default theme */}
 function syncTheme(){var d=isDark();themeBtn.textContent=d?'☀':'☾';
   themeBtn.setAttribute('aria-pressed',d?'true':'false');
   themeBtn.setAttribute('aria-label',d?'Switch to light theme':'Switch to dark theme');
@@ -27,12 +31,18 @@ if(themeBtn&&!themeBtn.dataset.bound){themeBtn.dataset.bound='1';themeBtn.addEve
 });}
 syncTheme();
 
-/* personal images: compressed data in /personal.json (see PR notes) */
-fetch('/personal.json').then(function(r){return r.json();}).then(function(map){
+/* personal images: 1.57 MB data-URI map — defer until footer giant nears
+   viewport or a mosaic tile needs it, instead of every page load. */
+var loadPersonal=function(){if(window.__personalP)return window.__personalP;
+window.__personalP=fetch('/personal.json').then(function(r){return r.json();}).then(function(map){
   window.__personal=map;
   document.querySelectorAll('.giant span').forEach(function(s){
     if(map['ig-gabin-jaba.jpg'])s.style.backgroundImage='url('+map['ig-gabin-jaba.jpg']+')';});
-}).catch(function(){});
+}).catch(function(){});return window.__personalP;};
+window.__loadPersonal=loadPersonal;
+(function(){var g=document.getElementById('giant');if(!g)return;
+ if('IntersectionObserver' in window){var gio=new IntersectionObserver(function(es){if(es[0].isIntersecting){loadPersonal();gio.disconnect();}},{rootMargin:'600px'});gio.observe(g);}
+ else loadPersonal();})();
 
 /* loader — home landing only */
 (function(){var loader=document.getElementById('loader'),count=document.getElementById('load-count');
@@ -189,7 +199,7 @@ var icons={
   (function loop(){var dx=pos.x-px,dy=pos.y-py;px+=dx*.11;py+=dy*.11;
     var tr=shown?Math.max(-9,Math.min(9,dx*.16)):0;rot+=(tr-rot)*.09;
     preview.style.transform='translate('+(px-170)+'px,'+(py-126)+'px) rotate('+rot.toFixed(2)+'deg) scale('+(shown?1:.86)+')';
-    requestAnimationFrame(loop);})();})();
+    window.__fsRaf.push(requestAnimationFrame(loop));})();})();
 (function(){var preview=document.getElementById('preview-inner'); if(!preview)return;
   var pvIcon=preview.querySelector('.pv-icon'),pvName=preview.querySelector('.pv-name'),pvMeta=preview.querySelector('.pv-meta');
   var px=0,py=0,tilt=0,on=false;
@@ -204,7 +214,7 @@ var icons={
     var target=Math.max(-7,Math.min(7,(pos.x-px)*0.06));tilt+=(target-tilt)*0.08;
     preview.style.left=px+'px';preview.style.top=py+'px';
     preview.style.transform='translate(-50%,-58%) rotate('+(-3+tilt)+'deg) scale('+(on?1:0.92)+')';
-    requestAnimationFrame(loop);})();})();
+    window.__fsRaf.push(requestAnimationFrame(loop));})();})();
 
 /* labelled cursor: 1:1 tracking, native cursor hidden only while disc live */
 (function(){
@@ -255,6 +265,7 @@ function resolveSrc(p){
      hero.png is committed), so it must be the last resort, not first. */
   if(p.img&&p.img.indexOf('data:')===0)return p.img;
   if(window.__personal&&p.asset&&window.__personal[p.asset])return window.__personal[p.asset];
+  if(p.asset&&window.__loadPersonal)window.__loadPersonal().then(function(){showLb();});
   return p.img||(p.asset?'/images/'+p.asset:'');}
 function showLb(){var p=lbState.list[lbState.idx];if(!p)return;
   var lbImg=lbEl('lbImg');if(!lbImg)return;
@@ -332,6 +343,11 @@ if(!window.__fsLbBound){window.__fsLbBound=1;
     if(e.key==='ArrowRight')stepLb(1);});
 }
 
+/* back to top (was a dead button — no handler anywhere) */
+var _topBtn=document.getElementById('top-btn');
+if(_topBtn&&!_topBtn.dataset.bound){_topBtn.dataset.bound='1';
+ _topBtn.addEventListener('click',function(){window.scrollTo({top:0,behavior:reduced?'auto':'smooth'});});}
+
 /* copy email */
 var _b_copy_mail=document.getElementById('copy-mail');if(_b_copy_mail&&!_b_copy_mail.dataset.bound){_b_copy_mail.dataset.bound='1';_b_copy_mail.addEventListener('click',function(){
   var btn=this,mail='ishpata@hotmail.com';
@@ -385,8 +401,8 @@ var _b_copy_mail=document.getElementById('copy-mail');if(_b_copy_mail&&!_b_copy_
     if(giant&&!reduced){var gr=giant.getBoundingClientRect(),gp=(vh-gr.top)/(vh+gr.height);
       gp=Math.max(0,Math.min(1,gp));
       giant.style.setProperty('--gp',(28+gp*44).toFixed(1)+'%');}
-    requestAnimationFrame(frame);}
-  requestAnimationFrame(frame);
+    window.__fsRaf.push(requestAnimationFrame(frame));}
+  window.__fsRaf.push(requestAnimationFrame(frame));
   var journey=document.getElementById('journey'),dot=document.getElementById('j-dot');
   var path=journey?journey.querySelector('.j-line'):null;
   if(path&&dot&&path.getTotalLength){
