@@ -1,0 +1,24 @@
+---
+title: "Your place or photo story title"
+date: 2026-12-27
+category: places
+location: "Place, Region"
+excerpt: "One or two sentences shown in the hero and the list."
+cover: your-photo.jpg
+coverAlt: "Describe the cover photo"
+featured: true
+draft: true
+---
+
+Opening paragraph — where you were, why you went.
+
+## A heading
+
+More of the story. **Bold**, *italic*, [links](https://example.com) work.
+
+![Caption alt text](/images/your-photo.jpg)
+
+> A line worth pulling out.
+
+- A list item
+- Another one
