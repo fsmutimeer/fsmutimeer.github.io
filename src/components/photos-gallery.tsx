@@ -120,7 +120,7 @@ export default function PhotosGallery() {
                       </button>
                       <figcaption>
                         <span className="pt">{p.title}</span>
-                        <span className="pm">{p.meta}{p.link && <> · <a href={p.link} target="_blank" rel="noopener" aria-label="Open on Instagram">IG ↗</a></>}</span>
+                        <span className="pm">{p.meta}{p.link && <> · <a className="ig-link" href={p.link} target="_blank" rel="noopener" aria-label="Open on Instagram" title="Open on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" strokeWidth="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" strokeWidth="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg></a></>}</span>
                       </figcaption>
                     </figure>
                   );
@@ -144,7 +144,7 @@ export default function PhotosGallery() {
           </div>
           <div className="lb-cap">
             <span><span className="t">{current.title}</span> <span className="mono">· {current.meta}</span></span>
-            {current.link && <a href={current.link} target="_blank" rel="noopener">Open on Instagram ↗</a>}
+            {current.link && <a className="ig-link" href={current.link} target="_blank" rel="noopener" aria-label="Open on Instagram" title="Open on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" strokeWidth="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" strokeWidth="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg></a>}
           </div>
         </div>
       )}
