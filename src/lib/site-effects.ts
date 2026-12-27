@@ -364,7 +364,7 @@ var _b_copy_mail=document.getElementById('copy-mail');if(_b_copy_mail&&!_b_copy_
     if(current==='home'&&band&&bimg){
       var r=band.getBoundingClientRect(),p=(vh-r.top)/(vh+r.height);
       p=Math.max(0,Math.min(1,p));
-      if(!reduced){bimg.style.transform='translateY('+((p-.5)*-56)+'px) scale(1.06)';
+      if(!reduced){bimg.style.transform='none';
         bimg.style.filter='grayscale('+(1-p).toFixed(3)+') contrast(1.04)';}}
     if(!reduced&&current==='home'){
       photos.forEach(function(im){var pr=im.parentElement.getBoundingClientRect();
