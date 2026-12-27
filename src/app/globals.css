@@ -1239,3 +1239,16 @@ a.mag-featured:hover .mag-title{color:var(--accent)}
 .mag-media img{object-fit:contain;object-position:center}
 
 .lb-progress{position:absolute;top:0;left:0;height:3px;background:var(--accent-fill);z-index:3;transition:width .3s var(--ease)}
+
+/* branded 404 (not-found.tsx) */
+.notfound{padding:clamp(48px,10vh,110px) var(--pad) clamp(24px,5vh,56px);max-width:1760px;margin:auto}
+.notfound-kicker{color:var(--accent)}
+.notfound-code{font-size:clamp(120px,26vw,360px);font-weight:700;letter-spacing:-.04em;line-height:.9;margin-top:10px}
+.notfound-code span{color:transparent;-webkit-text-stroke:3px var(--accent-fill)}
+.notfound-title{font-family:var(--display);font-size:clamp(28px,4vw,52px);font-weight:600;letter-spacing:-.02em;line-height:1.1;color:var(--ink);margin:18px 0 0;max-width:22ch}
+.notfound-title em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--accent)}
+.notfound-copy{color:var(--dim);font-size:17px;line-height:1.6;max-width:52ch;margin:16px 0 0}
+.notfound-btns{margin-top:32px}
+.notfound-btns a.primary{background:var(--accent-fill);border-color:var(--accent-fill);color:var(--on-accent)}
+.notfound-btns a.primary:hover{background:var(--accent-fill);border-color:var(--accent-fill);color:var(--on-accent)}
+@media(max-width:640px){.notfound-code{-webkit-text-stroke-width:2px}.notfound-btns a{flex:1 1 auto;justify-content:center}}

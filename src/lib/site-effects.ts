@@ -109,19 +109,20 @@ function countUp(name){
 /* router */
 var ind=document.getElementById('section-ind');
 function show(name,anchor){
-  if(PAGES.indexOf(name)<0)name='home';
+  /* unknown page (404): no nav item is current, keep its own title */
+  var known=PAGES.indexOf(name)>-1;
   current=name;
   PAGES.forEach(function(p){
     var _el=document.getElementById('page-'+p);if(_el)_el.classList.toggle('on',p===name);});
   document.querySelectorAll('header nav a[data-nav]').forEach(function(a){
     if(a.dataset.nav===name)a.setAttribute('aria-current','page');
     else a.removeAttribute('aria-current');});
-  var next=PAGES[(PAGES.indexOf(name)+1)%PAGES.length];
   /* next-page Link label/href rendered by SiteFooter via usePathname */
-  document.title=TITLES[name];
-  if(name!=='home'&&ind)ind.textContent=LABELS[name];
+  if(known)document.title=TITLES[name];
+  if(known&&name!=='home'&&ind)ind.textContent=LABELS[name];
   if(name==='home'&&ind&&!anchor)ind.textContent='00 / 05';
-  countUp(name);
+  if(!known&&ind)ind.textContent='404';
+  if(known)countUp(name);
   onScroll();
 }
 
