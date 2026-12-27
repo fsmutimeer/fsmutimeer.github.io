@@ -528,6 +528,10 @@ header.scrolled .head-in{min-height:52px}
 .view-inner .photo .pm{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
 .view-inner .photo .pm a{color:var(--dim);padding:6px 0;display:inline-block}
 .view-inner .photo .pm a:hover{color:var(--accent)}
+.ig-link svg{width:15px;height:15px;display:block}
+.view-inner .photo .pm a.ig-link{display:inline-flex;vertical-align:-3px}
+.lb-cap a.ig-link{border-bottom:0;display:inline-flex;align-items:center}
+.lb-cap a.ig-link svg{width:22px;height:22px}
 @media(max-width:980px){.view-inner .photo-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.view-inner .year-block{grid-template-columns:1fr}
 .view-inner .year-rail{position:static;display:flex;align-items:baseline;gap:16px}
