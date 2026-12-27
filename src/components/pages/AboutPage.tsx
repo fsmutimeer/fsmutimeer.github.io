@@ -14,7 +14,7 @@ export default function AboutPage() {
     <aside className="side" aria-label="About Feroz Shah"><div className="side-progress" aria-hidden="true"><i id="sideProgress"></i></div>
       <figure>
         <SiteImage asset="portrait.jpg" alt="Portrait of Feroz Shah" />
-        <figcaption className="figcap"><span><b>Fig. 01</b> — Feroz Shah</span><span>Born in the Kalash valleys</span></figcaption>
+        <figcaption className="figcap"><span><b>Fig. 01</b> — Feroz Shah</span></figcaption>
       </figure>
       <dl>
         <div className="fact"><dt>Role</dt><dd>Software &amp; DevOps Engineer</dd></div>
