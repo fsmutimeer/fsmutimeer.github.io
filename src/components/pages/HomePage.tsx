@@ -38,7 +38,7 @@ export default function HomePage() {
     <div className="index-strip" role="navigation" aria-label="Sections">
       <Link href="#work"><span className="n">01</span><span className="t">Work</span><span className="a">↓</span></Link>
       <Link href="#experience"><span className="n">02</span><span className="t">Experience</span><span className="a">↓</span></Link>
-      <Link href="#writing"><span className="n">03</span><span className="t">Writing</span><span className="a">↓</span></Link>
+      <Link href="#blog"><span className="n">03</span><span className="t">Blog</span><span className="a">↓</span></Link>
       <Link href="#stack"><span className="n">04</span><span className="t">Stack</span><span className="a">↓</span></Link>
       <Link href="#off-duty"><span className="n">05</span><span className="t">Off duty</span><span className="a">↓</span></Link>
     </div>
@@ -97,15 +97,15 @@ export default function HomePage() {
     <div className="rows" id="exp-rows">
       <div className="exp-item">
         <div className="row small" tabIndex={0} role="button" aria-expanded="false" data-cursor="Open +"><span className="when">2025 — Present</span><h3>Software &amp; DevOps Engineer, IT22 B.V.</h3><p>On-premises OpenShift &amp; OKD, Tekton, Argo CD GitOps — alongside Quarkus and Kafka.</p><span className="exp-toggle" aria-hidden="true"></span></div>
-        <div className="exp-detail"><div><ul><li>Runs on-premises OpenShift &amp; OKD clusters</li><li>Tekton pipelines and Argo CD GitOps delivery</li><li>Quarkus services with Kafka event flows</li></ul></div></div>
+        <div className="exp-detail"><div><ul><li>Built on-premises OKD staging and Red Hat OpenShift clusters on KVM</li><li>Tekton pipelines, Argo CD App-of-Apps and Helm — GitOps delivery with Git webhooks</li><li>KEDA autoscaling, Bitbucket Pipelines CI and SonarQube quality gates</li><li>Wazuh security monitoring and SIEM integration; Trivy image scanning in CI/CD</li><li>Kafka-to-WebSocket relay, real-time chat and message routing</li><li>Subscription service with renewals and expiry alerts; payment gateway with webhook status handling</li></ul></div></div>
       </div>
       <div className="exp-item">
         <div className="row small" tabIndex={0} role="button" aria-expanded="false" data-cursor="Open +"><span className="when">2023 — 2025</span><h3>Software Engineer, IT22 B.V.</h3><p>Led the backend team building ERP microservices: Quarkus, MongoDB, Camel, Kafka, Keycloak.</p><span className="exp-toggle" aria-hidden="true"></span></div>
-        <div className="exp-detail"><div><ul><li>Led the backend team on ERP microservices</li><li>Apache Camel integrations, MongoDB data layer</li><li>Keycloak identity across services</li></ul></div></div>
+        <div className="exp-detail"><div><ul><li>Led the backend team building scalable Quarkus microservices — MongoDB, Apache Camel, Kafka</li><li>Modular ERP: PIM with price books, OMS, PMS, OKRs, consulting units and document management</li><li>Dynamic Keycloak RBAC for fine-grained permissions across modules</li><li>ITSM ticketing backend with IMAP email-to-ticket ingestion and attachments</li><li>Real-time notification service (Kafka, per-user WebSocket) and email service with Gmail → SendGrid fallback</li></ul></div></div>
       </div>
       <div className="exp-item">
-        <div className="row small" tabIndex={0} role="button" aria-expanded="false" data-cursor="Open +"><span className="when">2021 — 2023</span><h3>Software Engineer, ESOLS Technologies</h3><p>Node.js and GraphQL backends for 6+ products — booking, marketplace, classifieds on AWS.</p><span className="exp-toggle" aria-hidden="true"></span></div>
-        <div className="exp-detail"><div><ul><li>Node.js and GraphQL backends, 6+ products</li><li>Booking, marketplace and classifieds platforms</li><li>Deployed and run on AWS</li></ul></div></div>
+        <div className="row small" tabIndex={0} role="button" aria-expanded="false" data-cursor="Open +"><span className="when">2021 — 2023</span><h3>Software Engineer, ESOLS Technologies</h3><p>Node.js, Express and GraphQL backends for 6+ products — EGASI, Khebra, SmartBookings, Brainbook.</p><span className="exp-toggle" aria-hidden="true"></span></div>
+        <div className="exp-detail"><div><ul><li>Backend services for 6+ projects — Node.js, Express.js, GraphQL, MongoDB, Socket.IO, AWS S3 and Lightsail</li><li>EGASI, Khebra, SmartBookings and Brainbook — functionality and performance improved by 35%</li><li>Booking, home-services marketplace and classifieds platforms — payments, real-time chat, Redis, Swagger APIs</li><li>Stripe subscriptions, Twilio OTP, Firebase / Google Cloud Storage integrations</li><li>CI/CD with CircleCI; deployed to Heroku, Vercel and AWS</li></ul></div></div>
       </div>
       <div className="exp-item">
         <div className="row small" tabIndex={0} role="button" aria-expanded="false" data-cursor="Open +"><span className="when">2017 — 2019</span><h3>M.Sc. IT, Quaid-i-Azam University</h3><p>President of the IIT Society; taught myself programming during COVID.</p><span className="exp-toggle" aria-hidden="true"></span></div>
@@ -114,11 +114,11 @@ export default function HomePage() {
     </div>
   </section>
 
-  <section className="idx" id="writing" data-index="03">
-    <div className="rail reveal"><span className="no">03 / 05</span><h2>Writing</h2><p>Notes on migrations, mostly. On the Migrax blog, Hashnode, Medium, DEV and X.</p><div className="rail-bar"><i></i></div></div>
+  <section className="idx" id="blog" data-index="03">
+    <div className="rail reveal"><span className="no">03 / 05</span><h2>Blog</h2><p>Notes on migrations, mostly. On the Migrax blog, Hashnode, Medium, DEV and X.</p><div className="rail-bar"><i></i></div></div>
     <div className="rows">
       {articles.slice(0, 3).map((a, i) => (
-      <a key={a.url} className="row small" data-cursor="Read ↗" href={a.url} target="_blank" rel="noopener"><span className="when">W.{String(i + 1).padStart(2, "0")}</span><h3>{a.title}</h3><p>{a.tag} · {a.displayDate}</p><span className="tag">Migrax blog ↗</span></a>
+      <a key={a.url} className="row small" data-cursor="Read ↗" href={a.url} target="_blank" rel="noopener"><span className="when">B.{String(i + 1).padStart(2, "0")}</span><h3>{a.title}</h3><p>{a.tag} · {a.displayDate}</p><span className="tag">Migrax blog ↗</span></a>
       ))}
     </div>
   </section>
@@ -126,10 +126,10 @@ export default function HomePage() {
   <section className="idx" id="stack" data-index="04">
     <div className="rail reveal"><span className="no">04 / 05</span><h2>Stack</h2><p>What I build with, grouped the way I use it.</p><div className="rail-bar"><i></i></div></div>
     <div className="stack reveal" id="stack-grid">
-      <div><span className="mono"><b>S.01</b> — Backend</span><ul><li><b>Java</b></li><li><b>Quarkus</b></li><li>Apache Camel</li><li>Python · Node.js</li><li>GraphQL</li></ul></div>
-      <div><span className="mono"><b>S.02</b> — Data &amp; events</span><ul><li><b>Apache Kafka</b></li><li>MongoDB</li><li>SQL</li><li>Redis</li><li>Socket.IO</li></ul></div>
+      <div><span className="mono"><b>S.01</b> — Backend</span><ul><li><b>Java</b></li><li><b>Quarkus</b></li><li>Apache Camel</li><li>Python · Node.js · Express.js</li><li>JavaScript · GraphQL</li></ul></div>
+      <div><span className="mono"><b>S.02</b> — Data &amp; events</span><ul><li><b>Apache Kafka</b></li><li>MongoDB</li><li>SQL · MySQL · PostgreSQL</li><li>Redis</li><li>Socket.IO</li></ul></div>
       <div><span className="mono"><b>S.03</b> — Platform</span><ul><li><b>OpenShift · OKD</b></li><li><b>Kubernetes</b></li><li>Docker</li><li>Kong</li><li>AWS</li></ul></div>
-      <div><span className="mono"><b>S.04</b> — Delivery</span><ul><li><b>Tekton · Argo CD</b></li><li><b>Ansible automation</b></li><li>Helm · KEDA</li><li>Keycloak</li><li>SonarQube · Trivy</li></ul></div>
+      <div><span className="mono"><b>S.04</b> — Delivery</span><ul><li><b>Tekton · Argo CD</b></li><li><b>Ansible automation</b></li><li>Helm · KEDA</li><li>Keycloak · Wazuh</li><li>SonarQube · Trivy</li><li>Bitbucket Pipelines · CircleCI</li></ul></div>
     </div>
   </section>
 
