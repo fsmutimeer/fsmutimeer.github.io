@@ -146,10 +146,11 @@ nav a:hover::after,nav a.active::after{transform:scaleX(1)}
 .view-home div.row:hover .when,.view-home .exp-item.open .row .when{color:var(--accent)}
 .view-home .exp-item .row{border-bottom:0}
 .view-home .exp-item{border-bottom:1px solid var(--line)}
-.view-home .exp-toggle{position:relative;width:30px;height:30px;justify-self:end;align-self:center;color:var(--faint);transition:transform .45s var(--ease),color .3s}
+.view-home .row.small{padding-right:58px}
+.view-home .exp-toggle{position:absolute;right:14px;top:50%;width:30px;height:30px;transform:translateY(-50%);color:var(--faint);transition:transform .45s var(--ease),color .3s}
 .view-home .exp-toggle::before,.view-home .exp-toggle::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:2px;background:currentColor;transform:translate(-50%,-50%)}
 .view-home .exp-toggle::after{transform:translate(-50%,-50%) rotate(90deg)}
-.view-home .exp-item.open .exp-toggle{transform:rotate(45deg);color:var(--accent)}
+.view-home .exp-item.open .exp-toggle{transform:translateY(-50%) rotate(45deg);color:var(--accent)}
 .view-home .exp-detail{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease)}
 .view-home .exp-item.open .exp-detail{grid-template-rows:1fr}
 .view-home .exp-detail>div{overflow:hidden}
@@ -902,7 +903,8 @@ nav a:hover,nav a.active{color:var(--accent)!important}
   .view-home .row{grid-template-columns:34px minmax(0,1fr) 28px;gap:6px 12px;padding:20px 8px}
   .view-home .row h3{font-size:clamp(22px,6.2vw,29px);overflow-wrap:anywhere}
   .view-home .row p{font-size:14px}
-  .view-home .row.small{grid-template-columns:minmax(0,1fr) 28px;padding:18px 8px}
+  .view-home .row.small{grid-template-columns:minmax(0,1fr) 28px;padding:18px 48px 18px 8px}
+  .view-home .exp-toggle{right:8px}
   .view-home .row.small h3{font-size:19px}
   .view-home .exp-detail ul{padding:4px 8px 20px;font-size:14px}
   .view-home .stack>div{padding:18px 0 20px}
