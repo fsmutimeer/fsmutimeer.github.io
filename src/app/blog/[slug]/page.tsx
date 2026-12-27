@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import Interactions from "@/components/interactions";
 import SiteImage from "@/components/site-image";
 import { getLocalPost, getLocalPosts, renderMarkdown } from "@/lib/posts";
+import { OG_IMAGE, SITE_URL } from "@/lib/seo";
 
 export function generateStaticParams() {
   const posts = getLocalPosts();
@@ -14,7 +15,15 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const post = getLocalPost((await params).slug);
   if (!post) return {};
-  return { title: `${post.title} — Feroz Shah`, description: post.excerpt, alternates: { canonical: `/blog/${post.slug}/` } };
+  const title = `${post.title} — Feroz Shah`;
+  const image = post.cover?.startsWith("/") ? post.cover : OG_IMAGE.url;
+  return {
+    title,
+    description: post.excerpt,
+    alternates: { canonical: `/blog/${post.slug}/` },
+    openGraph: { title, description: post.excerpt, type: "article", url: `/blog/${post.slug}/`, siteName: "Feroz Shah", publishedTime: post.date, authors: ["Feroz Shah"], images: [{ url: image, alt: post.coverAlt || post.title }] },
+    twitter: { card: "summary_large_image", title, description: post.excerpt, creator: "@fsmutimeer", images: [image] },
+  };
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
@@ -39,6 +48,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         <div className="post-body" dangerouslySetInnerHTML={{ __html: renderMarkdown(post.body) }} />
         <p className="mono post-back"><Link href="/blog/">← All posts</Link></p>
       </section>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "BlogPosting", headline: post.title, description: post.excerpt, datePublished: post.date, author: { "@id": `${SITE_URL}/#person` }, mainEntityOfPage: `${SITE_URL}/blog/${post.slug}/` }) }} />
       <Interactions page="blog" />
     </>
   );

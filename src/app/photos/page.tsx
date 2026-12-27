@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Interactions from "@/components/interactions";
 import PhotosPage from "@/components/pages/PhotosPage";
 
-export const metadata: Metadata = {
-  title: "Photos — Feroz Shah",
-  description: "Photography since 2014, from the Kalash valleys outward.",
-  alternates: { canonical: "/photos/" },
-};
+export const metadata = pageMetadata(
+  "Photos by Feroz Shah — Kalash Valleys & Beyond",
+  "Photography by Feroz Shah since 2014: 93 frames from the Kalash valleys, Chitral and beyond, newest first.",
+  "/photos/",
+);
 
 export default function Page() {
   return (

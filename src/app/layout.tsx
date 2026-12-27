@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import SiteHeader from "@/components/pages/SiteHeader";
 import SiteFooter from "@/components/pages/SiteFooter";
 import SiteTail from "@/components/pages/SiteTail";
+import { personJsonLd } from "@/lib/seo";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -10,7 +11,10 @@ export const metadata: Metadata = {
   title: "Feroz Shah — Software & DevOps Engineer",
   description:
     "Feroz Shah is a backend and platform engineer from the Kalash valleys, building Java and Quarkus services, Kafka event flows, and Kubernetes / OpenShift platforms with GitOps delivery.",
-  robots: { index: true, follow: true },
+  authors: [{ name: "Feroz Shah", url: "https://fsmutimeer.github.io/" }],
+  creator: "Feroz Shah",
+  publisher: "Feroz Shah",
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
   openGraph: {
     title: "Feroz Shah — Software & DevOps Engineer",
     description:
@@ -20,7 +24,7 @@ export const metadata: Metadata = {
     siteName: "Feroz Shah",
     images: [{ url: "/og.png", width: 1200, height: 630, alt: "Feroz Shah" }],
   },
-  twitter: { card: "summary_large_image", images: ["/og.png"] },
+  twitter: { card: "summary_large_image", creator: "@fsmutimeer", images: ["/og.png"] },
   icons: { icon: "/favicon.svg" },
 };
 
@@ -57,6 +61,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <div id="loader" aria-hidden="true"><div className="l-top"><span>Feroz Shah<sup>®</sup> — Portfolio</span><span>35.70° N, 71.70° E</span></div><div className="l-mid">from <b>Kalash</b> to the cluster</div><div className="l-bot"><span>Backend &amp; Platform<br />Kalash valleys, PK</span><span id="load-count">0<small>%</small></span></div></div>
         <div id="progress" aria-hidden="true"></div>
         <div id="cursor" aria-hidden="true"><span id="cursor-label"></span></div>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
         <SiteHeader />
         <main>{children}</main>
         <SiteFooter />
