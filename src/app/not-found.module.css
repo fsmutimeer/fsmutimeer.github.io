@@ -1,0 +1,43 @@
+/* 404 photo column: fills the empty right half on desktop,
+   stacks under the copy on phone. Grayscale -> colour on
+   hover, tap (focus) or keyboard focus, like About figures. */
+.wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: center;
+}
+.photo { margin: 0; outline: none; }
+.photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1080 / 719;
+  object-fit: cover;
+  display: block;
+  filter: grayscale(1) contrast(1.04);
+  transition: filter .6s ease;
+}
+.photo:hover img,
+.photo:focus img,
+.photo:focus-visible img,
+.photo:active img { filter: grayscale(0); }
+.photo:focus-visible { outline: 2px solid var(--accent-fill); outline-offset: 4px; }
+.caption {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--faint);
+  margin-top: 9px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.caption b { color: var(--accent); font-weight: 400; }
+@media (max-width: 900px) {
+  .wrap { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo img { transition: none; }
+}
