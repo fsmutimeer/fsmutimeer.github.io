@@ -107,7 +107,7 @@ export default function AboutPage() {
           <p>Since June 2025 my role has been Software &amp; DevOps Engineer, splitting my time roughly equally between the two. On the DevOps side I build and run on-premises OpenShift and OKD clusters, Tekton pipelines and Argo CD GitOps delivery.</p>
           <p>Alongside the day job I maintain open-source tools — Migrax, its IntelliJ plugin and quarkus-doctor — and Ishpata News, a trilingual news site for Chitral and the Kalash valleys that I have run since 2021.</p>
         </div>
-        <figure><SiteImage asset="suit-portrait.jpg" alt="Feroz Shah suited up" /><figcaption className="figcap"><span><b>Fig. 05</b> — Suited up</span><span>Software &amp; DevOps</span></figcaption></figure>
+        <figure><SiteImage asset="suit-portrait.jpg" alt="Feroz Shah in a suit" /><figcaption className="figcap"><span><b>Fig. 05</b></span><span>Software &amp; DevOps</span></figcaption></figure>
         </div>
       </article>
 
