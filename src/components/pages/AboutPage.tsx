@@ -27,10 +27,6 @@ export default function AboutPage() {
         <div className="fact"><dt>Languages</dt><dd>Kalas'a Mon'dr · English</dd></div>
         <div className="fact"><dt>Shipping since</dt><dd>2021</dd></div>
       </dl>
-      <div className="side-links">
-        <a href="mailto:ishpata@hotmail.com">ishpata@hotmail.com <span aria-hidden="true">↗</span></a>
-        <a href="/feroz_shah_cv.pdf" download="Feroz_Shah_CV.pdf">Download CV <span aria-hidden="true">↓</span></a>
-      </div>
     </aside>
 
     <div>
