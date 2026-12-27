@@ -1189,3 +1189,6 @@ footer{margin-top:clamp(40px,6vh,64px)}
 .foot-quiet a:hover,.foot-quiet a:focus-visible{color:var(--accent)}
 .foot-quiet span{color:var(--faint)}
 @media(max-width:640px){.mail-block{padding:20px 18px}.mail-block-addr{font-size:clamp(21px,6.4vw,28px)}}
+
+/* footer giant name: fill phone width (was 10.6vw, ~half the footer) */
+@media(max-width:640px){.giant{font-size:15.2vw;letter-spacing:-.04em}}
