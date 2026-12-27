@@ -25,13 +25,13 @@ export const metadata: Metadata = {
 };
 
 const chunkRecovery = `(function(){function stale(m){return /ChunkLoadError|Loading chunk|dynamically imported/i.test(m||"")}function go(m){if(!stale(m))return;try{var l=+sessionStorage.getItem("fs-chunk-reload")||0;if(Date.now()-l>30000){sessionStorage.setItem("fs-chunk-reload",String(Date.now()));location.reload()}}catch(e){}}window.addEventListener("error",function(e){go(e.message)},true);window.addEventListener("unhandledrejection",function(e){go(e.reason&&e.reason.message)})})();`;
-const themeInit = `try{var t=localStorage.getItem("fs-theme");if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t;}}catch(e){}`;
+const themeInit = `try{var t=localStorage.getItem("fs-theme");document.documentElement.dataset.theme=(t==="light"?"light":"dark");}catch(e){document.documentElement.dataset.theme="dark";}`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <meta name="theme-color" id="themeColor" content="#f2f2ef" />
+        <meta name="theme-color" id="themeColor" content="#101010" />
         <link rel="preconnect" href="https://api.fontshare.com" />
         <link rel="preconnect" href="https://cdn.fontshare.com" crossOrigin="anonymous" />
         <link
