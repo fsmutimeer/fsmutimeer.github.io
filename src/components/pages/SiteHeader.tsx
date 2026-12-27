@@ -10,8 +10,6 @@ export default function SiteHeader() {
   </nav>
   <div className="head-meta">
     <span className="mono" id="section-ind">00 / 05</span>
-    <span className="dot" aria-hidden="true"></span>
-    <span className="mono"><span className="clock">--:--:--</span> PKT</span>
     <button className="theme" id="theme" type="button" aria-pressed="false" aria-label="Switch to dark theme">☾</button>
   </div>
 </div></header>
