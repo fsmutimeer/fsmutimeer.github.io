@@ -4,20 +4,35 @@ import Link from "next/link";
 import SiteImage from "@/components/site-image";
 
 export default function HomePage() {
-  /* Latest 3 across everything: Migrax RSS tech + local place/photo
-     posts (content/posts), newest first. A new place story pushes the
-     oldest tech post out of the home list. */
-  const latest = [
+  /* Option B: 2 latest tech + 1 pinned slot for the latest place/photo
+     post (content/posts). Until the first local place/photo post
+     publishes, the third slot falls back to the next tech article. */
+  const byDateDesc = <T extends { date: string }>(a: T, b: T) =>
+    b.date.localeCompare(a.date);
+  const tech = [
     ...articles.map((a) => ({
       key: a.url, title: a.title, date: a.date, displayDate: a.displayDate,
       category: "Tech", meta: a.tag, url: a.url, external: true,
     })),
-    ...getLocalPosts().map((post) => ({
+    ...getLocalPosts()
+      .filter((post) => post.category !== "places" && post.category !== "photos")
+      .map((post) => ({
+        key: post.slug, title: post.title, date: post.date, displayDate: post.displayDate,
+        category: "Tech",
+        meta: post.location ?? post.excerpt, url: `/blog/${post.slug}/`, external: false,
+      })),
+  ].sort(byDateDesc);
+  const place = getLocalPosts()
+    .filter((post) => post.category === "places" || post.category === "photos")
+    .map((post) => ({
       key: post.slug, title: post.title, date: post.date, displayDate: post.displayDate,
-      category: post.category === "places" ? "Places" : post.category === "photos" ? "Photo notes" : "Tech",
+      category: post.category === "places" ? "Places" : "Photo notes",
       meta: post.location ?? post.excerpt, url: `/blog/${post.slug}/`, external: false,
-    })),
-  ].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+    }))
+    .sort(byDateDesc)[0];
+  const latest = place
+    ? [...tech.slice(0, 2), place]
+    : tech.slice(0, 3);
   return (
     <>
 <section className="view view-home on" id="page-home" aria-label="Home">
@@ -60,10 +75,10 @@ export default function HomePage() {
 
     <figure className="band" id="band" style={{marginLeft: "0", marginRight: "0"} as React.CSSProperties}>
       <div className="band-frame">
-        <SiteImage asset="ig-gabin-jaba.jpg" alt="Green mountain meadow at Gabin Jaba, Swat" id="band-img" />
+        <SiteImage asset="kalash-forest-viewpoint.jpg" alt="Standing before Terichmir, seen from the Kalash Forest viewpoint" id="band-img" />
         <span className="band-title">the valleys that<br />made the engineer</span>
         <Link className="band-inset" href="#off-duty" data-cursor="Photos ↓" aria-label="Jump to photography"><SiteImage asset="kalash-children.jpg" alt="Children in the Kalash valleys" /><span><span><b>Fig. 02</b> — Kalash</span><span>Home</span></span></Link>
-        <span className="band-cap"><span><b>Fig. 01</b> — Gabin Jaba, Swat</span><span>35.8° N · shot on the road home</span></span>
+        <span className="band-cap"><span><b>Fig. 01</b> — Kalash Forest viewpoint</span><span>Terichmir · Chitral · Kalasha valleys</span></span>
       </div>
       <figcaption className="band-fig"><span><b>Origin</b> — Kalash valleys, ~2,500 m</span><span>Photography since 2014</span><span>Scroll — colour returns</span></figcaption>
     </figure>
@@ -130,7 +145,7 @@ export default function HomePage() {
   </section>
 
   <section className="idx" id="blog" data-index="03">
-    <div className="rail reveal"><span className="no">03 / 05</span><h2>Blog</h2><p>Latest first — tech, places and photo notes. Tech opens on the Migrax blog; place stories live here.</p><div className="rail-bar"><i></i></div></div>
+    <div className="rail reveal"><span className="no">03 / 05</span><h2>Blog</h2><p>Latest tech, plus the newest place story. Tech opens on the Migrax blog; place stories live here.</p><div className="rail-bar"><i></i></div></div>
     <div className="rows">
       {latest.map((a, i) => a.external ? (
       <a key={a.key} className="row small" data-cursor="Read ↗" href={a.url} target="_blank" rel="noopener"><span className="when">B.{String(i + 1).padStart(2, "0")}</span><h3>{a.title}</h3><p>{a.category} · {a.meta} · {a.displayDate}</p><span className="tag">Migrax blog ↗</span></a>
