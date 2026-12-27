@@ -10,10 +10,10 @@ export default function HomePage() {
 <div className="wrap">
   <div className="hero">
     <div className="meta-row">
-      <span><b>35.70° N, 71.70° E</b><br />Kalash valleys — origin</span>
+      <span><b>Vibe Coding</b><br />Building with AI</span>
       <span><b>Backend &amp; Platform</b><br />Java · Kafka · Kubernetes</span>
       <span><b>Software &amp; DevOps</b><br />Quarkus · OpenShift · GitOps</span>
-      <span className="r"><b>Local time</b><br /><span className="clock">--:--:--</span> PKT</span>
+      <span className="r"><b>Agentic AI</b><br />AI agents — exploring</span>
     </div>
     <h1 className="name" aria-label="Feroz Shah">
       <span className="line"><span className="inner" aria-hidden="true"><span className="ch" style={{"--i": "0"} as React.CSSProperties}>F</span><span className="ch" style={{"--i": "1"} as React.CSSProperties}>e</span><span className="ch" style={{"--i": "2"} as React.CSSProperties}>r</span><span className="ch" style={{"--i": "3"} as React.CSSProperties}>o</span><span className="ch" style={{"--i": "4"} as React.CSSProperties}>z</span><span className="ch stop" style={{"--i": "5"} as React.CSSProperties}>.</span></span></span>
