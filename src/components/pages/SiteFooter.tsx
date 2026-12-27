@@ -45,7 +45,6 @@ export default function SiteFooter() {
   <div className="foot-meta">
     <span>© <span id="year">2026</span> Feroz Shah</span>
     <span>Kalash valleys — 35.70° N, 71.70° E</span>
-    <span>Local time <span className="clock">--:--:--</span> PKT</span>
     <button className="top" id="top-btn" type="button">Back to top ↑</button>
   </div>
 </footer>
