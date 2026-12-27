@@ -34,19 +34,6 @@ export default function AboutPage() {
     </aside>
 
     <div>
-      <div className="route reveal" id="routeBox" aria-label="Altitude route from Kalash to the cluster">
-        <div className="mono" style={{marginBottom: "14px"} as React.CSSProperties}>The route — altitude, not distance</div>
-        <svg viewBox="0 0 720 150" role="img" aria-label="Route: Kalash at about 2,500 metres, through Chitral, to the cluster">
-          <line x1="20" y1="130" x2="700" y2="130" stroke="var(--line2)" strokeDasharray="3 5" />
-          <path className="draw" d="M30 34 C 200 44, 300 84, 420 96 S 620 118, 690 122" fill="none" stroke="var(--accent)" strokeWidth="2.5" /><circle r="4.5" fill="var(--bg)" stroke="var(--accent)" strokeWidth="2.5"><animateMotion dur="7s" repeatCount="indefinite" path="M30 34 C 200 44, 300 84, 420 96 S 620 118, 690 122" /></circle>
-          <circle cx="30" cy="34" r="6" fill="var(--accent)" /><circle cx="420" cy="96" r="5" fill="var(--ink)" /><circle cx="690" cy="122" r="6" fill="none" stroke="var(--accent)" strokeWidth="2.5" />
-          <text x="30" y="20" fontFamily="Fragment Mono,monospace" fontSize="12" fill="var(--ink)">KALASH ~2,500M</text>
-          <text x="386" y="82" fontFamily="Fragment Mono,monospace" fontSize="12" fill="var(--ink)">CHITRAL</text>
-          <text x="596" y="108" fontFamily="Fragment Mono,monospace" fontSize="12" fill="var(--ink)">THE CLUSTER ∞</text>
-        </svg>
-        <div className="rlabels"><span className="mono">Home · ~2,500m</span><span className="mono">Studies</span><span className="mono">Production · ∞</span></div>
-      </div>
-
       <div className="timeline" aria-label="Timeline">
         <div className="tl"><b>2014</b><span>A camera in my hands</span></div>
         <div className="tl"><b>2017–19</b><span>M.Sc. IT at Quaid-i-Azam University</span></div>
