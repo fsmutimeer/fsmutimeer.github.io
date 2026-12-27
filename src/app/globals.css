@@ -1252,3 +1252,8 @@ a.mag-featured:hover .mag-title{color:var(--accent)}
 .notfound-btns a.primary{background:var(--accent-fill);border-color:var(--accent-fill);color:var(--on-accent)}
 .notfound-btns a.primary:hover{background:var(--accent-fill);border-color:var(--accent-fill);color:var(--on-accent)}
 @media(max-width:640px){.notfound-code{-webkit-text-stroke-width:2px}.notfound-btns a{flex:1 1 auto;justify-content:center}}
+
+/* Lightbox swipe: horizontal gestures reach the swipe handlers while
+   vertical pan and pinch-zoom stay native; video keeps full control. */
+#lightbox .lb-stage,.lightbox .lb-stage{touch-action:pan-y pinch-zoom}
+.lb-stage video{touch-action:auto}
