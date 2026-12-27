@@ -1,8 +1,23 @@
 import { articles } from "@/lib/articles";
+import { getLocalPosts } from "@/lib/posts";
 import Link from "next/link";
 import SiteImage from "@/components/site-image";
 
 export default function HomePage() {
+  /* Latest 3 across everything: Migrax RSS tech + local place/photo
+     posts (content/posts), newest first. A new place story pushes the
+     oldest tech post out of the home list. */
+  const latest = [
+    ...articles.map((a) => ({
+      key: a.url, title: a.title, date: a.date, displayDate: a.displayDate,
+      category: "Tech", meta: a.tag, url: a.url, external: true,
+    })),
+    ...getLocalPosts().map((post) => ({
+      key: post.slug, title: post.title, date: post.date, displayDate: post.displayDate,
+      category: post.category === "places" ? "Places" : post.category === "photos" ? "Photo notes" : "Tech",
+      meta: post.location ?? post.excerpt, url: `/blog/${post.slug}/`, external: false,
+    })),
+  ].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
   return (
     <>
 <section className="view view-home on" id="page-home" aria-label="Home">
@@ -115,10 +130,12 @@ export default function HomePage() {
   </section>
 
   <section className="idx" id="blog" data-index="03">
-    <div className="rail reveal"><span className="no">03 / 05</span><h2>Blog</h2><p>Notes on migrations, mostly. On the Migrax blog, Hashnode, Medium, DEV and X.</p><div className="rail-bar"><i></i></div></div>
+    <div className="rail reveal"><span className="no">03 / 05</span><h2>Blog</h2><p>Latest first — tech, places and photo notes. Tech opens on the Migrax blog; place stories live here.</p><div className="rail-bar"><i></i></div></div>
     <div className="rows">
-      {articles.slice(0, 3).map((a, i) => (
-      <a key={a.url} className="row small" data-cursor="Read ↗" href={a.url} target="_blank" rel="noopener"><span className="when">B.{String(i + 1).padStart(2, "0")}</span><h3>{a.title}</h3><p>{a.tag} · {a.displayDate}</p><span className="tag">Migrax blog ↗</span></a>
+      {latest.map((a, i) => a.external ? (
+      <a key={a.key} className="row small" data-cursor="Read ↗" href={a.url} target="_blank" rel="noopener"><span className="when">B.{String(i + 1).padStart(2, "0")}</span><h3>{a.title}</h3><p>{a.category} · {a.meta} · {a.displayDate}</p><span className="tag">Migrax blog ↗</span></a>
+      ) : (
+      <Link key={a.key} className="row small" data-cursor="Read" href={a.url}><span className="when">B.{String(i + 1).padStart(2, "0")}</span><h3>{a.title}</h3><p>{a.category}{a.meta ? ` · ${a.meta}` : ""} · {a.displayDate}</p><span className="tag">Read here →</span></Link>
       ))}
     </div>
   </section>
