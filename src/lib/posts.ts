@@ -79,17 +79,40 @@ function inline(s: string): string {
     .replace(/`([^`]+)`/g, "<code>$1</code>");
 }
 
+/* Fenced code blocks are lifted out first so blank lines inside them
+   don't split the block; they come back as escaped <pre><code>. */
 export function renderMarkdown(md: string): string {
+  const code: string[] = [];
+  const src = md.replace(/^```([\w+-]*)[^\n]*\n([\s\S]*?)\n```[ \t]*$/gm, (_, lang: string, body: string) => {
+    code.push(`<pre><code${lang ? ` class="language-${esc(lang)}"` : ""}>${esc(body)}</code></pre>`);
+    return `\u0000CODE${code.length - 1}\u0000`;
+  });
   const out: string[] = [];
   let list: string[] = [];
-  const flush = () => { if (list.length) { out.push("<ul>" + list.map((i) => `<li>${inline(i)}</li>`).join("") + "</ul>"); list = []; } };
-  for (const block of md.split(/\n{2,}/)) {
+  let ordered = false;
+  const flush = () => {
+    if (list.length) {
+      const tag = ordered ? "ol" : "ul";
+      out.push(`<${tag}>` + list.map((i) => `<li>${inline(i)}</li>`).join("") + `</${tag}>`);
+      list = [];
+    }
+  };
+  for (const block of src.split(/\n{2,}/)) {
     const t = block.trim();
     if (!t) continue;
-    if (/^#{1,3} /.test(t)) { flush(); const lvl = t.match(/^#+/)![0].length + 1; out.push(`<h${lvl}>${inline(t.replace(/^#+ /, ""))}</h${lvl}>`); }
+    const codeRef = t.match(/^\u0000CODE(\d+)\u0000$/);
+    const fig = t.match(/^!\[([^\]]*)\]\((\S+?)(?:\s+"([^"]*)")?\)$/);
+    if (codeRef) { flush(); out.push(code[Number(codeRef[1])]); }
+    else if (/^#{1,3} /.test(t)) { flush(); const lvl = t.match(/^#+/)![0].length + 1; out.push(`<h${lvl}>${inline(t.replace(/^#+ /, ""))}</h${lvl}>`); }
     else if (t.startsWith("> ")) { flush(); out.push(`<blockquote>${inline(t.replace(/^> ?/gm, ""))}</blockquote>`); }
-    else if (/^- /.test(t)) { list.push(...t.split("\n").map((l) => l.replace(/^- /, ""))); }
-    else if (/^!\[.*\]\(.*\)$/.test(t)) { flush(); out.push(`<figure>${inline(t)}</figure>`); }
+    else if (/^- /.test(t)) { if (ordered) flush(); ordered = false; list.push(...t.split("\n").map((l) => l.replace(/^- /, ""))); }
+    else if (/^\d+\. /.test(t)) { if (!ordered) flush(); ordered = true; list.push(...t.split("\n").map((l) => l.replace(/^\d+\. /, ""))); }
+    else if (fig) {
+      /* ![alt](/images/x.jpg "Caption") → figure with a caption under the photo. */
+      flush();
+      const [, alt, url, caption] = fig;
+      out.push(`<figure><img src="${esc(safeUrl(url))}" alt="${esc(alt)}" loading="lazy" />${caption ? `<figcaption>${inline(caption)}</figcaption>` : ""}</figure>`);
+    }
     else { flush(); out.push(`<p>${inline(t.replace(/\n/g, " "))}</p>`); }
   }
   flush();

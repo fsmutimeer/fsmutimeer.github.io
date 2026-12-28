@@ -11,3 +11,7 @@
 5. Keep `draft: true` while writing; flip to `false` (or delete the line)
    to publish. Commit + push — it appears in the merged list, newest first,
    and under its filter chip.
+6. Body Markdown supports headings, paragraphs, **bold**, *italic*,
+   links, quotes, `- ` lists, `1. ` numbered lists, fenced code blocks,
+   and photos with captions: `![alt](/images/x.jpg "Caption")`.
+   Every post also appears in the RSS feed at `/blog/feed.xml`.
