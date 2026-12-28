@@ -52,7 +52,6 @@ nav a::after{content:"";position:absolute;left:12px;right:12px;bottom:6px;height
 nav a:hover,nav a.active{color:var(--ink)}
 nav a:hover::after,nav a.active::after{transform:scaleX(1)}
 .head-meta{display:flex;align-items:center;gap:14px;margin-left:10px}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none;animation:pulse 2.4s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
 .theme{border:1px solid var(--line2);background:var(--surface);color:var(--ink);width:44px;height:44px;font-size:16px;flex:none;transition:color .25s,border-color .25s,background-color .45s}
 .theme:hover{border-color:var(--accent);color:var(--accent)}
@@ -689,7 +688,6 @@ header.scrolled .head-in{min-height:52px}
 header nav a[aria-current="page"]{color:var(--ink)}
 header nav a[aria-current="page"]::after{transform:scaleX(1)}
 nav a::after{background:var(--accent-fill)}
-.dot{background:var(--accent-fill)}
 #cursor{color:var(--on-accent)}
 #cursor.big,#cursor.mini,#cursor.press{background:var(--accent-fill);border-color:var(--accent-fill);color:var(--on-accent)}
 #loader .l-mid b,#load-count small{color:var(--accent-bright)}
@@ -753,7 +751,6 @@ html,body{overflow-x:clip}
   nav a{font-size:13px;padding:10px 6px}
   .head-in{gap:8px}
   .head-meta{margin-left:0;gap:0}
-  .dot{display:none}
 }
 @media(hover:hover) and (pointer:fine){[data-cursor]{cursor:none}}
 @media(max-width:400px){
@@ -1257,3 +1254,16 @@ a.mag-featured:hover .mag-title{color:var(--accent)}
    vertical pan and pinch-zoom stay native; video keeps full control. */
 #lightbox .lb-stage,.lightbox .lb-stage{touch-action:pan-y pinch-zoom}
 .lb-stage video{touch-action:auto}
+
+/* Mobile polish: readable small labels on phones, photos in colour on
+   touch screens (no hover there), and a compact About portrait. */
+@media(max-width:640px){
+  .mono,.view-home .meta-row,.view-home .scroll-cue,.view-home .journey .j-head,
+  .view-home .row .tag,.foot-meta,.view-home .band-fig,.view-home .index-strip .n,
+  .view-home .j-labels .d,.view-inner .tags span,.view-inner .figcap,.view-inner .side dt,
+  .view-inner .photo .pm,.lb-cap a,.view-inner .filterbar button,.view-inner .year-jump button,
+  .view-inner .copy-btn,.view-inner .route .rlabels,.next-page .mono,.play-badge,.mail-block-top{font-size:12px}
+  .view-home .j-ticks,.view-home .ph-btn .cap,.view-home .band .band-cap,.view-home .band-inset span{font-size:11px}
+}
+@media(hover:none){.view-home .ph-btn img{filter:none}}
+@media(max-width:980px){.view-inner .side figure{max-width:320px}.view-inner .side figure img{aspect-ratio:4/5}}

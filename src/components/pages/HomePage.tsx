@@ -123,7 +123,7 @@ export default function HomePage() {
   </section>
 
   <section className="idx" id="experience" data-index="02">
-    <div className="rail reveal"><span className="no">02 / 05</span><h2>Experience</h2><p>From first dev job to owning the platform. Click a row for detail.</p><div className="rail-bar"><i></i></div></div>
+    <div className="rail reveal"><span className="no">02 / 05</span><h2>Experience</h2><p>From first dev job to owning the platform. Tap or click a row for detail.</p><div className="rail-bar"><i></i></div></div>
     <div className="rows" id="exp-rows">
       <div className="exp-item">
         <div className="row small" tabIndex={0} role="button" aria-expanded="false" data-cursor="Open +"><span className="when">2025 — Present</span><h3>Software &amp; DevOps Engineer, IT22 B.V.</h3><p>On-premises OpenShift &amp; OKD, Tekton, Argo CD GitOps — alongside Quarkus and Kafka.</p><span className="exp-toggle" aria-hidden="true"></span></div>
@@ -166,7 +166,7 @@ export default function HomePage() {
   </section>
 
   <section className="idx" id="off-duty" data-index="05">
-    <div className="rail reveal"><span className="no">05 / 05</span><h2>Off duty</h2><p>A camera in my hands since 2014. Click to open.</p><div className="rail-bar"><i></i></div></div>
+    <div className="rail reveal"><span className="no">05 / 05</span><h2>Off duty</h2><p>A camera in my hands since 2014. Tap or click to open.</p><div className="rail-bar"><i></i></div></div>
     <div className="photos reveal" id="photo-grid">
       <button className="ph-btn" type="button" data-cursor="Zoom +" data-cap="Gabin Jaba, Swat — 35.8° N"><SiteImage asset="ig-gabin-jaba.jpg" alt="Green mountain meadow at Gabin Jaba, Swat" /><span className="cap"><span>Gabin Jaba, Swat</span>{" "}<span>35.8° N</span></span></button>
       <button className="ph-btn" type="button" data-cursor="Zoom +" data-cap="Kalash valleys — the children of home"><SiteImage asset="kalash-children.jpg" alt="Children in the Kalash valleys" /><span className="cap"><span>Kalash valleys</span>{" "}<span>Home</span></span></button>
