@@ -77,10 +77,10 @@ export default function HomePage() {
       <div className="band-frame">
         <SiteImage asset="kalash-forest-viewpoint.jpg" alt="Standing before Terichmir, seen from the Kalash Forest viewpoint" id="band-img" />
         <span className="band-title">the valleys that<br />made the engineer</span>
-        <Link className="band-inset" href="#off-duty" data-cursor="Photos ↓" aria-label="Jump to photography"><SiteImage asset="kalash-children.jpg" alt="Children in the Kalash valleys" /><span><span><b>Fig. 02</b> — Kalash</span><span>Home</span></span></Link>
-        <span className="band-cap"><span><b>Fig. 01</b> — Kalash Forest viewpoint</span><span>Terichmir · Chitral · Kalasha valleys</span></span>
+        <Link className="band-inset" href="#off-duty" data-cursor="Photos ↓" aria-label="Jump to photography"><SiteImage asset="kalash-children.jpg" alt="Children in the Kalash valleys" /><span><span><b>Fig. 02</b> — Kalash</span>{" "}<span>Home</span></span></Link>
+        <span className="band-cap"><span><b>Fig. 01</b> — Kalash Forest viewpoint</span>{" "}<span>Terichmir · Chitral · Kalasha valleys</span></span>
       </div>
-      <figcaption className="band-fig"><span><b>Origin</b> — Kalash valleys, ~2,500 m</span><span>Photography since 2014</span><span>Scroll — colour returns</span></figcaption>
+      <figcaption className="band-fig"><span><b>Origin</b> — Kalash valleys, ~2,500 m</span>{" "}<span>Photography since 2014</span>{" "}<span>Scroll — colour returns</span></figcaption>
     </figure>
     <div className="journey" id="journey">
       <div className="j-head"><span><b>The route</b> — altitude, roughly</span><span>Origin → production</span></div>
@@ -127,19 +127,19 @@ export default function HomePage() {
     <div className="rows" id="exp-rows">
       <div className="exp-item">
         <div className="row small" tabIndex={0} role="button" aria-expanded="false" data-cursor="Open +"><span className="when">2025 — Present</span><h3>Software &amp; DevOps Engineer, IT22 B.V.</h3><p>On-premises OpenShift &amp; OKD, Tekton, Argo CD GitOps — alongside Quarkus and Kafka.</p><span className="exp-toggle" aria-hidden="true"></span></div>
-        <div className="exp-detail"><div><ul><li>Built on-premises OKD staging and Red Hat OpenShift clusters on KVM</li><li>Tekton pipelines, Argo CD App-of-Apps and Helm — GitOps delivery with Git webhooks</li><li>KEDA autoscaling, Bitbucket Pipelines CI and SonarQube quality gates</li><li>Wazuh security monitoring and SIEM integration; Trivy image scanning in CI/CD</li><li>Kafka-to-WebSocket relay, real-time chat and message routing</li><li>Subscription service with renewals and expiry alerts; payment gateway with webhook status handling</li></ul></div></div>
+        <div className="exp-detail" aria-hidden="true"><div><ul><li>Built on-premises OKD staging and Red Hat OpenShift clusters on KVM</li><li>Tekton pipelines, Argo CD App-of-Apps and Helm — GitOps delivery with Git webhooks</li><li>KEDA autoscaling, Bitbucket Pipelines CI and SonarQube quality gates</li><li>Wazuh security monitoring and SIEM integration; Trivy image scanning in CI/CD</li><li>Kafka-to-WebSocket relay, real-time chat and message routing</li><li>Subscription service with renewals and expiry alerts; payment gateway with webhook status handling</li></ul></div></div>
       </div>
       <div className="exp-item">
         <div className="row small" tabIndex={0} role="button" aria-expanded="false" data-cursor="Open +"><span className="when">2023 — 2025</span><h3>Software Engineer, IT22 B.V.</h3><p>Led the backend team building ERP microservices: Quarkus, MongoDB, Camel, Kafka, Keycloak.</p><span className="exp-toggle" aria-hidden="true"></span></div>
-        <div className="exp-detail"><div><ul><li>Led the backend team building scalable Quarkus microservices — MongoDB, Apache Camel, Kafka</li><li>Modular ERP: PIM with price books, OMS, PMS, OKRs, consulting units and document management</li><li>Dynamic Keycloak RBAC for fine-grained permissions across modules</li><li>ITSM ticketing backend with IMAP email-to-ticket ingestion and attachments</li><li>Real-time notification service (Kafka, per-user WebSocket) and email service with Gmail → SendGrid fallback</li></ul></div></div>
+        <div className="exp-detail" aria-hidden="true"><div><ul><li>Led the backend team building scalable Quarkus microservices — MongoDB, Apache Camel, Kafka</li><li>Modular ERP: PIM with price books, OMS, PMS, OKRs, consulting units and document management</li><li>Dynamic Keycloak RBAC for fine-grained permissions across modules</li><li>ITSM ticketing backend with IMAP email-to-ticket ingestion and attachments</li><li>Real-time notification service (Kafka, per-user WebSocket) and email service with Gmail → SendGrid fallback</li></ul></div></div>
       </div>
       <div className="exp-item">
         <div className="row small" tabIndex={0} role="button" aria-expanded="false" data-cursor="Open +"><span className="when">2021 — 2023</span><h3>Software Engineer, ESOLS Technologies</h3><p>Node.js, Express and GraphQL backends for 6+ products — EGASI, Khebra, SmartBookings, Brainbook.</p><span className="exp-toggle" aria-hidden="true"></span></div>
-        <div className="exp-detail"><div><ul><li>Backend services for 6+ projects — Node.js, Express.js, GraphQL, MongoDB, Socket.IO, AWS S3 and Lightsail</li><li>EGASI, Khebra, SmartBookings and Brainbook — functionality and performance improved by 35%</li><li>Booking, home-services marketplace and classifieds platforms — payments, real-time chat, Redis, Swagger APIs</li><li>Stripe subscriptions, Twilio OTP, Firebase / Google Cloud Storage integrations</li><li>CI/CD with CircleCI; deployed to Heroku, Vercel and AWS</li></ul></div></div>
+        <div className="exp-detail" aria-hidden="true"><div><ul><li>Backend services for 6+ projects — Node.js, Express.js, GraphQL, MongoDB, Socket.IO, AWS S3 and Lightsail</li><li>EGASI, Khebra, SmartBookings and Brainbook — functionality and performance improved by 35%</li><li>Booking, home-services marketplace and classifieds platforms — payments, real-time chat, Redis, Swagger APIs</li><li>Stripe subscriptions, Twilio OTP, Firebase / Google Cloud Storage integrations</li><li>CI/CD with CircleCI; deployed to Heroku, Vercel and AWS</li></ul></div></div>
       </div>
       <div className="exp-item">
         <div className="row small" tabIndex={0} role="button" aria-expanded="false" data-cursor="Open +"><span className="when">2017 — 2019</span><h3>M.Sc. IT, Quaid-i-Azam University</h3><p>President of the IIT Society; taught myself programming during COVID.</p><span className="exp-toggle" aria-hidden="true"></span></div>
-        <div className="exp-detail"><div><ul><li>President of the IIT Society</li><li>Self-taught programming during COVID — then straight into production work</li></ul></div></div>
+        <div className="exp-detail" aria-hidden="true"><div><ul><li>President of the IIT Society</li><li>Self-taught programming during COVID — then straight into production work</li></ul></div></div>
       </div>
     </div>
   </section>
@@ -168,11 +168,11 @@ export default function HomePage() {
   <section className="idx" id="off-duty" data-index="05">
     <div className="rail reveal"><span className="no">05 / 05</span><h2>Off duty</h2><p>A camera in my hands since 2014. Click to open.</p><div className="rail-bar"><i></i></div></div>
     <div className="photos reveal" id="photo-grid">
-      <button className="ph-btn" type="button" data-cursor="Zoom +" data-cap="Gabin Jaba, Swat — 35.8° N"><SiteImage asset="ig-gabin-jaba.jpg" alt="Green mountain meadow at Gabin Jaba, Swat" /><span className="cap"><span>Gabin Jaba, Swat</span><span>35.8° N</span></span></button>
-      <button className="ph-btn" type="button" data-cursor="Zoom +" data-cap="Kalash valleys — the children of home"><SiteImage asset="kalash-children.jpg" alt="Children in the Kalash valleys" /><span className="cap"><span>Kalash valleys</span><span>Home</span></span></button>
-      <button className="ph-btn" type="button" data-cursor="Zoom +" data-cap="Back home — Chitral"><SiteImage asset="back-home.jpg" alt="Mountain valley back home in Chitral" /><span className="cap"><span>Back home</span><span>Chitral</span></span></button>
-      <button className="ph-btn" type="button" data-cursor="Zoom +" data-cap="Childhood — Kalash valleys"><SiteImage asset="childhood.jpg" alt="Childhood in the Kalash valleys" /><span className="cap"><span>Childhood</span><span>Kalash valleys</span></span></button>
-      <button className="ph-btn" type="button" data-cursor="Zoom +" data-cap="Camera in hand — since 2014"><SiteImage asset="camera-in-hand.jpg" alt="Holding a camera in the mountains" /><span className="cap"><span>Camera in hand</span><span>Since 2014</span></span></button>
+      <button className="ph-btn" type="button" data-cursor="Zoom +" data-cap="Gabin Jaba, Swat — 35.8° N"><SiteImage asset="ig-gabin-jaba.jpg" alt="Green mountain meadow at Gabin Jaba, Swat" /><span className="cap"><span>Gabin Jaba, Swat</span>{" "}<span>35.8° N</span></span></button>
+      <button className="ph-btn" type="button" data-cursor="Zoom +" data-cap="Kalash valleys — the children of home"><SiteImage asset="kalash-children.jpg" alt="Children in the Kalash valleys" /><span className="cap"><span>Kalash valleys</span>{" "}<span>Home</span></span></button>
+      <button className="ph-btn" type="button" data-cursor="Zoom +" data-cap="Back home — Chitral"><SiteImage asset="back-home.jpg" alt="Mountain valley back home in Chitral" /><span className="cap"><span>Back home</span>{" "}<span>Chitral</span></span></button>
+      <button className="ph-btn" type="button" data-cursor="Zoom +" data-cap="Childhood — Kalash valleys"><SiteImage asset="childhood.jpg" alt="Childhood in the Kalash valleys" /><span className="cap"><span>Childhood</span>{" "}<span>Kalash valleys</span></span></button>
+      <button className="ph-btn" type="button" data-cursor="Zoom +" data-cap="Camera in hand — since 2014"><SiteImage asset="camera-in-hand.jpg" alt="Holding a camera in the mountains" /><span className="cap"><span>Camera in hand</span>{" "}<span>Since 2014</span></span></button>
     </div>
   </section>
 </div>
