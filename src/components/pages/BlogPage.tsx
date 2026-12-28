@@ -12,6 +12,7 @@ import BlogIndex, { type BlogItem } from "./BlogIndex";
 export default function BlogPage() {
   const local = getLocalPosts();
   const featured = local.find((p) => p.featured) ?? local[0];
+  const latest = featured ? undefined : [...articles].sort((a, b) => b.date.localeCompare(a.date))[0];
 
   const items: BlogItem[] = [
     ...articles.map((a): BlogItem => ({
@@ -23,7 +24,8 @@ export default function BlogPage() {
       tag: p.location ? `${p.category} · ${p.location}` : p.category,
       category: p.category, url: `/blog/${p.slug}/`, external: false,
     })),
-  ].sort((a, b) => b.date.localeCompare(a.date));
+  ].sort((a, b) => b.date.localeCompare(a.date))
+   .filter((i) => !latest || i.key !== latest.url); // the featured article isn't listed twice
 
   return (
     <>
@@ -54,17 +56,17 @@ export default function BlogPage() {
         <span className="mono mag-meta"><time dateTime={featured.date}>{featured.displayDate}</time> — Read the story →</span>
       </span>
     </Link>
-  ) : (
-    <div className="mag-featured mag-placeholder" aria-label="First place story coming soon">
-      <span className="mag-media"><SiteImage asset="kalash-forest-viewpoint.jpg" alt="Snow peaks and forested ridges seen from the Kalash-Forest viewpoint" priority /></span>
+  ) : latest ? (
+    /* No place/photo story yet: lead with the newest tech article instead of a placeholder. */
+    <a className="mag-featured mag-solo" href={latest.url} target="_blank" rel="noopener" data-cursor="Read">
       <span className="mag-text">
-        <span className="mono mag-kicker">Places · Kalash-Forest viewpoint</span>
-        <span className="mag-title">The valleys, <span className="serif">in writing</span></span>
-        <span className="mag-excerpt">Taken in the Kalash-Forest area — a viewpoint for Chitral, the Kalasha valleys and Terichmir. The first place story is being written — tech notes below meanwhile.</span>
-        <span className="mono mag-meta">First story — coming soon</span>
+        <span className="mono mag-kicker">Latest · {latest.tag}</span>
+        <span className="mag-title">{latest.title}</span>
+        <span className="mag-excerpt">{latest.sub}</span>
+        <span className="mono mag-meta"><time dateTime={latest.date}>{latest.displayDate}</time> — Read on the Migrax blog ↗</span>
       </span>
-    </div>
-  )}
+    </a>
+  ) : null}
 
   <div className="filterbar"><span className="mono">All posts, newest first</span><span className="mono" style={{color: "var(--dim)"} as React.CSSProperties}>Tech canonical on migrax.org — also Hashnode, Medium, DEV, X</span></div>
   <BlogIndex items={items} />
@@ -72,7 +74,7 @@ export default function BlogPage() {
     <span className="mono" style={{color: "var(--accent)"} as React.CSSProperties}>More where these came from</span>
     <h2>Follow the <span className="serif">build log</span></h2>
     <p>Every tech article lives on the Migrax blog and is cross-posted to Hashnode, Medium, DEV and X — read it wherever you already are.</p>
-    <div className="cta-row">{platforms.map((p) => (<a key={p.url} href={p.url} target="_blank" rel="noopener">{p.name} ↗</a>))}<a className="ghost" href="https://github.com/fsmutimeer" target="_blank" rel="noopener">The code on GitHub ↗</a></div>
+    <div className="cta-row">{platforms.map((p) => (<a key={p.url} href={p.url} target="_blank" rel="noopener">{p.name} ↗</a>))}<a href="/blog/feed.xml">RSS feed ↗</a><a className="ghost" href="https://github.com/fsmutimeer" target="_blank" rel="noopener">The code on GitHub ↗</a></div>
   </div>
 </section>
     </>

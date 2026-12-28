@@ -22,6 +22,7 @@ export default function BlogIndex({ items }: { items: BlogItem[] }) {
       <div className="blog-filters" role="group" aria-label="Filter posts">
         {FILTERS.map((f) => {
           const n = f.id === "all" ? items.length : items.filter((i) => i.category === f.id).length;
+          if (n === 0 && f.id !== "all") return null; // shows again once a post exists
           return (
             <button key={f.id} type="button" className={filter === f.id ? "on" : ""}
               aria-pressed={filter === f.id} onClick={() => setFilter(f.id)}>

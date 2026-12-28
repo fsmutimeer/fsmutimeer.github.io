@@ -16,9 +16,16 @@ Opening paragraph — where you were, why you went.
 
 More of the story. **Bold**, *italic*, [links](https://example.com) work.
 
-![Caption alt text](/images/your-photo.jpg)
+![Describe the photo](/images/your-photo.jpg "Caption shown under the photo")
 
 > A line worth pulling out.
 
 - A list item
 - Another one
+
+1. A numbered step
+2. Another step
+
+```bash
+echo "code blocks keep their spacing"
+```
