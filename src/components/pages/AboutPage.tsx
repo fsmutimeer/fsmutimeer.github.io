@@ -7,10 +7,10 @@ export default function AboutPage() {
 <section className="page view view-inner on" id="page-about" aria-label="About">
   <div className="hero">
     <div className="hero-meta"><span className="mono">Feroz Shah — <b>04 / About</b></span></div>
-    <span className="hero-ghost" aria-hidden="true">04</span><h1 className="poster" aria-label="About me">About <span style={{whiteSpace: "nowrap"} as React.CSSProperties}><span className="poster-chip" aria-hidden="true"><SiteImage asset="portrait.jpg" alt="" priority /></span><span className="serif">me</span></span><span className="dot">.</span></h1>
+    <span className="hero-ghost" aria-hidden="true">04</span><h1 className="poster" aria-label="About me">About <span style={{whiteSpace: "nowrap"} as React.CSSProperties}><span className="serif">me</span></span><span className="dot">.</span></h1>
   </div>
 
-  <div className="ticker" aria-hidden="true"><div className="ticker-track"><div style={{display: "flex"} as React.CSSProperties}><span>Kalash ~2,500m<i>✳</i></span><span><em>home</em><i>✳</i></span><span>Chitral<i>✳</i></span><span>Quaid-i-Azam<i>✳</i></span><span><em>since 2014, a camera</em><i>✳</i></span><span>the cluster ∞<i>✳</i></span><span><em>finding my way back</em><i>✳</i></span></div><div style={{display: "flex"} as React.CSSProperties}><span>Kalash ~2,500m<i>✳</i></span><span><em>home</em><i>✳</i></span><span>Chitral<i>✳</i></span><span>Quaid-i-Azam<i>✳</i></span><span><em>since 2014, a camera</em><i>✳</i></span><span>the cluster ∞<i>✳</i></span><span><em>finding my way back</em><i>✳</i></span></div></div></div><div className="about-grid">
+  <div className="ticker" aria-hidden="true"><div className="ticker-track"><div style={{display: "flex"} as React.CSSProperties}><span>From the Kalash valleys<i>✳</i></span><span><em>Chitral</em><i>✳</i></span><span>M.Sc. IT, Quaid-i-Azam University<i>✳</i></span><span><em>Photography since 2014</em><i>✳</i></span><span>Java · Quarkus · Kafka<i>✳</i></span><span><em>OpenShift · GitOps</em><i>✳</i></span><span>Software &amp; DevOps Engineer<i>✳</i></span></div><div style={{display: "flex"} as React.CSSProperties}><span>From the Kalash valleys<i>✳</i></span><span><em>Chitral</em><i>✳</i></span><span>M.Sc. IT, Quaid-i-Azam University<i>✳</i></span><span><em>Photography since 2014</em><i>✳</i></span><span>Java · Quarkus · Kafka<i>✳</i></span><span><em>OpenShift · GitOps</em><i>✳</i></span><span>Software &amp; DevOps Engineer<i>✳</i></span></div></div></div><div className="about-grid">
     <aside className="side" aria-label="About Feroz Shah"><div className="side-progress" aria-hidden="true"><i id="sideProgress"></i></div>
       <figure>
         <SiteImage asset="portrait.jpg" alt="Portrait of Feroz Shah" />
@@ -21,7 +21,7 @@ export default function AboutPage() {
         <div className="fact"><dt>Focus</dt><dd>Quarkus · Kafka · OpenShift · GitOps</dd></div>
         <div className="fact"><dt>Photography</dt><dd>Since 2014 — <Link href="/photos/" style={{color: "var(--accent)", textDecoration: "underline", textUnderlineOffset: "3px"}}>see Photos</Link></dd></div>
         <div className="fact"><dt>Languages</dt><dd>Kalas'a Mon'dr · English</dd></div>
-        <div className="fact"><dt>Shipping since</dt><dd>2021</dd></div>
+        <div className="fact"><dt>Building software since</dt><dd>2021</dd></div>
       </dl>
     </aside>
 
@@ -107,6 +107,15 @@ export default function AboutPage() {
         <figure><SiteImage asset="back-home.jpg" alt="Kalash mountains, back home" /><figcaption className="figcap"><span><b>Fig. 07</b> — Kalash mountains</span><span>Back home</span></figcaption></figure>
         </div>
       </article>
+
+      <div className="chapter about-cta reveal">
+        <span className="mono">What next</span>
+        <h2>Let&apos;s <span className="serif">build something</span></h2>
+        <div className="btns">
+          <a className="primary magnetic" href="mailto:ishpata@hotmail.com">Get in touch ↗</a>
+          <a className="magnetic" href="/feroz_shah_cv.pdf" download="Feroz_Shah_CV.pdf">Download CV ↓</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
