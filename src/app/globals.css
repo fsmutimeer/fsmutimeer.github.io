@@ -1274,4 +1274,12 @@ a.mag-featured:hover .mag-title{color:var(--accent)}
   .view-inner .side{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);column-gap:28px;align-items:start}
   .view-inner .side .side-progress{grid-column:1/-1}
   .view-inner .side figure{margin:0}
+  .view-inner .side dl{border-top:0}
+}
+
+/* Home photo captions on phones: the two tiles per row are narrow, so the
+   place and its note stack on two lines instead of squeezing side by side. */
+@media(max-width:640px){
+  .view-home .ph-btn .cap{flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:2px;font-size:10.5px;line-height:1.3}
+  .view-home .ph-btn .cap span+span{opacity:.75}
 }
