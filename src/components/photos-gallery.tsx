@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 type Photo = { year: number; img: string; type?: string; video?: string; title: string; alt: string; meta: string; link: string; w: number; h: number };
 
@@ -17,6 +17,8 @@ export default function PhotosGallery() {
   const [lb, setLb] = useState<number | null>(null);
   const [videoSrc, setVideoSrc] = useState<string | null>(null);
   const [filter, setFilter] = useState<"all" | "videos">("all");
+  const touchStart = useRef<{ x: number; y: number; id: number } | null>(null);
+  const swipeClickUntil = useRef(0);
   const all = years.flatMap((y) => byYear[y] ?? []);
   const videoCount = all.filter((p) => p.video).length;
   /* Videos are only 3 of 93, buried in 2021/2022 — the Videos filter
@@ -74,6 +76,32 @@ export default function PhotosGallery() {
 
   let fig = 0;
   const current = lb !== null ? visible[lb] : null;
+
+  /* Phone swipe: left = next, right = previous. Only a clearly
+     horizontal single-finger swipe counts, and touches that start on
+     the video (its controls/seek bar), buttons or links are left
+     alone, so playback and taps keep working. */
+  const onLbTouchStart = (e: React.TouchEvent) => {
+    const t = e.target as HTMLElement;
+    if (e.touches.length !== 1 || t.closest("video,button,a,input,select,textarea")) {
+      touchStart.current = null;
+      return;
+    }
+    const touch = e.touches[0];
+    touchStart.current = { x: touch.clientX, y: touch.clientY, id: touch.identifier };
+  };
+  const onLbTouchEnd = (e: React.TouchEvent) => {
+    const start = touchStart.current;
+    touchStart.current = null;
+    if (!start || lb === null || visible.length < 2) return;
+    const touch = Array.from(e.changedTouches).find((t) => t.identifier === start.id);
+    if (!touch) return;
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+    if (Math.abs(dx) < 56 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    swipeClickUntil.current = Date.now() + 400;
+    setLb((i) => (i === null ? i : (i + (dx < 0 ? 1 : -1) + visible.length) % visible.length));
+  };
   return (
     <>
       <nav className="year-jump" aria-label="Filter photos and jump to year">
@@ -131,7 +159,7 @@ export default function PhotosGallery() {
         })}
       </div>
       {current && lb !== null && (
-        <div className="lightbox on" onClick={(e)=>{if(e.target===e.currentTarget)setLb(null)}} role="dialog" aria-modal="true" aria-label="Photo viewer">
+        <div className="lightbox on" onTouchStart={onLbTouchStart} onTouchEnd={onLbTouchEnd} onTouchCancel={() => { touchStart.current = null; }} onClick={(e)=>{if(e.target===e.currentTarget && Date.now() > swipeClickUntil.current)setLb(null)}} role="dialog" aria-modal="true" aria-label="Photo viewer">
           <div className="lb-progress" style={{ width: `${((lb + 1) / visible.length) * 100}%` }} />
           <div className="lb-top">
             <span className="mono">P.{String(lb + 1).padStart(2, "0")} / {visible.length} · {current.year}</span>

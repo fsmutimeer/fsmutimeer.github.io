@@ -336,13 +336,28 @@ if(!window.__fsLbBound){window.__fsLbBound=1;
     if(src){var p=new Image();p.src=src;}};
   document.addEventListener('mouseenter',pre,true);
   document.addEventListener('focusin',pre);
-  var touchX=null;
+  /* Phone swipe in the viewer: left = next, right = previous. Only a
+     clearly horizontal single-finger swipe counts; touches starting
+     on buttons/links/video are left alone so taps and any controls
+     keep working, and vertical movement never steps the photo. */
+  var touchStart=null;
   document.addEventListener('touchstart',function(e){
-    if(e.target&&e.target.closest&&e.target.closest('#lightbox'))
-      touchX=e.changedTouches[0].clientX;},{passive:true});
-  document.addEventListener('touchend',function(e){if(touchX===null)return;
-    var dx=e.changedTouches[0].clientX-touchX;touchX=null;
-    if(Math.abs(dx)>48)stepLb(dx<0?1:-1);},{passive:true});
+    var t=e.target,lb=lbEl('lightbox');
+    if(!lb||!lb.classList.contains('on')||e.touches.length!==1||
+       !t||!t.closest||!t.closest('#lightbox')||
+       t.closest('video,button,a,input,select,textarea')){touchStart=null;return;}
+    var touch=e.touches[0];
+    touchStart={x:touch.clientX,y:touch.clientY,id:touch.identifier};},{passive:true});
+  document.addEventListener('touchend',function(e){
+    var start=touchStart;touchStart=null;
+    if(!start)return;
+    var touch=null;
+    for(var i=0;i<e.changedTouches.length;i++)
+      if(e.changedTouches[i].identifier===start.id)touch=e.changedTouches[i];
+    if(!touch)return;
+    var dx=touch.clientX-start.x,dy=touch.clientY-start.y;
+    if(Math.abs(dx)>=56&&Math.abs(dx)>=Math.abs(dy)*1.5)stepLb(dx<0?1:-1);},{passive:true});
+  document.addEventListener('touchcancel',function(){touchStart=null;},{passive:true});
   document.addEventListener('keydown',function(e){
     var lb=lbEl('lightbox');if(!lb||!lb.classList.contains('on'))return;
     if(e.key==='Escape')closeLb();
