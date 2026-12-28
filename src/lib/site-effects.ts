@@ -58,10 +58,7 @@ window.__loadPersonal=loadPersonal;
   loader.addEventListener('click',function(){loader.classList.add('done');});
 })();
 
-/* clock + year + years shipping */
-function tick(){try{var t=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false,timeZone:'Asia/Karachi'}).format(new Date());
-  document.querySelectorAll('.clock').forEach(function(el){el.textContent=t;});}catch(e){}}
-tick();if(!window.__fsClock){window.__fsClock=setInterval(tick,1000);}
+/* year + years shipping */
 var yearEl=document.getElementById('year');if(yearEl)yearEl.textContent=new Date().getFullYear();
 var yearsEl=document.getElementById('years');
 if(yearsEl)yearsEl.dataset.count=Math.max(1,new Date().getFullYear()-2021);
