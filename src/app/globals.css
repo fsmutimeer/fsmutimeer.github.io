@@ -1274,6 +1274,7 @@ a.mag-featured:hover .mag-title{color:var(--accent)}
   .view-inner .side{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);column-gap:28px;align-items:start}
   .view-inner .side .side-progress{grid-column:1/-1}
   .view-inner .side figure{margin:0}
+  .view-inner .side dl{border-top:0}
 }
 
 /* Home photo captions on phones: the two tiles per row are narrow, so the
