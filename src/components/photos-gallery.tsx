@@ -18,6 +18,9 @@ export default function PhotosGallery() {
   const [lb, setLb] = useState<number | null>(null);
   const [slide, setSlide] = useState(0);
   const [videoSrc, setVideoSrc] = useState<string | null>(null);
+  const [slideSrc, setSlideSrc] = useState<{ for: string; src: string } | null>(null);
+  const slideCache = useRef<Record<string, string>>({});
+  const slideLoading = useRef<Set<string>>(new Set());
   const [filter, setFilter] = useState<"all" | "videos">("all");
   const touchStart = useRef<{ x: number; y: number; id: number } | null>(null);
   const swipeClickUntil = useRef(0);
@@ -89,6 +92,31 @@ export default function PhotosGallery() {
     return () => { live = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lb]);
+
+  /* Slide images ship as per-slide base64 JSON (the GitHub connector
+     cannot push binaries), fetched lazily when a carousel opens and
+     cached; the next slide preloads so swipe feels instant. While a
+     slide loads the cover shows instead of a broken image. */
+  useEffect(() => {
+    const cur = lb !== null ? visible[lb] : null;
+    const sl = cur?.slides?.[Math.min(slide, cur.slides.length - 1)];
+    if (!sl) { setSlideSrc(null); return; }
+    const loadSlide = (img: string, show: boolean) => {
+      if (!img.endsWith(".json")) { if (show) setSlideSrc({ for: img, src: img }); return; }
+      const cached = slideCache.current[img];
+      if (cached) { if (show) setSlideSrc({ for: img, src: cached }); return; }
+      if (slideLoading.current.has(img)) return;
+      slideLoading.current.add(img);
+      fetch(img).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+        .then((d) => { slideCache.current[img] = d.src; if (show) setSlideSrc({ for: img, src: d.src }); })
+        .catch(() => {})
+        .finally(() => slideLoading.current.delete(img));
+    };
+    loadSlide(sl.img, true);
+    const nxt = cur?.slides?.[slide + 1];
+    if (nxt) loadSlide(nxt.img, false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lb, slide]);
 
   let fig = 0;
   const current = lb !== null ? visible[lb] : null;
@@ -184,7 +212,7 @@ export default function PhotosGallery() {
           </div>
           <div className="lb-stage">
             <button className="lb-btn lb-prev" type="button" aria-label="Previous photo or slide" onClick={() => step(-1)}>←</button>
-            {current.video ? <video key={current.video} id="lbVideo" src={videoSrc ?? undefined} poster={current.img.startsWith("data:") ? undefined : current.img} controls autoPlay playsInline preload="metadata" aria-label={current.alt} /> : <Image key={curSlide?.img ?? current.img} className="lb-img" src={curSlide?.img ?? current.img} alt={curSlide && slide > 0 ? `${current.title} — slide ${slide + 1} of ${current.slides?.length}` : current.alt} width={curSlide?.w ?? current.w} height={curSlide?.h ?? current.h} priority />}
+            {current.video ? <video key={current.video} id="lbVideo" src={videoSrc ?? undefined} poster={current.img.startsWith("data:") ? undefined : current.img} controls autoPlay playsInline preload="metadata" aria-label={current.alt} /> : <Image key={curSlide?.img ?? current.img} className="lb-img" src={curSlide && slideSrc?.for === curSlide.img ? slideSrc.src : current.img} alt={curSlide && slide > 0 ? `${current.title} — slide ${slide + 1} of ${current.slides?.length}` : current.alt} width={curSlide?.w ?? current.w} height={curSlide?.h ?? current.h} priority />}
             <button className="lb-btn lb-next" type="button" aria-label="Next photo or slide" onClick={() => step(1)}>→</button>
           </div>
           {current.slides && current.slides.length > 1 && (
