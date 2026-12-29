@@ -171,8 +171,8 @@ export default function HomePage() {
       <button className="ph-btn" type="button" data-cursor="Zoom +" data-cap="Gabin Jaba, Swat — 35.8° N"><SiteImage asset="ig-gabin-jaba.jpg" alt="Green mountain meadow at Gabin Jaba, Swat" /><span className="cap"><span>Gabin Jaba, Swat</span>{" "}<span>35.8° N</span></span></button>
       <button className="ph-btn" type="button" data-cursor="Zoom +" data-cap="Kalash valleys — the children of home"><SiteImage asset="kalash-children.jpg" alt="Children in the Kalash valleys" /><span className="cap"><span>Kalash valleys</span>{" "}<span>Home</span></span></button>
       <button className="ph-btn" type="button" data-cursor="Zoom +" data-cap="Back home — Chitral"><SiteImage asset="back-home.jpg" alt="Mountain valley back home in Chitral" /><span className="cap"><span>Back home</span>{" "}<span>Chitral</span></span></button>
-      <button className="ph-btn" type="button" data-cursor="Zoom +" data-cap="Childhood — Kalash valleys"><SiteImage asset="childhood.jpg" alt="Childhood in the Kalash valleys" /><span className="cap"><span>Childhood</span>{" "}<span>Kalash valleys</span></span></button>
-      <button className="ph-btn" type="button" data-cursor="Zoom +" data-cap="Camera in hand — since 2014"><SiteImage asset="camera-in-hand.jpg" alt="Holding a camera in the mountains" /><span className="cap"><span>Camera in hand</span>{" "}<span>Since 2014</span></span></button>
+      <button className="ph-btn" type="button" data-cursor="Zoom +" data-cap="Chitral in winter — Chitral Valley"><SiteImage asset="ig-chitral-winter.jpg" alt="Chitral Valley in winter, snow peaks behind the town" /><span className="cap"><span>Chitral in winter</span>{" "}<span>Chitral Valley</span></span></button>
+      <button className="ph-btn" type="button" data-cursor="Zoom +" data-cap="High in the Hindu Kush — Chitral"><SiteImage asset="ig-hindu-kush.jpg" alt="A lone figure on a ridge in the Hindu Kush, Chitral" /><span className="cap"><span>High in the Hindu Kush</span>{" "}<span>Chitral</span></span></button>
     </div>
   </section>
 </div>
