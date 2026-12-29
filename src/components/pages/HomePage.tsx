@@ -76,7 +76,6 @@ export default function HomePage() {
     <figure className="band" id="band" style={{marginLeft: "0", marginRight: "0"} as React.CSSProperties}>
       <div className="band-frame">
         <SiteImage asset="margalla-hills.jpg" alt="Feroz Shah with arms outstretched on the Margalla Hills" id="band-img" />
-        <span className="band-title">the valleys that<br />made the engineer</span>
         <Link className="band-inset" href="#off-duty" data-cursor="Photos ↓" aria-label="Jump to photography"><SiteImage asset="kalash-children.jpg" alt="Kalash children, the next generation" /><span><span><b>Fig. 02</b> — Kalash</span>{" "}<span>The next generation</span></span></Link>
         <span className="band-cap"><span><b>Fig. 01</b> — Margalla Hills</span>{" "}<span>Islamabad</span></span>
       </div>
