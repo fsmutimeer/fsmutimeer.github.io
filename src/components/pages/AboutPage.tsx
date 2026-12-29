@@ -64,10 +64,14 @@ export default function AboutPage() {
       <article className="chapter reveal"><span className="ghost" aria-hidden="true">03</span>
         <span className="mono">03 · 2017 — 2019</span>
         <h2>Finding my way <span className="serif">into IT</span></h2>
+        <div className="cols"><div>
         <p>In spring 2017, I was admitted to Quaid-i-Azam University for a Master's in Information Technology. IT and software were completely new to me, and moving into the field was not always easy. I moved into the university hostel and completed my Master's in five semesters, finishing in mid-2019.</p>
         <p>During my time at the university, I became involved in the IT society. I ran for president of the IIT Society and was elected by the students. Being part of the society and having the opportunity to lead it became an important part of my university experience. It also gave me the chance to work with people outside the classroom and take on responsibilities that were quite different from studying.</p>
         <p>When the COVID-19 pandemic started shortly after I graduated, I used the time to teach myself programming. I learned Python, PHP, and JavaScript, mostly without reliable internet access. I was learning by experimenting, building things, and trying to understand how software actually worked.</p>
         <p>This was when software development started becoming more than something I had studied at university. I began to see it as something I genuinely wanted to do.</p>
+        </div>
+        <figure><SiteImage asset="margalla-hills.jpg" alt="Islamabad seen from the Margalla Hills" /><figcaption className="figcap"><span><b>Fig. 05</b> — Margalla Hills</span><span>Islamabad below</span></figcaption></figure>
+        </div>
       </article>
 
       <article className="chapter reveal"><span className="ghost" aria-hidden="true">04</span>
@@ -79,7 +83,7 @@ export default function AboutPage() {
           <p>Since June 2025 my role has been Software &amp; DevOps Engineer, splitting my time roughly equally between the two. On the DevOps side I build and run on-premises OpenShift and OKD clusters, Tekton pipelines and Argo CD GitOps delivery.</p>
           <p>Alongside the day job I maintain open-source tools — Migrax, its IntelliJ plugin and quarkus-doctor — and Ishpata News, a trilingual news site for Chitral and the Kalash valleys that I have run since 2021.</p>
         </div>
-        <figure><SiteImage asset="suit-portrait.jpg" alt="Feroz Shah in a suit" /><figcaption className="figcap"><span><b>Fig. 05</b></span><span>Software &amp; DevOps</span></figcaption></figure>
+        <figure><SiteImage asset="suit-portrait.jpg" alt="Feroz Shah in a suit" /><figcaption className="figcap"><span><b>Fig. 06</b></span><span>Software &amp; DevOps</span></figcaption></figure>
         </div>
       </article>
 
@@ -91,7 +95,7 @@ export default function AboutPage() {
           <p>Java remains one of my main areas of focus, and I particularly enjoy solving technical problems. More recently, I have been exploring artificial intelligence, agents, and agentic systems.</p>
           <p>I am still figuring out where that interest will take me, but I enjoy learning about the field and experimenting with new ideas.</p>
         </div>
-        <figure><SiteImage asset="off-duty.jpg" alt="Roadside café, off the clock" /><figcaption className="figcap"><span><b>Fig. 06</b> — Roadside café</span><span>Off the clock</span></figcaption></figure>
+        <figure><SiteImage asset="off-duty.jpg" alt="Roadside café, off the clock" /><figcaption className="figcap"><span><b>Fig. 07</b> — Roadside café</span><span>Off the clock</span></figcaption></figure>
         </div>
       </article>
 
@@ -104,7 +108,7 @@ export default function AboutPage() {
           <p>For me, being able to work remotely from Kalash would mean more than simply working from home. It would allow me to be closer to my family and reconnect with the place, people, and traditions I have missed while living away, while still being able to do the work I enjoy.</p>
           <p>Maybe, in the end, that is the direction I am working toward: building things with technology while finding my way back home.</p>
         </div>
-        <figure><SiteImage asset="back-home.jpg" alt="Kalash mountains, back home" /><figcaption className="figcap"><span><b>Fig. 07</b> — Kalash mountains</span><span>Back home</span></figcaption></figure>
+        <figure><SiteImage asset="back-home.jpg" alt="Kalash mountains, back home" /><figcaption className="figcap"><span><b>Fig. 08</b> — Kalash mountains</span><span>Back home</span></figcaption></figure>
         </div>
       </article>
 
