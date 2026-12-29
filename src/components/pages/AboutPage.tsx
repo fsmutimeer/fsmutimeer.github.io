@@ -70,7 +70,7 @@ export default function AboutPage() {
         <p>When the COVID-19 pandemic started shortly after I graduated, I used the time to teach myself programming. I learned Python, PHP, and JavaScript, mostly without reliable internet access. I was learning by experimenting, building things, and trying to understand how software actually worked.</p>
         <p>This was when software development started becoming more than something I had studied at university. I began to see it as something I genuinely wanted to do.</p>
         </div>
-        <figure><SiteImage asset="margalla-hills.jpg" alt="Islamabad seen from the Margalla Hills" /><figcaption className="figcap"><span><b>Fig. 05</b> — Margalla Hills</span><span>Islamabad below</span></figcaption></figure>
+        <figure><SiteImage asset="margalla-hills.jpg" alt="Feroz Shah with arms outstretched on the Margalla Hills" /><figcaption className="figcap"><span><b>Fig. 05</b> — Margalla Hills</span><span>Arms out over Islamabad</span></figcaption></figure>
         </div>
       </article>
 
