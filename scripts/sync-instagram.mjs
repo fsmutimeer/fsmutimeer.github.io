@@ -28,7 +28,9 @@ if (!token) {
   process.exit(0);
 }
 const userId = process.env.INSTAGRAM_USER_ID || "me";
-const FIELDS = "id,caption,media_type,media_url,thumbnail_url,permalink,timestamp";
+/* children{...} expands carousel albums so every slide is kept,
+   not just the cover (the bug that hid 42 slides from the site). */
+const FIELDS = "id,caption,media_type,media_url,thumbnail_url,permalink,timestamp,children{media_type,media_url,thumbnail_url}";
 
 async function refreshToken() {
   try {
@@ -88,11 +90,17 @@ for (const m of media) {
   const d = new Date(m.timestamp);
   const meta = `${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}` +
     (m.media_type === "CAROUSEL_ALBUM" ? " · Carousel" : m.media_type === "VIDEO" ? " · Video" : "");
-  if (prev && prev.meta === meta && (m.media_type !== "VIDEO" || prev.video)) { photos.push(prev); continue; }
+  if (prev && prev.meta === meta && (m.media_type !== "VIDEO" || prev.video) && (m.media_type !== "CAROUSEL_ALBUM" || prev.slides)) { photos.push(prev); continue; }
   const imgUrl = m.media_type === "VIDEO" ? m.thumbnail_url : m.media_url;
   if (!imgUrl) continue;
+  const slides = m.media_type === "CAROUSEL_ALBUM"
+    ? (prev?.slides || await Promise.all((m.children?.data || [])
+        .filter((c) => c.media_type !== "VIDEO" && (c.media_url || c.thumbnail_url))
+        .map(async (c) => ({ img: await toDataUri(c.media_url || c.thumbnail_url), w: 1080, h: 1080 }))))
+    : undefined;
   photos.push({
     year: d.getUTCFullYear(),
+    ...(slides && slides.length > 1 ? { slides } : {}),
     ...(m.media_type === "VIDEO" && m.media_url ? { type: "video", video: prev?.video || m.media_url } : {}),
     img: prev?.img || await toDataUri(imgUrl),
     alt: titleFromCaption(m.caption, "Instagram photo by Feroz Shah"),

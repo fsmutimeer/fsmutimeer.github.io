@@ -2,7 +2,8 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 
-type Photo = { year: number; img: string; type?: string; video?: string; title: string; alt: string; meta: string; link: string; w: number; h: number };
+type Slide = { img: string; w: number; h: number };
+type Photo = { year: number; img: string; slides?: Slide[]; type?: string; video?: string; title: string; alt: string; meta: string; link: string; w: number; h: number };
 
 /* Photos load progressively, newest year first. Previously all nine
    per-year JSON files (~6 MB of data URIs) were awaited with Promise.all
@@ -15,6 +16,7 @@ export default function PhotosGallery() {
   const [error, setError] = useState(false);
   const [activeYear, setActiveYear] = useState<number | null>(null);
   const [lb, setLb] = useState<number | null>(null);
+  const [slide, setSlide] = useState(0);
   const [videoSrc, setVideoSrc] = useState<string | null>(null);
   const [filter, setFilter] = useState<"all" | "videos">("all");
   const touchStart = useRef<{ x: number; y: number; id: number } | null>(null);
@@ -51,17 +53,31 @@ export default function PhotosGallery() {
     return () => io.disconnect();
   }, [byYear]);
 
+  /* Carousel posts carry every slide: arrows, keys and swipe step
+     through the slides first, then move to the next post (landing on
+     its last slide when going backwards). Grid keeps the cover. */
+  const step = useCallback((dir: 1 | -1) => {
+    if (lb === null || visible.length === 0) return;
+    const cur = visible[lb];
+    const count = cur.slides?.length ?? 0;
+    if (dir === 1 && slide < count - 1) { setSlide(slide + 1); return; }
+    if (dir === -1 && slide > 0) { setSlide(slide - 1); return; }
+    const next = (lb + dir + visible.length) % visible.length;
+    setLb(next);
+    setSlide(dir === -1 ? Math.max((visible[next].slides?.length ?? 1) - 1, 0) : 0);
+  }, [lb, slide, visible]);
+
   useEffect(() => {
     if (lb === null) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setLb(null);
-      if (e.key === "ArrowRight") setLb((i) => (i === null ? i : (i + 1) % visible.length));
-      if (e.key === "ArrowLeft") setLb((i) => (i === null ? i : (i - 1 + visible.length) % visible.length));
+      if (e.key === "ArrowRight") step(1);
+      if (e.key === "ArrowLeft") step(-1);
     };
     document.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
     return () => { document.removeEventListener("keydown", onKey); document.body.style.overflow = ""; };
-  }, [lb, visible.length]);
+  }, [lb, step]);
 
   useEffect(() => {
     setVideoSrc(null);
@@ -76,6 +92,7 @@ export default function PhotosGallery() {
 
   let fig = 0;
   const current = lb !== null ? visible[lb] : null;
+  const curSlide = current?.slides?.[Math.min(slide, current.slides.length - 1)] ?? null;
 
   /* Phone swipe: left = next, right = previous. Only a clearly
      horizontal single-finger swipe counts, and touches that start on
@@ -100,7 +117,7 @@ export default function PhotosGallery() {
     const dy = touch.clientY - start.y;
     if (Math.abs(dx) < 56 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
     swipeClickUntil.current = Date.now() + 400;
-    setLb((i) => (i === null ? i : (i + (dx < 0 ? 1 : -1) + visible.length) % visible.length));
+    step(dx < 0 ? 1 : -1);
   };
   return (
     <>
@@ -141,10 +158,10 @@ export default function PhotosGallery() {
                   return (
                     <figure key={idx} className="photo">
                       <button className="photo-btn" type="button" data-cursor={p.video ? "Play" : "Zoom"} data-fig={label}
-                        aria-label={p.video ? `Play video: ${p.title}` : `View larger photo: ${p.title}`} onClick={() => setLb(idx)}>
+                        aria-label={p.video ? `Play video: ${p.title}` : p.slides ? `View ${p.slides.length} photos: ${p.title}` : `View larger photo: ${p.title}`} onClick={() => { setLb(idx); setSlide(0); }}>
                         <Image src={p.img} alt={p.alt} width={p.w} height={p.h} loading="lazy"
                           sizes="(max-width: 640px) 50vw, (max-width: 980px) 50vw, 33vw" />
-                        {p.video && <span className="play-badge" aria-hidden="true">▶ Video</span>}<span className="cap-overlay">{p.title}</span>
+                        {p.video && <span className="play-badge" aria-hidden="true">▶ Video</span>}{p.slides && p.slides.length > 1 && <span className="slide-badge" aria-hidden="true">▦ {p.slides.length}</span>}<span className="cap-overlay">{p.title}</span>
                       </button>
                       <figcaption>
                         <span className="pt">{p.title}</span>
@@ -162,14 +179,22 @@ export default function PhotosGallery() {
         <div className="lightbox on" onTouchStart={onLbTouchStart} onTouchEnd={onLbTouchEnd} onTouchCancel={() => { touchStart.current = null; }} onClick={(e)=>{if(e.target===e.currentTarget && Date.now() > swipeClickUntil.current)setLb(null)}} role="dialog" aria-modal="true" aria-label="Photo viewer">
           <div className="lb-progress" style={{ width: `${((lb + 1) / visible.length) * 100}%` }} />
           <div className="lb-top">
-            <span className="mono">P.{String(lb + 1).padStart(2, "0")} / {visible.length} · {current.year}</span>
+            <span className="mono">P.{String(lb + 1).padStart(2, "0")} / {visible.length} · {current.year}{current.slides && current.slides.length > 1 ? ` · Slide ${Math.min(slide, current.slides.length - 1) + 1} / ${current.slides.length}` : ""}</span>
             <button className="lb-btn" type="button" aria-label="Close photo viewer" onClick={() => setLb(null)}>✕</button>
           </div>
           <div className="lb-stage">
-            <button className="lb-btn lb-prev" type="button" aria-label="Previous photo" onClick={() => setLb((lb - 1 + visible.length) % visible.length)}>←</button>
-            {current.video ? <video key={current.video} id="lbVideo" src={videoSrc ?? undefined} poster={current.img.startsWith("data:") ? undefined : current.img} controls autoPlay playsInline preload="metadata" aria-label={current.alt} /> : <Image className="lb-img" src={current.img} alt={current.alt} width={current.w} height={current.h} priority />}
-            <button className="lb-btn lb-next" type="button" aria-label="Next photo" onClick={() => setLb((lb + 1) % visible.length)}>→</button>
+            <button className="lb-btn lb-prev" type="button" aria-label="Previous photo or slide" onClick={() => step(-1)}>←</button>
+            {current.video ? <video key={current.video} id="lbVideo" src={videoSrc ?? undefined} poster={current.img.startsWith("data:") ? undefined : current.img} controls autoPlay playsInline preload="metadata" aria-label={current.alt} /> : <Image key={curSlide?.img ?? current.img} className="lb-img" src={curSlide?.img ?? current.img} alt={curSlide && slide > 0 ? `${current.title} — slide ${slide + 1} of ${current.slides?.length}` : current.alt} width={curSlide?.w ?? current.w} height={curSlide?.h ?? current.h} priority />}
+            <button className="lb-btn lb-next" type="button" aria-label="Next photo or slide" onClick={() => step(1)}>→</button>
           </div>
+          {current.slides && current.slides.length > 1 && (
+            <div className="lb-dots" role="tablist" aria-label="Carousel slides">
+              {current.slides.map((sl, si) => (
+                <button key={sl.img} type="button" role="tab" aria-selected={si === slide} aria-label={`Slide ${si + 1} of ${current.slides?.length}`}
+                  className={si === slide ? "on" : ""} onClick={() => setSlide(si)} />
+              ))}
+            </div>
+          )}
           <div className="lb-cap">
             <span><span className="t">{current.title}</span> <span className="mono">· {current.meta}</span></span>
             {current.link && <a className="ig-link" href={current.link} target="_blank" rel="noopener" aria-label="Open on Instagram" title="Open on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" strokeWidth="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" strokeWidth="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg></a>}
