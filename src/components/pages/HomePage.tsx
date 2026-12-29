@@ -75,10 +75,10 @@ export default function HomePage() {
 
     <figure className="band" id="band" style={{marginLeft: "0", marginRight: "0"} as React.CSSProperties}>
       <div className="band-frame">
-        <SiteImage asset="kalash-forest-viewpoint.jpg" alt="Standing before Terichmir, seen from the Kalash Forest viewpoint" id="band-img" />
+        <SiteImage asset="margalla-hills.jpg" alt="Feroz Shah with arms outstretched on the Margalla Hills" id="band-img" />
         <span className="band-title">the valleys that<br />made the engineer</span>
-        <Link className="band-inset" href="#off-duty" data-cursor="Photos ↓" aria-label="Jump to photography"><SiteImage asset="margalla-hills.jpg" alt="Feroz Shah with arms outstretched on the Margalla Hills" /><span><span><b>Fig. 02</b> — Margalla Hills</span>{" "}<span>Islamabad</span></span></Link>
-        <span className="band-cap"><span><b>Fig. 01</b> — Kalash Forest viewpoint</span>{" "}<span>Terichmir · Chitral · Kalasha valleys</span></span>
+        <Link className="band-inset" href="#off-duty" data-cursor="Photos ↓" aria-label="Jump to photography"><SiteImage asset="kalash-children.jpg" alt="Kalash children, the next generation" /><span><span><b>Fig. 02</b> — Kalash</span>{" "}<span>The next generation</span></span></Link>
+        <span className="band-cap"><span><b>Fig. 01</b> — Margalla Hills</span>{" "}<span>Islamabad</span></span>
       </div>
       <figcaption className="band-fig"><span><b>Origin</b> — Kalash valleys, ~2,500 m</span>{" "}<span>Photography since 2014</span>{" "}<span>Scroll — colour returns</span></figcaption>
     </figure>
