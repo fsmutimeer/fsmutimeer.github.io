@@ -296,6 +296,8 @@ body{font-size:16px;letter-spacing:-.003em}
 .view-home .photos.in .ph-btn:nth-child(4){transition-delay:.26s}
 .view-home .photos.in .ph-btn:nth-child(5){transition-delay:.34s}
 .view-home .ph-btn img{height:112%;will-change:transform}
+/* P.02 Islamabad: crop down past the haze so lake + city fill the wide tile */
+.view-home .ph-btn:nth-child(2) img{object-position:center 92%}
 .giant span{background-size:cover;background-position:center 40%;-webkit-background-clip:text;background-clip:text;transition:color .6s ease}
 .giant.in span{color:transparent;-webkit-text-stroke:1px var(--line2)}
 .giant span:hover{color:var(--accent)}
