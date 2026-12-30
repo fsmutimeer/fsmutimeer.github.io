@@ -316,7 +316,9 @@ function mosaicPhotos(){
       title:b.dataset.cap||'',meta:'',link:'',
       asset:im?im.getAttribute('data-asset'):null};});}
 if(!window.__fsLbBound){window.__fsLbBound=1;
+  var swipeClickUntil=0;
   document.addEventListener('click',function(e){
+    if(Date.now()<swipeClickUntil)return;
     var t=e.target;
     var btn=t&&t.closest?t.closest('.ph-btn'):null;
     if(btn){var list=mosaicPhotos();
@@ -336,28 +338,33 @@ if(!window.__fsLbBound){window.__fsLbBound=1;
     if(src){var p=new Image();p.src=src;}};
   document.addEventListener('mouseenter',pre,true);
   document.addEventListener('focusin',pre);
-  /* Phone swipe in the viewer: left = next, right = previous. Only a
-     clearly horizontal single-finger swipe counts; touches starting
-     on buttons/links/video are left alone so taps and any controls
-     keep working, and vertical movement never steps the photo. */
-  var touchStart=null;
-  document.addEventListener('touchstart',function(e){
+  /* Swipe/drag in the viewer: left = next, right = previous. Pointer
+     Events cover phone touch, desktop mouse drag and pen in one path
+     (touch-only handlers left desktop drag dead). Only a clearly
+     horizontal primary-pointer drag counts; drags starting on
+     buttons/links/video are left alone so taps, clicks and any
+     controls keep working, and vertical movement never steps. */
+  var dragStart=null;
+  document.addEventListener('pointerdown',function(e){
     var t=e.target,lb=lbEl('lightbox');
-    if(!lb||!lb.classList.contains('on')||e.touches.length!==1||
+    if(!lb||!lb.classList.contains('on')||!e.isPrimary||
+       (e.pointerType==='mouse'&&e.button!==0)||
        !t||!t.closest||!t.closest('#lightbox')||
-       t.closest('video,button,a,input,select,textarea')){touchStart=null;return;}
-    var touch=e.touches[0];
-    touchStart={x:touch.clientX,y:touch.clientY,id:touch.identifier};},{passive:true});
-  document.addEventListener('touchend',function(e){
-    var start=touchStart;touchStart=null;
-    if(!start)return;
-    var touch=null;
-    for(var i=0;i<e.changedTouches.length;i++)
-      if(e.changedTouches[i].identifier===start.id)touch=e.changedTouches[i];
-    if(!touch)return;
-    var dx=touch.clientX-start.x,dy=touch.clientY-start.y;
-    if(Math.abs(dx)>=56&&Math.abs(dx)>=Math.abs(dy)*1.5)stepLb(dx<0?1:-1);},{passive:true});
-  document.addEventListener('touchcancel',function(){touchStart=null;},{passive:true});
+       t.closest('video,button,a,input,select,textarea')){dragStart=null;return;}
+    dragStart={x:e.clientX,y:e.clientY,id:e.pointerId};},{passive:true});
+  document.addEventListener('pointerup',function(e){
+    var start=dragStart;dragStart=null;
+    if(!start||start.id!==e.pointerId)return;
+    var dx=e.clientX-start.x,dy=e.clientY-start.y;
+    if(Math.abs(dx)>=48&&Math.abs(dx)>=Math.abs(dy)*1.5){
+      /* swallow the click that ends the drag (backdrop close) */
+      swipeClickUntil=Date.now()+400;
+      stepLb(dx<0?1:-1);}},{passive:true});
+  document.addEventListener('pointercancel',function(){dragStart=null;},{passive:true});
+  /* native image drag would hijack the mouse drag */
+  document.addEventListener('dragstart',function(e){
+    var t=e.target;
+    if(t&&t.closest&&t.closest('#lightbox'))e.preventDefault();});
   document.addEventListener('keydown',function(e){
     var lb=lbEl('lightbox');if(!lb||!lb.classList.contains('on'))return;
     if(e.key==='Escape')closeLb();

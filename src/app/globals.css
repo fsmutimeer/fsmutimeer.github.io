@@ -1254,6 +1254,11 @@ a.mag-featured:hover .mag-title{color:var(--accent)}
    vertical pan and pinch-zoom stay native; video keeps full control. */
 #lightbox .lb-stage,.lightbox .lb-stage{touch-action:pan-y pinch-zoom}
 .lb-stage video{touch-action:auto}
+/* Desktop drag-swipe: no text selection or native image ghost-drag
+   while dragging across the viewer; grab cursor hints the gesture. */
+#lightbox,.lightbox{user-select:none;-webkit-user-select:none}
+.lb-stage img{-webkit-user-drag:none}
+@media(hover:hover) and (pointer:fine){.lb-stage{cursor:grab}.lb-stage:active{cursor:grabbing}.lb-stage .lb-btn{cursor:pointer}}
 
 /* Mobile polish: readable small labels on phones, photos in colour on
    touch screens (no hover there), and a compact About portrait. */

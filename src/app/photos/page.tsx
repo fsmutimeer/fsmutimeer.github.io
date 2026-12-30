@@ -4,7 +4,7 @@ import PhotosPage from "@/components/pages/PhotosPage";
 
 export const metadata = pageMetadata(
   "Photos by Feroz Shah — Kalash Valleys & Beyond",
-  "Photography by Feroz Shah since 2014: 93 frames from the Kalash valleys, Chitral and beyond, newest first.",
+  "Photography by Feroz Shah since 2014: 135 frames from 93 Instagram posts from the Kalash valleys, Chitral and beyond, newest first.",
   "/photos/",
 );
 
