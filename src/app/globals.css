@@ -1126,7 +1126,7 @@ footer{margin-top:clamp(40px,6vh,64px)}
 .view-inner .photo-btn img,.view-inner .photo.featured .photo-btn img{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;object-position:center}
 /* Mosaic: portrait back-home now in single tile c (keep head in frame),
    landscape camera-in-hand in wide tile e. */
-.view-home .ph-btn:nth-child(3) img{object-position:center 18%}
+.view-home .ph-btn:nth-child(3) img{object-position:center 72%}
 .view-home .ph-btn:nth-child(5) img{object-position:center 38%}
 
 /* ===== Cursor above lightbox + discoverable videos =====
