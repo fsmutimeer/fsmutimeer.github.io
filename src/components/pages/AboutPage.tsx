@@ -43,7 +43,7 @@ export default function AboutPage(){
   </div>
 
   <header className={s.cover} id="about-cover">
-   <div className={s.coverImg}><SiteImage asset="margalla-hills.jpg" alt="Feroz Shah with arms outstretched on the Margalla Hills, Islamabad" priority width={1600} height={1200}/></div>
+   <div className={s.coverImg} data-parallax><SiteImage asset="margalla-hills.jpg" alt="Feroz Shah with arms outstretched on the Margalla Hills, Islamabad" priority width={1600} height={1200}/></div>
    <h1 className={s.masthead} aria-label="Feroz"><span>F</span><span>E</span><span>R</span><span>O</span><span>Z</span></h1>
    <div className={s.opening}>
     <p className={s.lead}>No one leaves <em>home</em><span className={s.indent}>all at once.</span></p>

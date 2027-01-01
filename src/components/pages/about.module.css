@@ -12,7 +12,7 @@
 .seg[data-state="done"] i,.seg[data-state="current"] i{transform:scaleX(1)}
 .cover{position:relative;min-height:min(68svh,640px);display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(28px,5vh,56px) var(--pad);color:#f2f2ee;overflow:hidden;background:#101010}
 .coverImg{position:absolute;inset:0}
-.coverImg img{width:86%;height:100%;object-fit:cover;object-position:78% 18%;margin-left:auto;display:block;filter:brightness(1.07) contrast(1.05) saturate(1.08)}
+.coverImg img{width:86%;height:100%;object-fit:cover;object-position:78% 18%;margin-left:auto;display:block;transform:scale(1.15);transform-origin:78% 18%;will-change:transform;filter:brightness(1.07) contrast(1.05) saturate(1.08)}
 .coverImg::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,16,16,.92) 0%,rgba(16,16,16,.62) 36%,rgba(16,16,16,.12) 58%,transparent 72%),linear-gradient(0deg,rgba(16,16,16,.72) 0%,transparent 26%),linear-gradient(180deg,rgba(16,16,16,.28),transparent 22%);z-index:1}
 .masthead{position:relative;z-index:2;font-size:clamp(72px,14vw,210px);font-weight:700;line-height:.82;letter-spacing:-.03em;color:#fff;margin:0}
 .masthead span{display:inline-block;animation:rise .9s cubic-bezier(.16,1,.3,1) both}
@@ -45,11 +45,11 @@
 .quote:hover{transform:translateY(-4px);box-shadow:inset 0 -4px 0 #ffd60a}
 .quote:hover::after{transform:translateX(120%)}
 .photo{position:relative;height:min(46svh,460px);overflow:hidden;margin:0}
-.photo img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(.28) contrast(1.05);transition:filter .6s}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.22);will-change:transform;filter:grayscale(.28) contrast(1.05);transition:filter .6s}
 .photo:hover img{filter:grayscale(0)}
 .suit{background:#fff;padding:14px;transform:rotate(-1.2deg);margin:0}
 .suit div{overflow:hidden;height:min(52svh,440px)}
-.suit img{width:100%;height:100%;object-fit:cover;object-position:center 14%;display:block}
+.suit img{width:100%;height:100%;object-fit:cover;object-position:center 14%;display:block;transform:scale(1.22);transform-origin:50% 20%;will-change:transform}
 .stack{display:grid;grid-template-columns:repeat(4,1fr);margin:0 var(--pad) clamp(44px,6vh,72px)}
 .cell{padding:18px;border-top:1px solid color-mix(in srgb,var(--ink) 30%,transparent);border-left:1px solid color-mix(in srgb,var(--ink) 30%,transparent);color:var(--ink);transition:background .3s,color .3s}
 .cell:nth-child(4n+1){border-left:0}

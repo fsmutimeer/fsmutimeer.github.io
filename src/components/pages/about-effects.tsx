@@ -13,8 +13,17 @@ export default function AboutEffects() {
     const fill = root.querySelector<HTMLElement>("[data-progress-fill]");
     const tlFill = root.querySelector<HTMLElement>("[data-tl-fill]");
     const nodes = Array.from(root.querySelectorAll<HTMLElement>("[data-node]"));
-    const photos = Array.from(root.querySelectorAll<HTMLElement>("[data-parallax] img"));
-    let raf = 0;
+    const photos = Array.from(root.querySelectorAll<HTMLElement>("[data-parallax] img")).map((img) => ({ img, frame: img.closest<HTMLElement>("[data-parallax]")!, cur: 0, target: 0, scale: img.closest("header") ? 1.15 : 1.22 }));
+    let raf = 0, praF = 0;
+    const paintParallax = () => {
+      let moving = false;
+      photos.forEach((ph) => {
+        ph.cur += (ph.target - ph.cur) * 0.085;
+        if (Math.abs(ph.target - ph.cur) > 0.05) moving = true; else ph.cur = ph.target;
+        ph.img.style.transform = `scale(${ph.scale}) translate3d(0, ${ph.cur.toFixed(1)}px, 0)`;
+      });
+      praF = moving ? requestAnimationFrame(paintParallax) : 0;
+    };
     const onScroll = () => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
@@ -30,13 +39,17 @@ export default function AboutEffects() {
         segs.forEach((s, i) => { s.dataset.state = i < idx ? "done" : i === idx ? "current" : ""; });
         nodes.forEach((n) => { n.dataset.state = Number(n.dataset.node) === idx ? "current" : Number(n.dataset.node) < idx ? "done" : ""; });
         if (readout && chapters[idx]) readout.textContent = `0${idx + 1} / 06 — ${chapters[idx].dataset.chapter}`;
-        if (!reduced) photos.forEach((img) => {
-          const r = img.parentElement!.getBoundingClientRect();
-          if (r.bottom < 0 || r.top > window.innerHeight) return;
-          const p = (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight;
-          const amp = Math.min(20, r.height * 0.04);
-          img.style.transform = `scale(1.09) translateY(${(-p * amp).toFixed(1)}px)`;
-        });
+        if (reduced) photos.forEach((ph) => { ph.img.style.transform = "none"; });
+        else {
+          photos.forEach((ph) => {
+            const r = ph.frame.getBoundingClientRect();
+            if (r.bottom < -80 || r.top > window.innerHeight + 80) return;
+            const p = Math.max(-1, Math.min(1, (r.top + r.height / 2 - window.innerHeight / 2) / (window.innerHeight / 2 + r.height / 2)));
+            const amp = Math.min(ph.scale > 1.2 ? 48 : 36, r.height * 0.11);
+            ph.target = -p * amp;
+          });
+          if (!praF) praF = requestAnimationFrame(paintParallax);
+        }
       });
     };
     onScroll();
@@ -53,7 +66,7 @@ export default function AboutEffects() {
       revealEls.forEach((el) => io!.observe(el));
     }
     const safety = window.setTimeout(() => revealEls.forEach((el) => { el.dataset.in = "1"; }), 4000);
-    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(raf); io?.disconnect(); window.clearTimeout(safety); };
+    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(raf); cancelAnimationFrame(praF); io?.disconnect(); window.clearTimeout(safety); };
   }, []);
   return null;
 }
