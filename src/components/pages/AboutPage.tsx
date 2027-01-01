@@ -37,10 +37,6 @@ function Photo({src,alt,pos}:{src:string;alt:string;pos:string}){return <figure 
 export default function AboutPage(){
  return <section id="about-h" className={s.root} aria-label="About Feroz Shah">
   <AboutEffects/>
-  <div className={s.bar}><span className={s.barBrand}>FEROZ</span><span className={s.readout} data-readout>Cover — The long way home</span>
-   <nav className={s.barNav} aria-label="About chapters"><a href="#about-origin">01 Origin</a><a href="#about-work">04 Work</a><a href="#about-return">06 Return ↩</a></nav>
-   <div className={s.progress}>{chapters.map((c,i)=><a key={c} href={`#about-ch-${i+1}`} className={s.seg} data-seg aria-label={`Chapter ${i+1}: ${c}`}><i/></a>)}</div>
-  </div>
 
   <header className={s.cover} id="about-cover">
    <div className={s.coverImg} data-parallax><SiteImage asset="margalla-hills.jpg" alt="Feroz Shah with arms outstretched on the Margalla Hills, Islamabad" priority width={1600} height={1200}/></div>

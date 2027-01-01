@@ -325,7 +325,7 @@ header.scrolled{box-shadow:0 1px 0 var(--line),0 18px 44px rgba(0,0,0,.07)}
 header.scrolled .head-in{min-height:52px}
 .head-in{transition:min-height .4s var(--ease)}
 #cursor.press{background:var(--accent);border-color:var(--accent)}
-.view-home .meta-row{counter-reset:meta;border-top:2px solid var(--ink);padding-top:16px}
+.view-home .meta-row{counter-reset:meta;padding-top:16px}
 .view-home .meta-row span{counter-increment:meta}
 .view-home .meta-row span::before{content:"0" counter(meta);display:block;font-family:var(--mono);font-size:10.5px;color:var(--accent);margin-bottom:7px;letter-spacing:.08em}
 .view-home .name .line .inner{will-change:transform}
