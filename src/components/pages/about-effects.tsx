@@ -7,12 +7,6 @@ export default function AboutEffects() {
     if (!root) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     root.dataset.js = "1";
-    const chapters = Array.from(root.querySelectorAll<HTMLElement>("[data-chapter]"));
-    const segs = Array.from(root.querySelectorAll<HTMLElement>("[data-seg]"));
-    const readout = root.querySelector<HTMLElement>("[data-readout]");
-    const fill = root.querySelector<HTMLElement>("[data-progress-fill]");
-    const tlFill = root.querySelector<HTMLElement>("[data-tl-fill]");
-    const nodes = Array.from(root.querySelectorAll<HTMLElement>("[data-node]"));
     const photos = Array.from(root.querySelectorAll<HTMLElement>("[data-parallax] img")).map((img) => ({ img, frame: img.closest<HTMLElement>("[data-parallax]")!, cur: 0, target: 0, scale: img.closest("header") ? 1.15 : 1.22 }));
     let raf = 0, praF = 0;
     const paintParallax = () => {
@@ -27,18 +21,6 @@ export default function AboutEffects() {
     const onScroll = () => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
-        const mark = window.innerHeight * 0.42;
-        let idx = 0, frac = 0;
-        chapters.forEach((c, i) => {
-          const r = c.getBoundingClientRect();
-          if (r.top <= mark) { idx = i; frac = Math.min(1, Math.max(0, (mark - r.top) / Math.max(1, r.height))); }
-        });
-        const total = chapters.length ? (idx + frac) / chapters.length : 0;
-        if (fill) fill.style.transform = `scaleX(${total})`;
-        if (tlFill) tlFill.style.transform = `scaleX(${total})`;
-        segs.forEach((s, i) => { s.dataset.state = i < idx ? "done" : i === idx ? "current" : ""; });
-        nodes.forEach((n) => { n.dataset.state = Number(n.dataset.node) === idx ? "current" : Number(n.dataset.node) < idx ? "done" : ""; });
-        if (readout && chapters[idx]) readout.textContent = `0${idx + 1} / 06 — ${chapters[idx].dataset.chapter}`;
         if (reduced) photos.forEach((ph) => { ph.img.style.transform = "none"; });
         else {
           photos.forEach((ph) => {
