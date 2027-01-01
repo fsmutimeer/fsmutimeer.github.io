@@ -43,8 +43,7 @@ export default function AboutPage(){
   </div>
 
   <header className={s.cover} id="about-cover">
-   <div className={s.coverImg}><SiteImage asset="margalla-hills.jpg" alt="Feroz Shah with arms outstretched on the Margalla Hills, Islamabad" priority width={1600} height={1200}/></div>
-   <div className={s.ghost} aria-hidden="true">HOME ↩</div>
+   <div className={s.coverImg} data-parallax><SiteImage asset="margalla-hills.jpg" alt="Feroz Shah with arms outstretched on the Margalla Hills, Islamabad" priority width={1600} height={1200}/></div>
    <h1 className={s.masthead} aria-label="Feroz"><span>F</span><span>E</span><span>R</span><span>O</span><span>Z</span></h1>
    <div className={s.opening}>
     <p className={s.lead}>No one leaves <em>home</em><span className={s.indent}>all at once.</span></p>
@@ -55,13 +54,6 @@ export default function AboutPage(){
    <div className={s.coverFoot}><div className={s.barcode} aria-hidden="true"/><p className={s.role}>Software &amp; DevOps, <em>AI agents</em></p></div>
   </header>
 
-  <section className={s.timeline} aria-label="Timeline">
-   <h2 data-reveal>Kalash <em>to Kalash ↩</em></h2><p className={s.tlSub}>The whole route, one line</p>
-   <div className={s.tlTrack}><div className={s.tlFill} data-tl-fill/>
-    {([["Home","Kalash valleys — where it starts",0],["2014","A camera, and a first job editing film",1],["2017–19","M.Sc. IT at Quaid-i-Azam University",2],["2021","Software becomes the work",3],["2025","Software & DevOps — clusters, GitOps",3],["Now","Building AI agents, still curious",4],["↩ Home","Work from the mountains — the goal",5]] as const).map(([y,t,n])=>(
-     <a key={y} className={s.node} data-node={n} href={`#about-ch-${n+1}`}><b>{y}</b>{t}</a>))}
-   </div>
-  </section>
 
   <span id="about-origin"/>
   <Chapter i={0} id="about-ch-1" kicker="The cover story begins at home" title={<>Where I <em>come from</em></>}>
