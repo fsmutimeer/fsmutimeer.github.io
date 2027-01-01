@@ -125,6 +125,10 @@ export default function HomePage() {
     <div className="rail reveal"><span className="no">02 / 05</span><h2>Experience</h2><p>From first dev job to owning the platform. Tap or click a row for detail.</p><div className="rail-bar"><i></i></div></div>
     <div className="rows" id="exp-rows">
       <div className="exp-item">
+        <div className="row small" tabIndex={0} role="button" aria-expanded="false" data-cursor="Open +"><span className="when">2026 — Present</span><h3>Customer Support Engineer, Mindtime Data Security</h3><p>Support for Mindtime Backup — backup, restore and account access, in Dutch and English.</p><span className="exp-toggle" aria-hidden="true"></span></div>
+        <div className="exp-detail" aria-hidden="true"><div><ul><li>Customer support for Mindtime Backup, the cloud backup service</li><li>Resolve customer tickets on backup, restore and account access</li><li>Diagnose configuration and system problems, and apply hotfixes when issues come up</li><li>Support customers in Dutch and English through the Mindtime Support (EU) helpdesk</li></ul></div></div>
+      </div>
+      <div className="exp-item">
         <div className="row small" tabIndex={0} role="button" aria-expanded="false" data-cursor="Open +"><span className="when">2025 — Present</span><h3>Software &amp; DevOps Engineer, IT22 B.V.</h3><p>On-premises OpenShift &amp; OKD, Tekton, Argo CD GitOps — alongside Quarkus and Kafka.</p><span className="exp-toggle" aria-hidden="true"></span></div>
         <div className="exp-detail" aria-hidden="true"><div><ul><li>Built on-premises OKD staging and Red Hat OpenShift clusters on KVM</li><li>Tekton pipelines, Argo CD App-of-Apps and Helm — GitOps delivery with Git webhooks</li><li>KEDA autoscaling, Bitbucket Pipelines CI and SonarQube quality gates</li><li>Wazuh security monitoring and SIEM integration; Trivy image scanning in CI/CD</li><li>Kafka-to-WebSocket relay, real-time chat and message routing</li><li>Subscription service with renewals and expiry alerts; payment gateway with webhook status handling</li></ul></div></div>
       </div>
@@ -159,7 +163,7 @@ export default function HomePage() {
     <div className="stack reveal" id="stack-grid">
       <div><span className="mono"><b>S.01</b> — Backend</span><ul><li><b>Java</b></li><li><b>Quarkus</b></li><li>Apache Camel</li><li>Python · Node.js · Express.js</li><li>JavaScript · GraphQL</li></ul></div>
       <div><span className="mono"><b>S.02</b> — Data &amp; events</span><ul><li><b>Apache Kafka</b></li><li>MongoDB</li><li>SQL · MySQL · PostgreSQL</li><li>Redis</li><li>Socket.IO</li></ul></div>
-      <div><span className="mono"><b>S.03</b> — Platform</span><ul><li><b>OpenShift · OKD</b></li><li><b>Kubernetes</b></li><li>Docker</li><li>Kong</li><li>AWS</li></ul></div>
+      <div><span className="mono"><b>S.03</b> — Platform</span><ul><li><b>OpenShift · OKD</b></li><li><b>Kubernetes</b></li><li>Docker</li><li>Kong Gateway</li><li>AWS</li></ul></div>
       <div><span className="mono"><b>S.04</b> — Delivery</span><ul><li><b>Tekton · Argo CD</b></li><li><b>Ansible automation</b></li><li>Helm · KEDA</li><li>Keycloak · Wazuh</li><li>SonarQube · Trivy</li><li>Bitbucket Pipelines · CircleCI</li></ul></div>
     </div>
   </section>

@@ -20,7 +20,7 @@ export default function AboutPage() {
         <div className="fact"><dt>Role</dt><dd>Software &amp; DevOps Engineer</dd></div>
         <div className="fact"><dt>Focus</dt><dd>Quarkus · Kafka · OpenShift · GitOps</dd></div>
         <div className="fact"><dt>Photography</dt><dd>Since 2014 — <Link href="/photos/" style={{color: "var(--accent)", textDecoration: "underline", textUnderlineOffset: "3px"}}>see Photos</Link></dd></div>
-        <div className="fact"><dt>Languages</dt><dd>Kalas'a Mon'dr · English</dd></div>
+        <div className="fact"><dt>Languages</dt><dd>Kalas'a Mon'dr · English · Dutch</dd></div>
         <div className="fact"><dt>Building software since</dt><dd>2021</dd></div>
       </dl>
     </aside>
@@ -32,6 +32,7 @@ export default function AboutPage() {
         <div className="tl"><b>2021</b><span>First software job, at ESOLS</span></div>
         <div className="tl"><b>2023</b><span>Joined IT22 — Java &amp; Quarkus</span></div>
         <div className="tl"><b>2025</b><span>Software &amp; DevOps Engineer</span></div>
+        <div className="tl"><b>2026</b><span>Customer Support Engineer, Mindtime</span></div>
       </div>
 
       <article className="chapter reveal"><span className="ghost" aria-hidden="true">01</span>
@@ -81,6 +82,7 @@ export default function AboutPage() {
           <p>I started my professional software career in August 2021 as a Software Engineer at ESOLS Technologies, building Node.js backends for 6+ products — booking platforms, marketplaces, classifieds — hosted on AWS.</p>
           <p>In January 2023, I joined IT22 B.V. as a Software Engineer. This was where I moved from Node.js to Java and Quarkus, and went on to lead the backend team building ERP microservices on Kafka, Apache Camel and Keycloak.</p>
           <p>Since June 2025 my role has been Software &amp; DevOps Engineer, splitting my time roughly equally between the two. On the DevOps side I build and run on-premises OpenShift and OKD clusters, Tekton pipelines and Argo CD GitOps delivery.</p>
+          <p>Since September 2026 I have also been a Customer Support Engineer at Mindtime Data Security, supporting Mindtime Backup customers in Dutch and English — backup, restore and account-access tickets, diagnosing configuration and system problems, and applying hotfixes when issues come up.</p>
           <p>Alongside the day job I maintain open-source tools — Migrax, its IntelliJ plugin and quarkus-doctor — and Ishpata News, a trilingual news site for Chitral and the Kalash valleys that I have run since 2021.</p>
         </div>
         <figure><SiteImage asset="suit-portrait.jpg" alt="Feroz Shah in a suit" /><figcaption className="figcap"><span><b>Fig. 06</b></span><span>Software &amp; DevOps</span></figcaption></figure>
