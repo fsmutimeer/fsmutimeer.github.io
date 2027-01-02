@@ -9,7 +9,8 @@
     "dev": "next dev",
     "build": "next build --webpack",
     "start": "next start",
-    "prebuild": "node scripts/sync-articles.mjs",
+    "predev": "node scripts/decode-cv.mjs",
+    "prebuild": "node scripts/decode-cv.mjs && node scripts/sync-articles.mjs",
     "sync-articles": "node scripts/sync-articles.mjs"
   },
   "dependencies": {
