@@ -1181,7 +1181,8 @@ footer{margin-top:clamp(40px,6vh,64px)}
 /* minimal social logo row */
 .social-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
 .social-row a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;color:var(--body);transition:color .2s,background-color .2s}
-.social-row svg{width:21px;height:21px;fill:currentColor}
+.social-row svg{width:25px;height:25px;fill:currentColor}
+@media(max-width:640px){.social-row{gap:2px}.social-row svg{width:24px;height:24px}}
 .social-row a:hover,.social-row a:focus-visible{color:#121211;background:var(--accent-fill)}
 
 /* footer contact option B: big yellow tap-to-copy email, quiet links */
