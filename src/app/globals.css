@@ -768,11 +768,11 @@ html,body{overflow-x:clip}
 
 
 /* Yellow field CTA + yellow row hovers (both themes) */
-.cta-panel{background:var(--accent-fill)!important;color:#121211!important}
+.cta-panel{background:#fff!important;color:#121211!important}
 .cta-panel h2,.cta-panel p,.cta-panel .mono,.cta-panel a{color:#121211!important}
 .cta-panel .ghost-w{color:rgba(18,18,17,.14)!important}
 .cta-panel .cta-row a{border-color:rgba(18,18,17,.45)!important}
-.cta-panel .cta-row a:hover{background:#121211!important;color:var(--accent-bright)!important}
+.cta-panel .cta-row a:hover{background:#f2f2ee!important;color:#121211!important}
 .view-inner .row:hover .row-head,.view-inner .row:hover .write-head{background:var(--accent-fill)!important}
 .view-inner .row:hover .row-title,.view-inner .row:hover .write-title{color:#121211!important}
 .view-inner .row:hover .row-sub,.view-inner .row:hover .mono{color:rgba(18,18,17,.72)!important}
@@ -781,7 +781,7 @@ html,body{overflow-x:clip}
 .view-home a.row:hover h3,.view-home div.row:hover h3,.view-home .exp-item.open .row h3{color:#121211!important}
 .view-home a.row:hover p,.view-home div.row:hover p,.view-home .exp-item.open .row p{color:rgba(18,18,17,.72)!important}
 .view-home a.row:hover .no,.view-home a.row:hover .arr,.view-home div.row:hover .when{color:#121211!important}
-.view-inner .cta-panel a{background:#121211!important;color:var(--accent-bright)!important}
+.view-inner .cta-panel a{background:#121211!important;color:#fff!important}
 .view-inner .cta-panel a.ghost{background:transparent!important;color:#121211!important;border:1px solid rgba(18,18,17,.45)!important}
 .view-inner .cta-panel h2 .serif{color:#121211!important}
 
@@ -1185,8 +1185,8 @@ footer{margin-top:clamp(40px,6vh,64px)}
 .social-row a:hover,.social-row a:focus-visible{color:#121211;background:var(--accent-fill)}
 
 /* footer contact option B: big yellow tap-to-copy email, quiet links */
-.mail-block{display:block;width:100%;text-align:left;border:0;cursor:pointer;background:var(--accent-fill);color:#121211;padding:clamp(20px,3.4vw,36px);margin-top:18px;font-family:var(--sans);transition:background-color .25s,color .25s}
-.mail-block:hover,.mail-block:focus-visible{background:#121211;color:var(--accent-bright)}
+.mail-block{display:block;width:100%;text-align:left;border:0;cursor:pointer;background:#fff;color:#121211;padding:clamp(20px,3.4vw,36px);margin-top:18px;font-family:var(--sans);transition:background-color .25s,color .25s}
+.mail-block:hover,.mail-block:focus-visible{background:#f2f2ee;color:#121211}
 .mail-block-top{display:flex;justify-content:space-between;gap:16px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:clamp(10px,1.6vw,18px)}
 .mail-block-addr{display:block;font-family:var(--display);font-size:clamp(24px,5.4vw,76px);font-weight:700;letter-spacing:-.03em;line-height:1.02;word-break:break-all}
 .foot-quiet{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:10px;font-size:15px}
