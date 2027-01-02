@@ -187,7 +187,7 @@ if(!window.__fsMouse){window.__fsMouse=1;document.addEventListener('pointermove'
 var icons={
  migrax:'<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="0.75" y="0.75" width="62.5" height="62.5" rx="14" fill="#1c1c1c" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1.5"/><rect x="9" y="41" width="22" height="13" rx="3.5" fill="#ffffff" fill-opacity="0.35"/><rect x="21" y="26" width="22" height="13" rx="3.5" fill="#ffffff" fill-opacity="0.7"/><rect x="33" y="11" width="22" height="13" rx="3.5" fill="#fbbf24"/></svg><span class="cap"><b>●</b> migrax.org — open source</span>',
  doctor:'<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#1c1917"/><path fill="#faf7f2" d="M15 6h2v5h5v2h-5v13h-2V13h-5V11h5z"/><circle cx="16" cy="16" r="11" fill="none" stroke="#b45309" stroke-width="2"/></svg><span class="cap"><b>●</b> quarkusdoctor.github.io</span>',
- ishpata:'<img class="ph" data-asset="ig-gabin-jaba.jpg" src="" alt=""><span class="cap" style="background:rgba(0,0,0,.55);color:#fff;padding:4px 8px">ishpatanews.tv — live ●</span>'};
+ ishpata:'<img class="ph" src="/images/ig-gabin-jaba.jpg" alt=""><span class="cap" style="background:rgba(0,0,0,.55);color:#fff;padding:4px 8px">ishpatanews.tv — live ●</span>'};
 (function(){var preview=document.getElementById('preview-home'),workRows=document.getElementById('work-rows'); if(!preview||!fine)return;
   var px=mx,py=my,rot=0,shown=false;
   document.querySelectorAll('#work-rows .row').forEach(function(row){
