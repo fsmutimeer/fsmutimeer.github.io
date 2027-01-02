@@ -1333,3 +1333,20 @@ a.mag-featured:hover .mag-title{color:var(--accent)}
 .lb-dots button:hover::before{background:#a3a39c}
 .lb-dots button.on::before{background:var(--accent-fill);transform:scale(1.35)}
 .lb-dots button:focus-visible{outline:2px solid var(--accent-fill);outline-offset:2px}
+
+/* footer mock A: phone/CV + socials inside the white email panel */
+.mail-panel{background:#fff;color:#121211;margin-top:18px}
+.mail-panel .mail-block{margin-top:0;background:transparent}
+.mail-panel .mail-block:hover,.mail-panel .mail-block:focus-visible{background:#f2f2ee}
+.mail-panel-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 20px;border-top:1px solid #deddd6;padding:8px clamp(20px,3.4vw,36px) 16px}
+.mail-panel .foot-quiet{margin-top:0}
+.mail-panel .foot-quiet a{color:#121211;text-decoration:none;font-weight:600}
+.mail-panel .foot-quiet a:hover,.mail-panel .foot-quiet a:focus-visible{color:#8f6200}
+.mail-panel .foot-quiet span{color:#a3a39c}
+.mail-panel .social-row{margin-top:0;flex-wrap:nowrap}
+.mail-panel .social-row a{color:#121211}
+@media(max-width:640px){
+  .mail-panel-row{padding:6px 18px 14px}
+  .mail-panel .social-row{width:100%}
+  .mail-panel .social-row a{flex:1;min-width:0;width:auto;height:42px}
+}
