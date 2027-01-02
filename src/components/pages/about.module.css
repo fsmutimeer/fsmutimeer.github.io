@@ -85,3 +85,10 @@
  .root *, .root *::before,.root *::after{animation:none!important;transition:none!important}
  .root[data-js="1"] [data-reveal]{opacity:1;transform:none;filter:none}
 }
+@media(min-width:821px) and (max-height:860px){
+ .cover{min-height:calc(100svh - 72px);padding:20px var(--pad)}
+ .masthead{font-size:clamp(56px,13svh,120px)}
+ .opening{margin-top:14px}.lead{font-size:clamp(24px,4.4svh,38px);margin-bottom:12px}
+ .move{font-size:15px;line-height:1.42;padding:8px 0}
+ .coverFoot{margin-top:16px}
+}
