@@ -257,11 +257,11 @@ body{font-size:16px;letter-spacing:-.003em}
 .view-home .name .chip{border-radius:999px}
 .view-home .role{letter-spacing:-.02em}
 .view-home .band{margin:clamp(10px,2vh,22px) 0 clamp(34px,5vh,54px)}
-.view-home .band-frame{position:relative;height:clamp(320px,58vh,620px);overflow:hidden;background:var(--ink);clip-path:inset(0 0 100% 0);transition:clip-path 1.25s var(--ease)}
+.view-home .band-frame{position:relative;height:clamp(320px,31vw,600px);overflow:hidden;background:var(--ink);clip-path:inset(0 0 100% 0);transition:clip-path 1.25s var(--ease)}
 .view-home .band.in .band-frame{clip-path:inset(0 0 0 0)}
 .view-home .band-frame img{width:100%;height:118%;object-fit:cover;object-position:center 38%;filter:grayscale(1) contrast(1.04);will-change:transform,filter}
-/* Margalla arms-out: crop lower so both arms/hands stay in the band (frame height unchanged) */
-.view-home .band-frame #band-img{height:106%;object-position:center 96%}
+/* Margalla arms-out: frame height follows width (not vh) so the crop ratio is consistent on laptop/desktop; focal 62% keeps head + outstretched hand in frame at every width */
+.view-home .band-frame #band-img{height:114%;object-position:center 62%}
 .view-home .band .band-cap{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:44px 18px 16px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.58))}
 .view-home .band .band-cap b{color:#ffd60a;font-weight:400}
 .view-home .band .band-title{position:absolute;left:18px;top:16px;font-family:var(--serif);font-style:italic;font-size:clamp(22px,3.4vw,44px);color:#fff;text-shadow:0 1px 24px rgba(0,0,0,.45);line-height:1.05;max-width:16ch}
