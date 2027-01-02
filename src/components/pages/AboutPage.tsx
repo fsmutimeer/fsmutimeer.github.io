@@ -32,7 +32,7 @@ function Chapter({i,id,kicker,title,children,surface}:{i:number;id:string;kicker
  return <article id={id} data-chapter={chapters[i]} className={`${s.chapter} ${surface?s.surface:""}`}><div className={s.inner}>{kicker&&<p className={s.kicker}>{kicker}</p>}<h2 data-reveal>{title}</h2>{children}</div></article>;
 }
 function Quote({children}:{children:string}){return <blockquote className={s.quote} data-reveal>“{children}”</blockquote>}
-function Photo({src,alt,pos}:{src:string;alt:string;pos:string}){return <figure className={s.photo} data-parallax><Image src={src} alt={alt} width={2048} height={1365} style={{objectPosition:pos}} /></figure>}
+function Photo({src,alt,pos,tall}:{src:string;alt:string;pos:string;tall?:boolean}){return <figure className={`${s.photo} ${tall?s.photoTall:""}`} data-parallax><Image src={src} alt={alt} width={2048} height={1365} style={{objectPosition:pos}} /></figure>}
 
 export default function AboutPage(){
  return <section id="about-h" className={s.root} aria-label="About Feroz Shah">
@@ -57,7 +57,7 @@ export default function AboutPage(){
     <p>I was born and raised in the Kalash valleys, surrounded by mountains, rivers, and a community with its own traditions, festivals, and way of life. I spent my early years and education there before moving to Chitral to continue my studies.</p>
     <p>Growing up in a place like that, you don&apos;t always realize how much it shapes you. When you are young, the mountains are simply where you live. I have lived hundreds of kilometers away from my family since, and usually return only once or twice a year.</p></div>
    <Quote>It is only after you leave that you begin to understand how much of yourself came from that place.</Quote></div>
-   <Photo src="/about/where-i-come-from.jpg" alt="Feroz Shah with Kalash children in traditional dress" pos="52% 34%"/>
+   <Photo src="/about/where-i-come-from.jpg" alt="Feroz Shah with Kalash children in traditional dress" pos="52% 55%" tall/>
   </Chapter>
 
   <Chapter i={1} id="about-ch-2" surface title={<><span className={s.outline}>A camera</span> <em>in my hands</em></>}>
@@ -65,7 +65,7 @@ export default function AboutPage(){
     <p>In 2014, I became interested in photography. I still do it from time to time and share some of my work on Instagram.</p>
     <p>That same year, I started working as a Non-Linear Video Editor at Leyenda Films in Islamabad, where I worked until 2017. It was my first professional experience, and a time when I was still figuring out what I wanted to do with my career.</p></div>
    <Quote>Photography was one of the first things that taught me to pay attention to details and look at things differently.</Quote></div>
-   <Photo src="/about/camera-in-my-hands.jpg" alt="Feroz Shah holding a camera up to his face" pos="center 32%"/>
+   <Photo src="/about/camera-in-my-hands.jpg" alt="Feroz Shah holding a camera up to his face" pos="center 38%"/>
   </Chapter>
 
   <Chapter i={2} id="about-ch-3" kicker="A new field, from zero" title={<>Finding my way <em>into IT</em></>}>
@@ -78,7 +78,7 @@ export default function AboutPage(){
 
   <span id="about-work"/>
   <Chapter i={3} id="about-ch-4" surface kicker="Software & DevOps · building AI agents" title={<>Making software <em>my work</em></>}>
-   <div className={s.grid}><div className={s.copy} data-reveal>
+   <div className={s.grid}><div className={`${s.copy} ${s.workCopy}`} data-reveal>
     <p>I started my professional software career in August 2021 as a Software Engineer at ESOLS Technologies, building Node.js backends for 6+ products — booking platforms, marketplaces, classifieds — hosted on AWS.</p>
     <p>In January 2023, I joined IT22 B.V. as a Software Engineer. This was where I moved from Node.js to Java and Quarkus, and went on to lead the backend team building ERP microservices on Kafka, Apache Camel and Keycloak.</p>
     <p>Since June 2025 my role has been Software &amp; DevOps Engineer — on-premises OpenShift and OKD clusters, Tekton pipelines and Argo CD GitOps delivery. Alongside the day job I maintain Migrax, its IntelliJ plugin and quarkus-doctor, and Ishpata News, a trilingual news site for Chitral and the Kalash valleys that I have run since 2021.</p>
