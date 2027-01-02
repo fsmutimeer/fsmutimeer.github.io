@@ -79,7 +79,6 @@ export default function HomePage() {
         <Link className="band-inset" href="#off-duty" data-cursor="Photos ↓" aria-label="Jump to photography"><SiteImage asset="kalash-children.jpg" alt="Kalash children, the next generation" /><span><span><b>Fig. 02</b> — Kalash</span>{" "}<span>The next generation</span></span></Link>
         <span className="band-cap"><span><b>Fig. 01</b> — Margalla Hills</span>{" "}<span>Islamabad</span></span>
       </div>
-      <figcaption className="band-fig"><span><b>Origin</b> — Kalash valleys, ~2,500 m</span>{" "}<span>Photography since 2014</span>{" "}<span>Scroll — colour returns</span></figcaption>
     </figure>
     <div className="journey" id="journey">
       <div className="j-head"><span><b>The route</b> — altitude, roughly</span><span>Origin → production</span></div>
