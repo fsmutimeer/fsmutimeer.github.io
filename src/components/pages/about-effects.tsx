@@ -7,7 +7,7 @@ export default function AboutEffects() {
     if (!root) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     root.dataset.js = "1";
-    const photos = Array.from(root.querySelectorAll<HTMLElement>("[data-parallax] img")).map((img) => ({ img, frame: img.closest<HTMLElement>("[data-parallax]")!, cur: 0, target: 0, scale: img.closest("header") ? 1.15 : 1.22 }));
+    const photos = Array.from(root.querySelectorAll<HTMLElement>("[data-parallax] img")).map((img) => ({ img, frame: img.closest<HTMLElement>("[data-parallax]")!, cur: 0, target: 0, scale: img.closest("header") ? 1.15 : img.closest('[class*="suit"]') ? 1.22 : 1.08, amp: img.closest("header") ? 36 : img.closest('[class*="suit"]') ? 30 : 18 }));
     let raf = 0, praF = 0;
     const paintParallax = () => {
       let moving = false;
@@ -27,7 +27,7 @@ export default function AboutEffects() {
             const r = ph.frame.getBoundingClientRect();
             if (r.bottom < -80 || r.top > window.innerHeight + 80) return;
             const p = Math.max(-1, Math.min(1, (r.top + r.height / 2 - window.innerHeight / 2) / (window.innerHeight / 2 + r.height / 2)));
-            const amp = Math.min(ph.scale > 1.2 ? 30 : 36, r.height * 0.08);
+            const amp = Math.min(ph.amp, r.height * 0.08);
             ph.target = -p * amp;
           });
           if (!praF) praF = requestAnimationFrame(paintParallax);
