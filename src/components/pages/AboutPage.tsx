@@ -22,7 +22,7 @@ const cells:Cell[]=[
  {title:<><L n="ansible"/> Ansible · GitOps</>,sub:<><L n="argo"/> Argo CD · Tekton</>},
  {title:<><L n="kong"/> Kong · <L n="docker"/> Docker</>,sub:"Gateway & containers — APIs · images"},
  {title:<><L n="apachemaven"/> Maven / <L n="gradle"/> Gradle</>,sub:"Build — Java tooling · dependencies"},
- {title:<><L n="trivy"/> Trivy · <L n="sonarqube"/> SonarQube</>,sub:"Security & quality — vulnerability & code scanning"},
+ {title:<><L n="trivy"/> Trivy · <L n="sonarqubeserver"/> SonarQube</>,sub:"Security & quality — vulnerability & code scanning"},
  {title:<><L n="git"/> Git</>,sub:"Version control — source of truth"},
  {title:<><img src="https://migrax.org/assets/logo.svg" alt="" width={33} height={33} loading="lazy"/> Migrax</>,sub:"Project I maintain — also Migrax for IntelliJ",wide:true},
  {title:"AI agents",sub:"Also building — quarkus-doctor · Ishpata News",wide:true},
