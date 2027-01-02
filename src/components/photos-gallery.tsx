@@ -28,8 +28,8 @@ function SlideImage({ p }: { p: Photo }) {
   </span>;
 }
 
-/* Every carousel slide is its own grid tile: 93 posts become 135
-   pictures (81 single/video posts + 54 slides). */
+/* Every carousel slide is its own grid tile: 95 posts become 137
+   pictures (83 single/video posts + 54 slides). */
 function expand(items: Photo[]): Photo[] {
   return items.flatMap((p) => {
     if (!p.slides?.length) return [p];
@@ -64,7 +64,7 @@ export default function PhotosGallery() {
   const swipeClickUntil = useRef(0);
   const all = years.flatMap((y) => byYear[y] ?? []);
   const videoCount = all.filter((p) => p.video).length;
-  /* Videos are only 3 of 135, buried in 2021/2022 — the Videos filter
+  /* Videos are only 5 of 137, buried across years — the Videos filter
      surfaces them without scrolling through years of photos. */
   const visible = filter === "videos" ? all.filter((p) => p.video) : all;
 
