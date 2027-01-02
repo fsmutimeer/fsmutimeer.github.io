@@ -43,9 +43,9 @@ export default function AboutPage(){
    <h1 className={s.masthead} aria-label="Feroz"><span>F</span><span>E</span><span>R</span><span>O</span><span>Z</span></h1>
    <div className={s.opening}>
     <p className={s.lead}>No one leaves <em>home</em><span className={s.indent}>all at once.</span></p>
-    <div className={s.move}><b>01</b><span>We leave <strong>by degrees</strong> — a road taken, a city learned, a river remembered, a life slowly answering to another name.</span></div>
-    <div className={s.move}><b>02</b><span>I learned to build systems that endure failure, and for a while <strong>mistook distance for becoming</strong>. But achievement can measure how far we have travelled; it cannot tell us <strong>where we belong</strong>.</span></div>
-    <div className={s.move}><b>03 ↩</b><span>So I am building my way back to the <strong>Kalash valleys</strong> — not to recover the boy who left, but to become the man the mountains are still calling into being.</span></div>
+    <div className={s.move}><span>We leave <strong>by degrees</strong> — a road taken, a city learned, a river remembered, a life slowly answering to another name.</span></div>
+    <div className={s.move}><span>I learned to build systems that endure failure, and for a while <strong>mistook distance for becoming</strong>. But achievement can measure how far we have travelled; it cannot tell us <strong>where we belong</strong>.</span></div>
+    <div className={s.move}><span>So I am building my way back to the <strong>Kalash valleys</strong> — not to recover the boy who left, but to become the man the mountains are still calling into being.</span></div>
    </div>
    <div className={s.coverFoot}><div className={s.barcode} aria-hidden="true"/><p className={s.role}>Software &amp; DevOps, <em>AI agents</em></p></div>
   </header>
