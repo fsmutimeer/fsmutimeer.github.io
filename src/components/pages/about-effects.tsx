@@ -27,7 +27,7 @@ export default function AboutEffects() {
             const r = ph.frame.getBoundingClientRect();
             if (r.bottom < -80 || r.top > window.innerHeight + 80) return;
             const p = Math.max(-1, Math.min(1, (r.top + r.height / 2 - window.innerHeight / 2) / (window.innerHeight / 2 + r.height / 2)));
-            const amp = Math.min(ph.scale > 1.2 ? 48 : 36, r.height * 0.11);
+            const amp = Math.min(ph.scale > 1.2 ? 30 : 36, r.height * 0.08);
             ph.target = -p * amp;
           });
           if (!praF) praF = requestAnimationFrame(paintParallax);
