@@ -13,7 +13,7 @@
 .lead{font-size:clamp(30px,4.4vw,56px);font-weight:600;line-height:1.05;color:#fff;margin:0 0 22px}
 .lead em{color:#ffd60a}.lead .indent{display:block;padding-left:1.4em}
 .move{display:block;padding:12px 0;border-top:1px solid rgba(255,255,255,.18);font-size:clamp(16px,1.6vw,20px);line-height:1.55;color:#e8e8e2}
-.move strong{color:#fff;text-decoration:underline;text-decoration-color:#ffd60a;text-underline-offset:4px}
+.move strong{color:#fff}
 .move:last-child{color:#ffd60a}.move:last-child strong{color:#ffd60a}
 .coverFoot{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-top:30px}
 .barcode{width:110px;height:38px;background:repeating-linear-gradient(90deg,#ffd60a 0 3px,transparent 3px 6px,#ffd60a 6px 7px,transparent 7px 12px)}

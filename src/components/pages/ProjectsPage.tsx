@@ -5,7 +5,7 @@ export default function ProjectsPage() {
     <>
 <section className="page view view-inner on" id="page-projects" aria-label="Projects">
   <div className="hero">
-    <div className="hero-meta"><span className="mono">Feroz Shah — <b>01 / Projects</b></span><span className="mono">Kalash ~2,500m → the cluster ∞</span><span className="mono">Open source · Apache 2.0</span></div>
+    <div className="hero-meta"><span className="mono">Feroz Shah — <b>01 / Projects</b></span><span className="mono">Open source · Apache 2.0</span></div>
     <span className="hero-ghost" aria-hidden="true">01</span><h1 className="poster" aria-label="Projects">Pro<span className="poster-chip sq" aria-hidden="true"><svg viewBox="0 0 64 64" preserveAspectRatio="xMidYMid meet"><rect width="64" height="64" fill="#1c1c1c" /><rect x="9" y="41" width="22" height="13" rx="3.5" fill="#ffffff" fillOpacity="0.35" /><rect x="21" y="26" width="22" height="13" rx="3.5" fill="#ffffff" fillOpacity="0.7" /><rect x="33" y="11" width="22" height="13" rx="3.5" fill="#fbbf24" /></svg></span><span className="serif">jects</span><span className="dot">.</span></h1>
     <div className="hero-row">
       <p className="hero-intro">Three open-source tools and one live news platform. Each exists because something kept <span className="serif">breaking quietly</span> — I would rather fail a build than page a person.</p>
